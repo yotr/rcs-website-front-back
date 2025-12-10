@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Learning - Royal Canadian School</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon2.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+      /* Custom carousel height */
+      .header-carousel {
+        max-height: calc(
+          100vh - 80px
+        ); /* 80px is an estimate of the header height */
+      }
+      .header-carousel .owl-carousel-item {
+        height: calc(100vh - 130px);
+        min-height: 500px; /* Minimum height to ensure content is visible */
+      }
+      .header-carousel .owl-carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* Top Bar */
+      .top-bar {
+        background-color: var(--primary);
+        padding: 8px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-bar a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .top-bar .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .top-bar .contact-item {
+        display: flex;
+        align-items: center;
+        color: white;
+        white-space: nowrap;
+      }
+      .top-bar .contact-item i {
+        margin-right: 5px;
+        font-size: 0.9em;
+      }
+      .top-bar .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+      .top-bar .social-icons a:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+      .top-bar .btn-apply {
+        background: white;
+        color: var(--primary) !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-apply:hover {
+        background: #f8f9fa !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .top-bar .btn-parents {
+        border-color: white;
+        color: white !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-parents:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      @media (max-width: 1199.98px) {
+        .top-bar .container > div {
+          justify-content: center !important;
+          text-align: center;
+        }
+        .top-bar .contact-info {
+          justify-content: center;
+          margin-bottom: 8px;
+        }
+        .top-bar .btn-group {
+          margin-top: 8px;
+        }
+      }
+    </style>
+    <!-- Page Header Style -->
+    <style>
+      /* Navbar with professional box shadow */
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+      }
+      
+      /* Page header wrapper with white background - professional style */
+      .page-header-wrapper {
+        background: white;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+      
+      .page-header-wrapper .container {
+        position: relative;
+      }
+      
+      /* Professional title styling */
+      .page-header-wrapper h1 {
+        letter-spacing: -0.5px;
+        font-weight: 700;
+      }
+      
+      /* Breadcrumb styling - professional */
+      .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "/";
+        color: #adb5bd;
+        padding: 0 0.75rem;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      
+      .breadcrumb-item.active {
+        color: #495057;
+        font-weight: 500;
+      }
+
+      /* Mobile App Download Section Styles */
+      .app-showcase-card {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+
+      .app-showcase-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1) !important;
+      }
+
+      .app-bg-pattern {
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(173, 29, 55, 0.03) 0%, transparent 70%);
+        pointer-events: none;
+      }
+
+      .app-icon-wrapper {
+        width: 120px;
+        height: 120px;
+        position: relative;
+      }
+
+      .app-icon-shadow {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(135deg, rgba(173, 29, 55, 0.2), rgba(33, 52, 103, 0.2));
+        border-radius: 28px;
+        filter: blur(20px);
+        z-index: 0;
+      }
+
+      .app-icon-img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        border-radius: 24px;
+        position: relative;
+        z-index: 1;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        background: white;
+        padding: 8px;
+      }
+
+      .app-name {
+        font-size: 1.75rem;
+        font-weight: 700;
+        color: var(--dark);
+        letter-spacing: -0.5px;
+      }
+
+      .app-tagline {
+        font-size: 0.95rem;
+        font-weight: 500;
+      }
+
+      .feature-item {
+        padding: 0.75rem;
+        border-radius: 12px;
+        background: rgba(173, 29, 55, 0.03);
+        transition: all 0.3s ease;
+      }
+
+      .feature-item:hover {
+        background: rgba(173, 29, 55, 0.08);
+        transform: translateY(-2px);
+      }
+
+      .feature-icon {
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(173, 29, 55, 0.1);
+        border-radius: 10px;
+        font-size: 1.1rem;
+      }
+
+      .store-btn {
+        display: inline-block;
+        transition: all 0.3s ease;
+        text-decoration: none;
+      }
+
+      .store-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+      }
+
+      .store-badge-img {
+        height: 60px;
+        width: auto;
+        display: block;
+        filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+      }
+
+      .benefit-icon {
+        width: 32px;
+        height: 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.25rem;
+        flex-shrink: 0;
+        margin-top: 0.25rem;
+      }
+
+      .benefit-item h5 {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .app-tech-badge {
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .app-tech-badge:hover {
+        background: rgba(173, 29, 55, 0.05) !important;
+        border-color: rgba(173, 29, 55, 0.2);
+      }
+
+      @media (max-width: 991.98px) {
+        .app-showcase-card {
+          margin-bottom: 2rem;
+        }
+
+        .ps-lg-4 {
+          padding-left: 0 !important;
+        }
+
+        .app-name {
+          font-size: 1.5rem;
+        }
+
+        .store-badge-img {
+          height: 50px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .app-icon-wrapper {
+          width: 100px;
+          height: 100px;
+        }
+
+        .store-badge-img {
+          height: 45px;
+        }
+
+        .feature-item {
+          padding: 0.5rem;
+        }
+
+        .feature-icon {
+          width: 35px;
+          height: 35px;
+          font-size: 1rem;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="test-test bg-white p-0">
+      <!-- Spinner Start -->
+      <div
+        id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        >
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <!-- Spinner End -->
+
+      <!-- Top Bar Start -->
+      <div class="top-bar">
+        <div class="container">
+          <div
+            class="d-flex flex-column flex-lg-row justify-content-between align-items-center"
+          >
+            <div class="contact-info mb-2 mb-lg-0">
+              <a href="mailto:info@rcs.edu.eg" class="contact-item">
+                <i class="fas fa-envelope"></i>info@rcs.edu.eg
+              </a>
+              <a href="tel:+201289831111" class="contact-item">
+                <i class="fas fa-phone-alt"></i>+201289831111
+              </a>
+              <a
+                href="tel:+201289955185"
+                class="contact-item d-none d-md-inline-flex"
+              >
+                <i class="fas fa-phone-alt"></i>+201289955185
+              </a>
+              <span class="contact-item d-none d-lg-inline-flex">
+                <i class="fas fa-phone-alt"></i>PEI +15877427085
+              </span>
+              
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="social-icons me-3">
+                <a href="https://www.facebook.com/royalcanadianschool"  target="_blank" title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.instagram.com/royalcanadianschool/"  target="_blank"title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                >
+                <a href="https://www.youtube.com/@royalcanadianschool" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+              <div class="btn-group">
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply btn-sm rounded-pill me-2"
+                  >Apply</a
+                >
+                <a href="https://winix.rcs.edu.eg/login/index.php" target="_blank" class="btn btn-parents btn-sm rounded-pill"
+                  >Parents Support</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Top Bar End -->
+
+      <!-- Navbar Start -->
+      <nav
+        class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0"
+        style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);"
+      >
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="img/logo-red-1.png"
+            alt="School Logo"
+            class="img-fluid"
+            style="max-height: 60px"
+          />
+        </a>
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav mx-auto">
+            <a href="index.html" class="nav-item nav-link">Home</a>
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <div class="dropdown-menu">
+                <a href="vision-mission-values.html" class="dropdown-item">
+                  <!-- <i class="fas fa-bullseye" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-values-100.png" width="50" height="50" alt="">
+                  <span>RCS Vison, Mission & Values</span>
+                </a>
+                <a href="why-rcs.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-question-circle"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-why-100.png" width="50" height="50" alt="">
+                  <span>Why RCS?</span>
+                </a>
+                <a href="head-of-school-message.html" class="dropdown-item">
+                  <!-- <i class="fas fa-user-tie" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-manager-100.png" width="50" height="50" alt="">
+                  <span>Head of School Message</span>
+                </a>
+                <a href="accreditation.html" class="dropdown-item">
+                  <!-- <i class="fas fa-award" style="background: #ff9800"></i> -->
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                  <span>Accreditation</span>
+                </a>
+                <a href="leadership.html" class="dropdown-item">
+                  <!-- <i class="fas fa-users" style="background: #ff2600"></i> -->
+                  <img src="/img/icons/icons8-leadership-100.png" width="50" height="50" alt="">
+                  <span>Leadership</span>
+                </a>
+                <a href="qualified-staff.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ffc107"
+                  ></i> -->
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                  <span>Qualified Staff</span>
+                </a>
+                <a href="our-campus.html" class="dropdown-item">
+                  <!-- <i class="fas fa-school" style="background: #06ffd6"></i> -->
+                  <img src="/img/icons/icons8-notre-dame-100.png" width="50" height="50" alt="">
+                  <span>Our Campus</span>
+                </a>
+                <a href="gallery.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-gallery-100.png" width="50" height="50" alt="">
+                  <span>Gallery</span>
+                </a>
+              </div>
+            </div>
+            <li class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle active"
+                data-bs-toggle="dropdown"
+                >Learning</a
+              >
+              <div class="dropdown-menu">
+                <a href="learning.html" class="dropdown-item active">
+                  <!-- <i
+                    class="fas fa-graduation-cap"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                  <span>Learning Overview</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">School Divisions</h6>
+                <a href="elementary.html" class="dropdown-item">
+                  <!-- <i class="fas fa-baby" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-numbers-96.png" width="50" height="50" alt="">
+                  <span>KG & Elementary (G1-G6)</span>
+                </a>
+                <a href="middle.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ff9800"
+                  ></i> -->
+                  <img src="/img/icons/icons8-school-100.png" width="50" height="50" alt="">
+                  <span>Middle School (G7-G9)</span>
+                </a>
+                <a href="high.html" class="dropdown-item">
+                  <!-- <i class="fas fa-university" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                  <span>High School (G10-G12)</span>
+                </a>
+              </div>
+            </li>
+            <!-- <a href="classes.html" class="nav-item nav-link">Classes</a> -->
+            <a href="students-wellbeing.html" class="nav-item nav-link"
+              >Students Wellbeing</a
+            >
+
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <div class="dropdown-menu">
+                <a href="admissions.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-clipboard-list"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-process-100.png" width="50" height="50" alt="">
+                  <span>Admissions Process</span>
+                </a>
+                <a href="transportation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-transportation-100.png" width="50" height="50" alt="">
+                  <span>School Transportation</span>
+                </a>
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-file-signature"
+                    style="background: #4caf50"
+                  ></i> -->
+                  <img src="/img/icons/icons8-cv-100.png" width="50" height="50" alt="">
+                  <span>Apply Now</span>
+                </a>
+              </div>
+            </div>
+                        <a href="staff.html" class="nav-item nav-link">Staff</a>
+            <a href="events.html" class="nav-item nav-link">Events</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+          </div>
+          <!-- <a href="" class="btn btn-primary rounded-pill px-3 d-none d-lg-block"
+            >Join Us<i class="fa fa-arrow-right ms-3"></i
+          ></a> -->
+        </div>
+      </nav>
+      <!-- Navbar End -->
+
+
+       <!-- Page Header Start -->
+<div class="page-header-wrapper bg-white">
+  <div class="container py-5">
+    <div class="d-flex flex-column justify-content-between" style="min-height: 120px;">
+      <!-- Title - Centered at top -->
+      <div class="text-center mb-4">
+        <h1 class="display-4 fw-bold text-primary mb-0">Learning</h1>
+      </div>
+      
+      <!-- Breadcrumb - Bottom left -->
+      <div class="mt-auto">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Learning</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Page Header End -->
+
+      <!-- Programs Section Start -->
+      <div class="container-xxl py-5" style="background: #f8f9fa">
+        <div class="container">
+          <div
+            class="text-center mx-auto mb-5 wow fadeInUp"
+            style="max-width: 800px"
+          >
+            <h1 class="mb-3">Our Programs</h1>
+            <p class="lead">
+              Explore our comprehensive educational programs designed to nurture
+              young minds at every stage of development.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <!-- Program 1 -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div
+                class="program-item bg-white p-4 rounded-3 h-100 position-relative overflow-hidden"
+              >
+                <div class="d-flex align-items-center mb-4">
+                  <div
+                    class="icon-box bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i class="fas fa-school" style="font-size: 1.5rem"></i>
+                  </div>
+                  <h4 class="ms-3 mb-0">Elementary School</h4>
+                </div>
+                <p class="mb-4">
+                  Building strong foundations in core subjects while fostering
+                  creativity and curiosity for young learners.
+                </p>
+                <a href="elementary.html" class="btn btn-outline-primary btn-sm"
+                  >Learn More <i class="fas fa-arrow-right ms-2"></i
+                ></a>
+              </div>
+            </div>
+
+            <!-- Program 2 -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div
+                class="program-item bg-white p-4 rounded-3 h-100 position-relative overflow-hidden"
+              >
+                <div class="d-flex align-items-center mb-4">
+                  <div
+                    class="icon-box bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i class="fas fa-user-graduate" style="font-size: 1.5rem"></i>
+                  </div>
+                  <h4 class="ms-3 mb-0">Middle School</h4>
+                </div>
+                <p class="mb-4">
+                  Encouraging exploration and critical thinking while supporting
+                  social and emotional development.
+                </p>
+                <a href="middle.html" class="btn btn-outline-primary btn-sm"
+                  >Learn More <i class="fas fa-arrow-right ms-2"></i
+                ></a>
+              </div>
+            </div>
+
+            <!-- Program 3 -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div
+                class="program-item bg-white p-4 rounded-3 h-100 position-relative overflow-hidden"
+              >
+                <div class="d-flex align-items-center mb-4">
+                  <div
+                    class="icon-box bg-primary text-white rounded-circle d-flex align-items-center justify-content-center"
+                    style="width: 60px; height: 60px"
+                  >
+                    <i class="fas fa-university" style="font-size: 1.5rem"></i>
+                  </div>
+                  <h4 class="ms-3 mb-0">High School</h4>
+                </div>
+                <p class="mb-4">
+                  Preparing students for university and beyond with a rigorous
+                  academic curriculum and advanced study options.
+                </p>
+                <a href="high.html" class="btn btn-outline-primary btn-sm"
+                  >Learn More <i class="fas fa-arrow-right ms-2"></i
+                ></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Programs Section End -->
+
+      <!-- Mobile App Download Section Start -->
+      <div class="container-xxl py-5" style="background: linear-gradient(135deg, #f8f9fc 0%, #ffffff 100%);">
+        <div class="container">
+          <div class="row align-items-center gy-5">
+            <!-- App Preview & Info -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="app-showcase-card bg-white rounded-4 shadow-lg p-5 position-relative overflow-hidden">
+                <!-- Decorative Background Elements -->
+                <div class="app-bg-pattern"></div>
+                
+                <!-- App Icon & Name -->
+                <div class="text-center mb-4">
+                  <div class="app-icon-wrapper mx-auto mb-4 position-relative">
+                    <div class="app-icon-shadow"></div>
+                    <img src="img/favicon2.png" alt="Royal Canadian School App" class="app-icon-img">
+                  </div>
+                  <h2 class="app-name mb-2">Royal Canadian School</h2>
+                  <p class="app-tagline text-muted mb-4">Official Mobile Learning Platform</p>
+                </div>
+
+                <!-- App Features -->
+                <div class="app-features mb-4">
+                  <div class="row g-3">
+                    <div class="col-6">
+                      <div class="feature-item d-flex align-items-center">
+                        <div class="feature-icon me-3">
+                          <i class="fas fa-book-reader text-primary"></i>
+                        </div>
+                        <div>
+                          <small class="text-muted d-block">Courses & Lessons</small>
+                          <strong class="small">Easy Access</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="feature-item d-flex align-items-center">
+                        <div class="feature-icon me-3">
+                          <i class="fas fa-bell text-primary"></i>
+                        </div>
+                        <div>
+                          <small class="text-muted d-block">Real-time</small>
+                          <strong class="small">Notifications</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="feature-item d-flex align-items-center">
+                        <div class="feature-icon me-3">
+                          <i class="fas fa-calendar-check text-primary"></i>
+                        </div>
+                        <div>
+                          <small class="text-muted d-block">Schedule &</small>
+                          <strong class="small">Attendance</strong>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-6">
+                      <div class="feature-item d-flex align-items-center">
+                        <div class="feature-icon me-3">
+                          <i class="fas fa-comments text-primary"></i>
+                        </div>
+                        <div>
+                          <small class="text-muted d-block">Integrated</small>
+                          <strong class="small">Messaging</strong>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Download Buttons -->
+                <div class="download-buttons text-center">
+                  <div class="row g-3 justify-content-center">
+                    <div class="col-auto">
+                      <a href="https://play.google.com/store/apps/details?id=com.winix.rcs" 
+                         target="_blank" 
+                         rel="noopener noreferrer"
+                         class="store-btn google-play-btn">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/7/78/Google_Play_Store_badge_EN.svg" 
+                             alt="Get it on Google Play" 
+                             class="store-badge-img">
+                      </a>
+                    </div>
+                    <div class="col-auto">
+                      <a href="https://apps.apple.com/us/app/royal-canadian-school/id6754881037" 
+                         target="_blank" 
+                         rel="noopener noreferrer"
+                         class="store-btn app-store-btn">
+                        <img src="https://tools.applemediaservices.com/api/badges/download-on-the-app-store/black/en-us?size=250x83&releaseDate=1696896000" 
+                             alt="Download on the App Store" 
+                             class="store-badge-img">
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- App Description & Benefits -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="ps-lg-4">
+                <h1 class="display-5 fw-bold mb-4" style="background: linear-gradient(135deg, var(--primary), var(--dark)); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">
+                  Download Our Mobile App
+                </h1>
+                <p class="lead text-muted mb-4">
+                  Stay connected with Royal Canadian School wherever you are. Our official mobile app brings the entire learning experience to your fingertips.
+                </p>
+                
+                <div class="app-benefits mb-5">
+                  <!-- <div class="benefit-item mb-4">
+                    <div class="d-flex align-items-start">
+                      <div class="benefit-icon me-3">
+                        <i class="fas fa-check-circle text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="mb-2">Access All Courses & Assignments</h5>
+                        <p class="text-muted mb-0">Easily access all your courses, lessons, and assignments from anywhere, anytime.</p>
+                      </div>
+                    </div>
+                  </div> -->
+                  
+                  <div class="benefit-item mb-4">
+                    <div class="d-flex align-items-start">
+                      <div class="benefit-icon me-3">
+                        <i class="fas fa-check-circle text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="mb-2">Real-time Updates & Notifications</h5>
+                        <p class="text-muted mb-0">Receive instant notifications for new lessons, quizzes, announcements, and school news.</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="benefit-item mb-4">
+                    <div class="d-flex align-items-start">
+                      <div class="benefit-icon me-3">
+                        <i class="fas fa-check-circle text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="mb-2">Track Progress & Performance</h5>
+                        <p class="text-muted mb-0">Check your schedule, grades, and attendance instantly. Stay updated with your learning progress.</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="benefit-item mb-4">
+                    <div class="d-flex align-items-start">
+                      <div class="benefit-icon me-3">
+                        <i class="fas fa-check-circle text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="mb-2">Seamless Communication</h5>
+                        <p class="text-muted mb-0">Communicate with classmates and teachers through integrated messaging features.</p>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div class="benefit-item">
+                    <div class="d-flex align-items-start">
+                      <div class="benefit-icon me-3">
+                        <i class="fas fa-check-circle text-primary"></i>
+                      </div>
+                      <div>
+                        <h5 class="mb-2">Works Online & Offline</h5>
+                        <p class="text-muted mb-0">Enjoy continuous learning access whether you're online or offline.</p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="app-tech-badge bg-light rounded-3 p-3 d-inline-block">
+                  <small class="text-muted d-flex align-items-center">
+                    <i class="fas fa-code me-2 text-primary"></i>
+                    Built on Moodle technology • Custom interface for Royal Canadian School
+                  </small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Mobile App Download Section End -->
+
+      <!-- Learning Main Page Content -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div
+            class="text-center mx-auto mb-5 wow fadeInUp"
+            style="max-width: 800px"
+          >
+            <h1 class="mb-3">Our Learning Programs</h1>
+            <p class="lead">
+              Explore our comprehensive educational programs designed to nurture
+              young minds at every stage of development.
+            </p>
+          </div>
+
+          <!-- KG & Elementary Section -->
+          <div class="row mb-5 align-items-center">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <img
+                src="img/header/1.jpg"
+                alt="KG & Elementary School"
+                class="img-fluid rounded shadow"
+              />
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+              <h2 class="mb-4">KG & Elementary School (G1-G6)</h2>
+              <p>
+                Our elementary program focuses on building strong foundations in
+                core subjects while fostering creativity and curiosity. We
+                provide a nurturing environment where young learners can thrive.
+              </p>
+              <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <span
+                      class="fas fa-book-open text-primary me-2"
+                      style="font-size: 2rem"></span>
+                    <h5 class="mb-0">Core Subjects</h5>
+                  </div>
+                  <ul class="list-unstyled ps-4">
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-pen text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      English Language Arts
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-calculator text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Mathematics
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-flask text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Science
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-globe-americas text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Social Studies
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <span
+                      class="fas fa-palette text-primary me-2"
+                      style="font-size: 2rem"></span>
+                    <h5 class="mb-0">Enrichment</h5>
+                  </div>
+                  <ul class="list-unstyled ps-4">
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-paint-brush text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Art & Music
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-futbol text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Physical Education
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-pen text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Arabic Language
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-language text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Second Language
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <a
+                href="elementary.html"
+                class="btn btn-primary btn-lg mt-2"
+              >
+                <span class="d-flex align-items-center">
+                  View Curriculum Details
+                  <i class="fas fa-arrow-right ms-2"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Middle School Section -->
+          <div class="row my-5 py-5 align-items-center rounded-4">
+            <div class="col-lg-6 order-lg-2 wow fadeInUp" data-wow-delay="0.1s">
+              <img
+                src="img/header/3.jpg"
+                alt="Middle School"
+                class="img-fluid rounded shadow"
+              />
+            </div>
+            <div class="col-lg-6 order-lg-1 wow fadeInUp" data-wow-delay="0.3s">
+              <h2 class="mb-4">Middle School (G7-G9)</h2>
+              <p>
+                Our middle school program encourages exploration and critical
+                thinking, preparing students for the challenges of high school
+                while supporting their social and emotional development.
+              </p>
+              <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <span
+                      class="fas fa-graduation-cap text-primary me-2"
+                      style="font-size: 2rem"></span>
+                    
+                    <h5 class="mb-0">Core Curriculum</h5>
+                  </div>
+                  <ul class="list-unstyled ps-4">
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-book text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      English & Literature
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-square-root-alt text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Mathematics
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-flask text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Science
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-globe-americas text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Social Studies
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <i
+                      class="fas fa-laptop-code text-primary me-2"
+                      style="font-size: 2rem"></i>
+                    <h5 class="mb-0">Specialized Learning</h5>
+                  </div>
+                  <ul class="list-unstyled ps-4">
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-terminal text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Technology & Coding
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-language text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Foreign Languages
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-music text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Arts & Music
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-basketball-ball text-primary me-2"
+                        style="font-size: 1.25rem"></span
+                      >
+                      Physical Education
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <a href="middle.html" class="btn btn-primary btn-lg mt-2">
+                <span class="d-flex align-items-center">
+                  View Curriculum Details
+                  <i class="fas fa-arrow-right ms-2"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- High School Section -->
+          <div class="row my-5 py-5 align-items-center">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <img
+                src="img/header/2.jpg"
+                alt="High School"
+                class="img-fluid rounded shadow"
+              />
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+              <h2 class="mb-4">High School (G10-G12)</h2>
+              <p>
+                Our high school program prepares students for university and
+                beyond, offering a rigorous academic curriculum with
+                opportunities for advanced study and personal growth.
+              </p>
+              <div class="row mt-4">
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <span
+                      class="fas fa-graduation-cap text-primary me-2"
+                      style="font-size: 2rem"></span>
+                  
+                    <h5 class="mb-0">Academic Tracks</h5>
+                  </div>
+                  <ul class="list-unstyled ps-4">
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-flask text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Science
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-square-root-alt text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Math
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-language text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      English
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-globe-africa text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Arabic
+                    </li>
+                  </ul>
+                </div>
+                <div class="col-md-6 mb-4">
+                  <div class="d-flex align-items-center mb-3">
+                    <span
+                      class="fas fa-chart-line text-primary me-2"
+                      style="font-size: 2rem"></span>
+                    
+                    <h5 class="mb-0">Advanced Programs</h5>
+                  </div>
+                  <ul class="list-unstyled ps-4">
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-dna text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Biology
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-atom text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      Physics
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-landmark text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      History
+                    </li>
+                    <li class="mb-2 d-flex align-items-center">
+                      <span
+                        class="fas fa-laptop-code text-primary me-2"
+                        style="font-size: 1.25rem"></span>
+                      National Education
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <a href="high.html" class="btn btn-primary btn-lg mt-2">
+                <span class="d-flex align-items-center">
+                  View Curriculum Details
+                  <i class="fas fa-arrow-right ms-2"></i>
+                </span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+       <!-- Footer Start -->
+      <div
+        class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn"
+        data-wow-delay="0.1s"
+      >
+        <div class="container pb-5">
+          <div class="bg-dark text-start pb-4">
+            <img
+              src="img/logo-red-2.png"
+              alt="School Logo"
+              class="img-fluid"
+              style="max-height: 70px; margin: 0 auto"
+            />
+          </div>
+          <div class="row gy-5">
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get In Touch</h3>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-3"></i>DC-SC-3, LAND R2, THE RESIDENTIAL NEIGHBOURHOOD,
+                              NEW CAIRO (THE NEW ADMINISTRATION CAPITAL)
+                              EGYPT
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-phone-alt me-3"></i>+201289955185
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>info@rcs.edu.eg
+              </p>
+<p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>admissions@rcs.edu.eg
+              </p>
+              <div class="d-flex pt-2">
+                <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/royalcanadianschool/"  target="_blank"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/royalcanadianschool"  target="_blank"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@royalcanadianschool" target="_blank"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/company/rcsinegypt/" target="_blank"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Quick Links</h3>
+              <a class="btn btn-link text-white-50" href="vision-mission-values.html">About Us</a>
+              <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+              <a class="btn btn-link text-white-50" href="why-rcs.html">Our Services</a>
+              <!-- <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+              <a class="btn btn-link text-white-50" href=""
+                >Terms & Condition</a
+              > -->
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Photo Gallery</h3>
+              <div class="row g-2 pt-2">
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-1.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-2.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-3.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-4.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-5.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-6.jpg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get in Touch</h3>
+<p>Reach out to our team with your questions or inquiries. We’ll get back to you as soon as possible.</p>
+
+              <form
+                class="position-relative mx-auto"
+                style="max-width: 400px"
+                onsubmit="sendEmail(event)"
+              >
+                <input
+                  id="userEmail"
+                  class="form-control bg-transparent w-100 py-3 ps-4 pe-5"
+                  type="text"
+                  placeholder="Your email"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="copyright">
+            <div class="row">
+              <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" href="/">Royal Canadian School</a>, All
+                Right Reserved.
+
+                <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                <!-- Designed By
+                <a class="border-bottom" href="https://htmlcodex.com"
+                  >HTML Codex</a
+                > -->
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                <div class="footer-menu">
+                  <!-- <a href="">Home</a>
+                  <a href="">Cookies</a> -->
+                  <a href="mailto:info@rcs.edu.eg">Help</a>
+                  <!-- <a href="">FQAs</a> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer End -->
+
+      <!-- whatsapp -->
+      <a
+        href="https://wa.me/1234567890"
+        class="btn btn-lg btn-primary btn-lg-square whatsapp-link"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+
+      <!-- Back to Top -->
+      <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </div>
+
+    <script>
+      function sendEmail(event) {
+        event.preventDefault();
+        const email = document.getElementById("userEmail").value;
+        const subject = "Inquiry from Website";
+        const mailtoLink = `mailto:info@example.com?subject=${encodeURIComponent(
+          subject
+        )}&body=From:%20${encodeURIComponent(email)}%0A%0AMessage:%0A`;
+        window.location.href = mailtoLink;
+      }
+    </script>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

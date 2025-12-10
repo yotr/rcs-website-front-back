@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RCS - Royal Canadian School</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon2.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+      /* Custom carousel height */
+      .header-carousel {
+        max-height: calc(
+          100vh - 80px
+        ); /* 80px is an estimate of the header height */
+      }
+      .header-carousel .owl-carousel-item {
+        height: calc(100vh - 130px);
+        min-height: 500px; /* Minimum height to ensure content is visible */
+      }
+      .header-carousel .owl-carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* Top Bar */
+      .top-bar {
+        background-color: var(--primary);
+        padding: 8px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-bar a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .top-bar .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .top-bar .contact-item {
+        display: flex;
+        align-items: center;
+        color: white;
+        white-space: nowrap;
+      }
+      .top-bar .contact-item i {
+        margin-right: 5px;
+        font-size: 0.9em;
+      }
+      .top-bar .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+      .top-bar .social-icons a:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+      .top-bar .btn-apply {
+        background: white;
+        color: var(--primary) !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-apply:hover {
+        background: #f8f9fa !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .top-bar .btn-parents {
+        border-color: white;
+        color: white !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-parents:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      @media (max-width: 1199.98px) {
+        .top-bar .container > div {
+          justify-content: center !important;
+          text-align: center;
+        }
+        .top-bar .contact-info {
+          justify-content: center;
+          margin-bottom: 8px;
+        }
+        .top-bar .btn-group {
+          margin-top: 8px;
+        }
+      }
+    </style>
+    <!-- Page Header Style -->
+    <style>
+      
+      /* Navbar with professional box shadow */
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+      }
+      
+      /* Page header wrapper with white background - professional style */
+      .page-header-wrapper {
+        background: white;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+      
+      .page-header-wrapper .container {
+        position: relative;
+      }
+      
+      /* Professional title styling */
+      .page-header-wrapper h1 {
+        letter-spacing: -0.5px;
+        font-weight: 700;
+      }
+      
+      /* Breadcrumb styling - professional */
+      .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "/";
+        color: #adb5bd;
+        padding: 0 0.75rem;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      
+      .breadcrumb-item.active {
+        color: #495057;
+        font-weight: 500;
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <div class="test-test bg-white p-0">
+      <!-- Spinner Start -->
+      <div
+        id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        >
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <!-- Spinner End -->
+
+      <!-- Top Bar Start -->
+      <div class="top-bar">
+        <div class="container">
+          <div
+            class="d-flex flex-column flex-lg-row justify-content-between align-items-center"
+          >
+            <div class="contact-info mb-2 mb-lg-0">
+              <a href="mailto:info@rcs.edu.eg" class="contact-item">
+                <i class="fas fa-envelope"></i>info@rcs.edu.eg
+              </a>
+              <a href="tel:+201289831111" class="contact-item">
+                <i class="fas fa-phone-alt"></i>+201289831111
+              </a>
+              <a
+                href="tel:+201289955185"
+                class="contact-item d-none d-md-inline-flex"
+              >
+                <i class="fas fa-phone-alt"></i>+201289955185
+              </a>
+              <span class="contact-item d-none d-lg-inline-flex">
+                <i class="fas fa-phone-alt"></i>PEI +15877427085
+              </span>
+              
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="social-icons me-3">
+                <a href="https://www.facebook.com/royalcanadianschool"  target="_blank" title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.instagram.com/royalcanadianschool/"  target="_blank"title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                >
+                <a href="https://www.youtube.com/@royalcanadianschool" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+              <div class="btn-group">
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply btn-sm rounded-pill me-2"
+                  >Apply</a
+                >
+                <a href="https://winix.rcs.edu.eg/login/index.php" target="_blank" class="btn btn-parents btn-sm rounded-pill"
+                  >Parents Support</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Top Bar End -->
+
+      <!-- Navbar Start -->
+      <nav
+        class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0"
+        style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);"
+      >
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="img/logo-red-1.png"
+            alt="School Logo"
+            class="img-fluid"
+            style="max-height: 60px"
+          />
+        </a>
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav mx-auto">
+            <a href="index.html" class="nav-item nav-link">Home</a>
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle active"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <div class="dropdown-menu">
+                <a href="vision-mission-values.html" class="dropdown-item">
+                  <!-- <i class="fas fa-bullseye" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-values-100.png" width="50" height="50" alt="">
+                  <span>RCS Vison, Mission & Values</span>
+                </a>
+                <a href="why-rcs.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-question-circle"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-why-100.png" width="50" height="50" alt="">
+                  <span>Why RCS?</span>
+                </a>
+                <a href="head-of-school-message.html" class="dropdown-item">
+                  <!-- <i class="fas fa-user-tie" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-manager-100.png" width="50" height="50" alt="">
+                  <span>Head of School Message</span>
+                </a>
+                <a href="accreditation.html" class="dropdown-item">
+                  <!-- <i class="fas fa-award" style="background: #ff9800"></i> -->
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                  <span>Accreditation</span>
+                </a>
+                <a href="leadership.html" class="dropdown-item active">
+                  <!-- <i class="fas fa-users" style="background: #ff2600"></i> -->
+                  <img src="/img/icons/icons8-leadership-100.png" width="50" height="50" alt="">
+                  <span>Leadership</span>
+                </a>
+                <a href="qualified-staff.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ffc107"
+                  ></i> -->
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                  <span>Qualified Staff</span>
+                </a>
+                <a href="our-campus.html" class="dropdown-item">
+                  <!-- <i class="fas fa-school" style="background: #06ffd6"></i> -->
+                  <img src="/img/icons/icons8-notre-dame-100.png" width="50" height="50" alt="">
+                  <span>Our Campus</span>
+                </a>
+                <a href="gallery.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-gallery-100.png" width="50" height="50" alt="">
+                  <span>Gallery</span>
+                </a>
+              </div>
+            </div>
+            <li class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Learning</a
+              >
+              <div class="dropdown-menu">
+                <a href="learning.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-graduation-cap"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                  <span>Learning Overview</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">School Divisions</h6>
+                <a href="elementary.html" class="dropdown-item">
+                  <!-- <i class="fas fa-baby" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-numbers-96.png" width="50" height="50" alt="">
+                  <span>KG & Elementary (G1-G6)</span>
+                </a>
+                <a href="middle.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ff9800"
+                  ></i> -->
+                  <img src="/img/icons/icons8-school-100.png" width="50" height="50" alt="">
+                  <span>Middle School (G7-G9)</span>
+                </a>
+                <a href="high.html" class="dropdown-item">
+                  <!-- <i class="fas fa-university" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                  <span>High School (G10-G12)</span>
+                </a>
+              </div>
+            </li>
+            <!-- <a href="classes.html" class="nav-item nav-link">Classes</a> -->
+            <a href="students-wellbeing.html" class="nav-item nav-link"
+              >Students Wellbeing</a
+            >
+
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <div class="dropdown-menu">
+                <a href="admissions.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-clipboard-list"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-process-100.png" width="50" height="50" alt="">
+                  <span>Admissions Process</span>
+                </a>
+                <a href="transportation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-transportation-100.png" width="50" height="50" alt="">
+                  <span>School Transportation</span>
+                </a>
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-file-signature"
+                    style="background: #4caf50"
+                  ></i> -->
+                  <img src="/img/icons/icons8-cv-100.png" width="50" height="50" alt="">
+                  <span>Apply Now</span>
+                </a>
+              </div>
+            </div>
+                        <a href="staff.html" class="nav-item nav-link">Staff</a>
+            <a href="events.html" class="nav-item nav-link">Events</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+          </div>
+          <!-- <a href="" class="btn btn-primary rounded-pill px-3 d-none d-lg-block"
+            >Join Us<i class="fa fa-arrow-right ms-3"></i
+          ></a> -->
+        </div>
+      </nav>
+      <!-- Navbar End -->
+
+      <!-- Page Header Start -->
+<div class="page-header-wrapper bg-white">
+  <div class="container py-5">
+    <div class="d-flex flex-column justify-content-between" style="min-height: 120px;">
+      <!-- Title - Centered at top -->
+      <div class="text-center mb-4">
+        <h1 class="display-4 fw-bold text-primary mb-0">Leadership</h1>
+      </div>
+      
+      <!-- Breadcrumb - Bottom left -->
+      <div class="mt-auto">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Leadership</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Page Header End -->
+
+      <!-- Leadership Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <!-- Section Header -->
+          <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h2 class="mb-4">Our Leadership Team</h2>
+            <p class="mb-5">
+              Our leadership team brings together decades of combined experience in international education, united by a shared vision for academic excellence and student success.
+            </p>
+          </div>
+
+          <!-- Leadership Overview -->
+          <div class="row g-4">
+            <!-- Academic Leadership -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="bg-light rounded p-4 h-100">
+                <div class="d-flex justify-content-center">
+                  <div class="bg-primary bg-gradient d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; border-radius: 10px;">
+                    <i class="fas fa-graduation-cap text-white fs-4"></i>
+                  </div>
+                </div>
+                <h4 class="mb-3 text-center">Academic Leadership</h4>
+                <p class="text-center mx-auto" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">Our academic leaders, graduates of top institutions like Harvard, Columbia, and the University of Toronto, bring expertise in curriculum, educational psychology, and innovative teaching to keep our programs globally leading.</p>
+              </div>
+            </div>
+
+            <!-- Professional Experience -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="bg-light rounded p-4 h-100">
+                <div class="d-flex justify-content-center">
+                  <div class="bg-primary bg-gradient d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; border-radius: 10px;">
+                    <i class="fas fa-briefcase text-white fs-4"></i>
+                  </div>
+                </div>
+                <h4 class="mb-3 text-center">Professional Experience</h4>
+                <p class="text-center mx-auto" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">Our leadership team brings over a century of global educational experience, including roles in IB schools, international curriculum development, and advancing innovative classroom technologies.</p>
+              </div>
+            </div>
+
+            <!-- Educational Philosophy -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="bg-light rounded p-4 h-100">
+                <div class="d-flex justify-content-center">
+                  <div class="bg-primary bg-gradient d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px; border-radius: 10px;">
+                    <i class="fas fa-lightbulb text-white fs-4"></i>
+                  </div>
+                </div>
+                <h4 class="mb-3 text-center">Educational Philosophy</h4>
+                <p class="text-center mx-auto" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">We champion student-centered learning that builds critical thinking, creativity, and global citizenship. With strong academics and personalized support, we nurture holistic growth and prepare students for both exams and real-world success.</p>
+              </div>
+            </div>
+          </div>
+
+          <hr class="hr my-5" />
+
+          <!-- Leadership Profiles -->
+          <div class="row justify-content-center g-4 mt-5">
+            <div class="col-12 text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+              <h2 class="mb-3">Meet Our Leaders</h2>
+              <p class="mb-0">Dedicated professionals guiding our institution towards excellence in education</p>
+            </div>
+
+            <!-- First Row - 2 Profiles -->
+            <div class="row justify-content-center g-4">
+
+              <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/dr-sayd-1.jpg" alt="School Principal" class="img-fluid h-100 w-100">
+                  </div>
+                  <h4 class="mb-1">Dr. Sayd Eissa</h4>
+                  <p class="text-primary fw-bold mb-3">Chairman</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">Brings visionary leadership and a deep commitment to educational excellence. With extensive experience in management and institutional development, he strives to create a culture of innovation. Under his guidance, the institution continues to empower learners and educators.</p>
+                </div>
+              </div>
+              
+              <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/othman.jpeg" alt="School Principal" class="img-fluid h-100 w-100">
+                  </div>
+                  <h4 class="mb-1">Dr. Othman Abd El-bary</h4>
+                  <p class="text-primary fw-bold mb-3">Board Of Directors</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">The Board of Directors at Royal Canadian School provides strategic leadership, governance, and vision to ensure the school’s continued excellence. Guided by a commitment to high academic standards, integrity, and student-centered growth, the Board oversees long-term planning, policy development, and institutional accountability.</p>
+                </div>
+              </div>
+              
+              <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/emil.jpeg" alt="School Principal" class="img-fluid h-100 w-100">
+                  </div>
+                  <h4 class="mb-1">Dr. Emil Samarah</h4>
+                  <p class="text-primary fw-bold mb-3">Board Of Directors</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">A forward-thinking educational strategist, Dr. Emil brings deep expertise in academic innovation, institutional growth, and technology integration. His visionary leadership drives future-ready programs while upholding exceptional academic standards.</p>
+                </div>
+              </div>
+              
+              <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/dr-kenneth.JPG" alt="School Principal" class="img-fluid h-100 w-100">
+                  </div>
+                  <h4 class="mb-1">Dr. Ken Imperato</h4>
+                  <p class="text-primary fw-bold mb-3">Board Advisor/Quality Assurance Officer</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">Advises the RCS Board on matters of effective school governance practices, including devising a Board support and accountability model for all aspects of RCS.  He brings over three decades of educational leadership experience at the school, cluster, state/provincial, national (USA) and international levels.</p>
+                </div>
+              </div>
+              <div class="col-lg-6 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/head-of-school.gif" alt="Academic Director" class="img-fluid h-100 w-100" style="object-fit: cover;">
+                  </div>
+                  <h4 class="mb-1">Mr. Kevin O'Brien</h4>
+                  <p class="text-primary fw-bold mb-3">Head of School</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: justify; text-align-last: center; hyphens: auto;">Provides strategic leadership and direction for the Royal Canadian School, encompassing elementary, middle, and high school levels.
+Fosters a culture of excellence, innovation, and inclusivity across all academic and co-curricular programs.
+Ensures high standards of teaching, learning, and student achievement while upholding the school’s values and vision.</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Second Row - 4 Profiles -->
+            <!-- <div class="row justify-content-center g-4 mt-4">
+              <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/placeholder.jpg" alt="Admissions Director" class="img-fluid h-100 w-100" style="object-fit: cover;">
+                  </div>
+                  <h4 class="mb-1">Ge. Ahmed Ali</h4>
+                  <p class="text-primary fw-bold mb-3">Head Of Operations</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: center; hyphens: auto">Oversees the school’s daily operations, facilities, and administrative functions to ensure a safe, efficient, and supportive learning environment.</p>
+                </div>
+              </div>
+              <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/placeholder.jpg" alt="Academic Director" class="img-fluid h-100 w-100" style="object-fit: cover;">
+                  </div>
+                  <h4 class="mb-1">Dr. Sally Samarat</h4>
+                  <p class="text-primary fw-bold mb-3">Head Of Elementary</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: center; hyphens: auto">
+                    Leads and manages the elementary school division, ensuring high-quality teaching and learning.</p>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/ahmed_fathy.jpeg" alt="Student Affairs" class="img-fluid h-100 w-100">
+                  </div>
+                  <h4 class="mb-1">Dr. Ahmed Fathy</h4>
+                  <p class="text-primary fw-bold mb-3">Head Of Middle/High School</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: center; hyphens: auto">Oversees academic programs, staff, and student development to ensure excellence in the middle and high school divisions.</p>
+                </div>
+              </div>
+
+              <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+                <div class="bg-light rounded p-4 h-100 text-center">
+                  <div class="mx-auto mb-4" style="width: 150px; height: 150px; border-radius: 50%; overflow: hidden; border: 5px solid var(--primary);">
+                    <img src="img/leaders/placeholder.jpg" alt="Finance Director" class="img-fluid h-100 w-100" style="object-fit: cover;">
+                  </div>
+                  <h4 class="mb-1">Dr. Maria Anikina</h4>
+                  <p class="text-primary fw-bold mb-3">Head St. Support Services</p>
+                  <p class="mb-0" style="max-width: 100%; text-align: center; hyphens: auto">Leads parent communication and student support services to foster strong school–home partnerships and holistic student well-being.</p>
+                </div>
+              </div>
+
+             
+            </div> -->
+          </div>
+
+           <hr class="hr my-5" />
+
+          <!-- Leadership Impact -->
+          <div class="row mt-5 wow fadeInUp" data-wow-delay="0.2s">
+            <div class="col-12">
+              <div class="bg-light rounded p-5">
+                <div class="row align-items-center">
+                  <div class="col-lg-4 mb-4 mb-lg-0">
+                    <img src="img/leadership.jpg" alt="Leadership Impact" class="img-fluid rounded">
+                  </div>
+                  <div class="col-lg-8">
+                    <h3 class="mb-4">Our Leadership Impact</h3>
+                    <p class="mb-4">
+                      Under our leadership, we've implemented innovative programs that have significantly enhanced student outcomes. Our team has successfully led initiatives in STEAM education, bilingual programs, and global citizenship education, preparing students to excel in an increasingly interconnected world.
+                    </p>
+                    <p class="mb-0">
+                      We maintain an open-door policy, believing that the best ideas come from collaboration and shared experiences. Our leadership team is committed to continuous improvement, regularly engaging with students, parents, and faculty to ensure our educational approach remains relevant and effective.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Leadership End -->
+
+       <!-- Footer Start -->
+      <div
+        class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn"
+        data-wow-delay="0.1s"
+      >
+        <div class="container pb-5">
+          <div class="bg-dark text-start pb-4">
+            <img
+              src="img/logo-red-2.png"
+              alt="School Logo"
+              class="img-fluid"
+              style="max-height: 70px; margin: 0 auto"
+            />
+          </div>
+          <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get In Touch</h3>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-3"></i>DC-SC-3, LAND R2, THE RESIDENTIAL NEIGHBOURHOOD,
+                              NEW CAIRO (THE NEW ADMINISTRATION CAPITAL)
+                              EGYPT
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-phone-alt me-3"></i>+201289955185
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>info@rcs.edu.eg
+              </p>
+<p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>admissions@rcs.edu.eg
+              </p>
+              <div class="d-flex pt-2">
+                <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/royalcanadianschool/"  target="_blank"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/royalcanadianschool"  target="_blank"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@royalcanadianschool" target="_blank"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/company/rcsinegypt/" target="_blank"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Quick Links</h3>
+              <a class="btn btn-link text-white-50" href="vision-mission-values.html">About Us</a>
+              <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+              <a class="btn btn-link text-white-50" href="why-rcs.html">Our Services</a>
+              <!-- <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+              <a class="btn btn-link text-white-50" href=""
+                >Terms & Condition</a
+              > -->
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Photo Gallery</h3>
+              <div class="row g-2 pt-2">
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-1.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-2.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-3.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-4.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-5.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-6.jpg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get in Touch</h3>
+<p>Reach out to our team with your questions or inquiries. We’ll get back to you as soon as possible.</p>
+
+              <form
+                class="position-relative mx-auto"
+                style="max-width: 400px"
+                onsubmit="sendEmail(event)"
+              >
+                <input
+                  id="userEmail"
+                  class="form-control bg-transparent w-100 py-3 ps-4 pe-5"
+                  type="text"
+                  placeholder="Your email"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="copyright">
+            <div class="row">
+              <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" href="/">Royal Canadian School</a>, All
+                Right Reserved.
+
+                <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                <!-- Designed By
+                <a class="border-bottom" href="https://htmlcodex.com"
+                  >HTML Codex</a
+                > -->
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                <div class="footer-menu">
+                  <!-- <a href="">Home</a>
+                  <a href="">Cookies</a> -->
+                  <a href="mailto:info@rcs.edu.eg">Help</a>
+                  <!-- <a href="">FQAs</a> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer End -->
+
+      <!-- whatsapp -->
+      <a
+        href="https://wa.me/1234567890"
+        class="btn btn-lg btn-primary btn-lg-square whatsapp-link"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+
+      <!-- Back to Top -->
+      <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </div>
+
+    <script>
+      function sendEmail(event) {
+        event.preventDefault();
+        const email = document.getElementById("userEmail").value;
+        const subject = "Inquiry from Website";
+        const mailtoLink = `mailto:info@example.com?subject=${encodeURIComponent(
+          subject
+        )}&body=From:%20${encodeURIComponent(email)}%0A%0AMessage:%0A`;
+        window.location.href = mailtoLink;
+      }
+
+    </script>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

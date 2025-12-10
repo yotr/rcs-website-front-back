@@ -1,0 +1,1396 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>RCS - Royal Canadian School</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon2.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+      /* Custom carousel height */
+      .header-carousel {
+        max-height: calc(
+          100vh - 80px
+        ); /* 80px is an estimate of the header height */
+      }
+      .header-carousel .owl-carousel-item {
+        height: calc(100vh - 130px);
+        min-height: 500px; /* Minimum height to ensure content is visible */
+      }
+      .header-carousel .owl-carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* Top Bar */
+      .top-bar {
+        background-color: var(--primary);
+        padding: 8px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-bar a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .top-bar .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .top-bar .contact-item {
+        display: flex;
+        align-items: center;
+        color: white;
+        white-space: nowrap;
+      }
+      .top-bar .contact-item i {
+        margin-right: 5px;
+        font-size: 0.9em;
+      }
+      .top-bar .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+      .top-bar .social-icons a:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+      .top-bar .btn-apply {
+        background: white;
+        color: var(--primary) !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-apply:hover {
+        background: #f8f9fa !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .top-bar .btn-parents {
+        border-color: white;
+        color: white !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-parents:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      @media (max-width: 1199.98px) {
+        .top-bar .container > div {
+          justify-content: center !important;
+          text-align: center;
+        }
+        .top-bar .contact-info {
+          justify-content: center;
+          margin-bottom: 8px;
+        }
+        .top-bar .btn-group {
+          margin-top: 8px;
+        }
+      }
+    </style>
+
+    <!-- Page Header Style -->
+    <style>
+      
+      /* Navbar with professional box shadow */
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+      }
+      
+      /* Page header wrapper with white background - professional style */
+      .page-header-wrapper {
+        background: white;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+      
+      .page-header-wrapper .container {
+        position: relative;
+      }
+      
+      /* Professional title styling */
+      .page-header-wrapper h1 {
+        letter-spacing: -0.5px;
+        font-weight: 700;
+      }
+      
+      /* Breadcrumb styling - professional */
+      .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "/";
+        color: #adb5bd;
+        padding: 0 0.75rem;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      
+      .breadcrumb-item.active {
+        color: #495057;
+        font-weight: 500;
+      }
+      
+    </style>
+
+    <!-- Custom Video Controls Styles -->
+    <style>
+      /* Custom Video Controls */
+      .custom-video-container {
+        position: relative;
+        height: 100%;
+        min-height: 450px;
+        max-height: 650px;
+      }
+
+      .custom-video-container .video-wrapper {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        min-height: 450px;
+        max-height: 650px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .custom-video-container:hover .custom-video-controls {
+        opacity: 1;
+      }
+
+      .custom-video-container:hover .video-play-overlay {
+        opacity: 1;
+      }
+
+      .custom-video-player {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .custom-video-player:not([poster]) {
+        background: #000;
+      }
+
+      /* Fullscreen Styles */
+      .custom-video-container:fullscreen,
+      .custom-video-container:-webkit-full-screen,
+      .custom-video-container:-moz-full-screen {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        min-height: 100vh !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+      }
+
+      .custom-video-container:fullscreen .video-wrapper,
+      .custom-video-container:-webkit-full-screen .video-wrapper,
+      .custom-video-container:-moz-full-screen .video-wrapper {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        min-height: 100vh !important;
+      }
+
+      .custom-video-container:fullscreen .custom-video-player,
+      .custom-video-container:-webkit-full-screen .custom-video-player,
+      .custom-video-container:-moz-full-screen .custom-video-player {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        object-fit: contain;
+      }
+
+      .custom-video-container:fullscreen .custom-video-controls,
+      .custom-video-container:-webkit-full-screen .custom-video-controls,
+      .custom-video-container:-moz-full-screen .custom-video-controls {
+        width: 100vw !important;
+        bottom: 0;
+      }
+
+      .custom-video-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+        padding: 10px 15px 15px 15px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 10;
+        margin: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .custom-video-container.playing .custom-video-controls {
+        opacity: 0;
+      }
+
+      .custom-video-container.playing:hover .custom-video-controls {
+        opacity: 1;
+      }
+
+      .custom-video-container:not(.playing) .custom-video-controls {
+        opacity: 0;
+      }
+
+      .custom-video-container:not(.playing):hover .custom-video-controls {
+        opacity: 1;
+      }
+
+      .video-progress-container {
+        margin-bottom: 10px;
+      }
+
+      .video-progress-bar {
+        position: relative;
+        height: 6px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 3px;
+        cursor: pointer;
+      }
+
+      .video-progress-filled {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        background: var(--primary);
+        border-radius: 3px;
+        transition: width 0.1s ease;
+      }
+
+      .video-progress-slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        margin: 0;
+      }
+
+      .video-controls-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .video-control-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .video-control-btn:hover {
+        color: var(--primary);
+        transform: scale(1.1);
+      }
+
+      .video-time-display {
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .video-volume-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .volume-slider-container {
+        width: 0;
+        overflow: hidden;
+        transition: width 0.3s ease;
+      }
+
+      .video-volume-control:hover .volume-slider-container {
+        width: 80px;
+      }
+
+      .volume-slider {
+        width: 100%;
+        height: 4px;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        outline: none;
+      }
+
+      .volume-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 12px;
+        height: 12px;
+        background: var(--primary);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .volume-slider::-moz-range-thumb {
+        width: 12px;
+        height: 12px;
+        background: var(--primary);
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+      }
+
+      .video-play-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.2);
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        z-index: 15;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+
+      .video-play-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .video-play-button {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: transparent;
+        border: 4px solid rgba(255, 255, 255, 0.9);
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        padding-left: 8px;
+        pointer-events: auto;
+        position: relative;
+        z-index: 16;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+
+      .video-play-button:hover {
+        transform: scale(1.15);
+        background: rgba(173, 29, 55, 0.9);
+        box-shadow: 0 6px 25px rgba(173, 29, 55, 0.6);
+        border-color: rgba(255, 255, 255, 1);
+      }
+
+      .video-play-button:active {
+        transform: scale(1.05);
+      }
+
+      .custom-video-container.playing .video-play-overlay {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @media (max-width: 768px) {
+        .video-controls-bottom {
+          flex-wrap: wrap;
+        }
+
+        .video-time-display {
+          font-size: 0.8rem;
+        }
+
+        .video-control-btn {
+          font-size: 1rem;
+          padding: 6px 10px;
+        }
+
+        .video-play-button {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+        }
+
+        .volume-slider-container {
+          display: none;
+        }
+      }
+    </style>
+
+  </head>
+
+  <body>
+    <div class="test-test bg-white p-0">
+      <!-- Spinner Start -->
+      <div
+        id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        >
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <!-- Spinner End -->
+
+      <!-- Top Bar Start -->
+      <div class="top-bar">
+        <div class="container">
+          <div
+            class="d-flex flex-column flex-lg-row justify-content-between align-items-center"
+          >
+            <div class="contact-info mb-2 mb-lg-0">
+              <a href="mailto:info@rcs.edu.eg" class="contact-item">
+                <i class="fas fa-envelope"></i>info@rcs.edu.eg
+              </a>
+              <a href="tel:+201289831111" class="contact-item">
+                <i class="fas fa-phone-alt"></i>+201289831111
+              </a>
+              <a
+                href="tel:+201289955185"
+                class="contact-item d-none d-md-inline-flex"
+              >
+                <i class="fas fa-phone-alt"></i>+201289955185
+              </a>
+              <span class="contact-item d-none d-lg-inline-flex">
+                <i class="fas fa-phone-alt"></i>PEI +15877427085
+              </span>
+              
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="social-icons me-3">
+                <a href="https://www.facebook.com/royalcanadianschool"  target="_blank" title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.instagram.com/royalcanadianschool/"  target="_blank"title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                >
+                <a href="https://www.youtube.com/@royalcanadianschool" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+              <div class="btn-group">
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply btn-sm rounded-pill me-2"
+                  >Apply</a
+                >
+                <a href="https://winix.rcs.edu.eg/login/index.php" target="_blank" class="btn btn-parents btn-sm rounded-pill"
+                  >Parents Support</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Top Bar End -->
+
+      <!-- Navbar Start -->
+      <nav
+        class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0"
+        style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);"
+      >
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="img/logo-red-1.png"
+            alt="School Logo"
+            class="img-fluid"
+            style="max-height: 60px"
+          />
+        </a>
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav mx-auto">
+            <a href="index.html" class="nav-item nav-link">Home</a>
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle active"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <div class="dropdown-menu">
+                <a href="vision-mission-values.html" class="dropdown-item">
+                  <!-- <i class="fas fa-bullseye" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-values-100.png" width="50" height="50" alt="">
+                  <span>RCS Vison, Mission & Values</span>
+                </a>
+                <a href="why-rcs.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-question-circle"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-why-100.png" width="50" height="50" alt="">
+                  <span>Why RCS?</span>
+                </a>
+                <a href="head-of-school-message.html" class="dropdown-item active">
+                  <!-- <i class="fas fa-user-tie" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-manager-100.png" width="50" height="50" alt="">
+                  <span>Head of School Message</span>
+                </a>
+                <a href="accreditation.html" class="dropdown-item">
+                  <!-- <i class="fas fa-award" style="background: #ff9800"></i> -->
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                  <span>Accreditation</span>
+                </a>
+                <a href="leadership.html" class="dropdown-item">
+                  <!-- <i class="fas fa-users" style="background: #ff2600"></i> -->
+                  <img src="/img/icons/icons8-leadership-100.png" width="50" height="50" alt="">
+                  <span>Leadership</span>
+                </a>
+                <a href="qualified-staff.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ffc107"
+                  ></i> -->
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                  <span>Qualified Staff</span>
+                </a>
+                <a href="our-campus.html" class="dropdown-item">
+                  <!-- <i class="fas fa-school" style="background: #06ffd6"></i> -->
+                  <img src="/img/icons/icons8-notre-dame-100.png" width="50" height="50" alt="">
+                  <span>Our Campus</span>
+                </a>
+                <a href="gallery.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-gallery-100.png" width="50" height="50" alt="">
+                  <span>Gallery</span>
+                </a>
+              </div>
+            </div>
+            <li class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Learning</a
+              >
+              <div class="dropdown-menu">
+                <a href="learning.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-graduation-cap"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                  <span>Learning Overview</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">School Divisions</h6>
+                <a href="elementary.html" class="dropdown-item">
+                  <!-- <i class="fas fa-baby" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-numbers-96.png" width="50" height="50" alt="">
+                  <span>KG & Elementary (G1-G6)</span>
+                </a>
+                <a href="middle.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ff9800"
+                  ></i> -->
+                  <img src="/img/icons/icons8-school-100.png" width="50" height="50" alt="">
+                  <span>Middle School (G7-G9)</span>
+                </a>
+                <a href="high.html" class="dropdown-item">
+                  <!-- <i class="fas fa-university" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                  <span>High School (G10-G12)</span>
+                </a>
+              </div>
+            </li>
+            <!-- <a href="classes.html" class="nav-item nav-link">Classes</a> -->
+            <a href="students-wellbeing.html" class="nav-item nav-link"
+              >Students Wellbeing</a
+            >
+
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <div class="dropdown-menu">
+                <a href="admissions.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-clipboard-list"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-process-100.png" width="50" height="50" alt="">
+                  <span>Admissions Process</span>
+                </a>
+                <a href="transportation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-transportation-100.png" width="50" height="50" alt="">
+                  <span>School Transportation</span>
+                </a>
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-file-signature"
+                    style="background: #4caf50"
+                  ></i> -->
+                  <img src="/img/icons/icons8-cv-100.png" width="50" height="50" alt="">
+                  <span>Apply Now</span>
+                </a>
+              </div>
+            </div>
+                        <a href="staff.html" class="nav-item nav-link">Staff</a>
+            <a href="events.html" class="nav-item nav-link">Events</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+          </div>
+          <!-- <a href="" class="btn btn-primary rounded-pill px-3 d-none d-lg-block"
+            >Join Us<i class="fa fa-arrow-right ms-3"></i
+          ></a> -->
+        </div>
+      </nav>
+      <!-- Navbar End -->
+
+      <!-- Page Header Start -->
+<div class="page-header-wrapper bg-white">
+  <div class="container py-5">
+    <div class="d-flex flex-column justify-content-between" style="min-height: 120px;">
+      <!-- Title - Centered at top -->
+      <div class="text-center mb-4">
+        <h1 class="display-4 fw-bold text-primary mb-0">Head of School Message</h1>
+      </div>
+      
+      <!-- Breadcrumb - Bottom left -->
+      <div class="mt-auto">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Head of School Message</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Page Header End -->
+
+
+      <!-- Head of School Message Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row gy-5 align-items-center">
+            <div class="col-lg-4 wow fadeInUp" data-wow-delay="0.1s">
+              <div
+                class="position-relative overflow-hidden rounded-circle text-center"
+              >
+                <img
+                  class="img-fluid rounded-circle"
+                  width="200"
+                  height="200"
+                  src="img/head-of-school.gif"
+                  alt="Mr. Kevin O'Brien - Head of School"
+                  style="object-fit: cover"
+                />
+              </div>
+              <div class="text-center mt-4">
+                <h4 class="mb-1">Mr. Kevin O'Brien</h4>
+                <p class="text-muted mb-0">Head of School</p>
+              </div>
+            </div>
+            <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.3s">
+              <h1 class="display-5 mb-4">
+                Our Principal
+              </h1>
+              <p class="mb-4">
+                The RCS Board of Governors is pleased to announce the
+                appointment of Mr. Kevin O'Brien as our Interim Principal,
+                effective immediately.
+              </p>
+              <p class="mb-4">
+                Mr. O'Brien brings with him a wealth of experience, having over
+                40 years of teaching and leadership experience in Canadian
+                curricula across four provinces, including his home province of
+                Nova Scotia.
+              </p>
+              <p class="mb-4">
+                Nova Scotia shares many educational similarities with Prince
+                Edward Island, enriching his connection with our school.
+                Additionally, Mr. O'Brien has served as a principal in 5
+                Canadian schools in China for the past 7 years, showcasing his
+                ability to lead in diverse educational settings.
+              </p>
+              <p class="mb-5">
+                Please join us in extending a warm welcome to Mr. O'Brien as he
+                takes on this pivotal role in our school's journey. We are
+                confident that his experience and leadership will significantly
+                contribute to the continued success of our students and
+                community.
+              </p>
+              <div class="d-flex align-items-center">
+                <div
+                  class="border-top border-2 border-primary"
+                  style="width: 80px"
+                ></div>
+                <div class="ms-3">
+                  <h5 class="mb-0">Sincerely,</h5>
+                  <h4 class="mb-0 text-primary">Mr. Kevin O'Brien</h4>
+                  <p class="mb-0">Head of School</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Head of School Message End -->
+
+      <!-- Head of School Video Section Start -->
+      <div class="container-xxl py-5 bg-light">
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-lg-10 col-xl-8 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="text-center mb-5">
+                <h2 class="display-5 fw-bold text-primary mb-3">A Message from Our Head of School</h2>
+                <p class="lead text-muted">Watch a special video message from Mr. Kevin O'Brien</p>
+              </div>
+              
+              <div class="position-relative rounded overflow-hidden shadow-lg custom-video-container" style="border-radius: 18px !important;">
+                <div class="video-wrapper w-100 h-100" style="background: #000;">
+                  <video 
+                    id="hosVideo"
+                    class="w-100 h-100 custom-video-player" 
+                    preload="metadata"
+                    style="object-fit: contain;"
+                   
+                  >
+                    <source src="videos/head_of_school.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                  
+                  <!-- Custom Video Controls -->
+                  <div class="custom-video-controls">
+                    <!-- Progress Bar -->
+                    <div class="video-progress-container">
+                      <div class="video-progress-bar">
+                        <div class="video-progress-filled"></div>
+                        <input type="range" class="video-progress-slider" min="0" max="100" value="0" step="0.1">
+                      </div>
+                    </div>
+                    
+                    <!-- Control Buttons -->
+                    <div class="video-controls-bottom">
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn hos-playPauseBtn" aria-label="Play/Pause">
+                          <i class="fas fa-play"></i>
+                        </button>
+                        <div class="video-time-display ms-3">
+                          <span class="hos-currentTime">0:00</span> / <span class="hos-duration">0:00</span>
+                        </div>
+                        <div class="video-volume-control ms-3">
+                          <button class="video-control-btn hos-volumeBtn" aria-label="Volume">
+                            <i class="fas fa-volume-up"></i>
+                          </button>
+                          <div class="volume-slider-container">
+                            <input type="range" class="volume-slider hos-volumeSlider" min="0" max="100" value="100" step="1">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn hos-fullscreenBtn" aria-label="Fullscreen">
+                          <i class="fas fa-expand"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Play Button Overlay -->
+                  <div class="video-play-overlay hos-playOverlay">
+                    <button class="video-play-button hos-playButton" aria-label="Play">
+                      <i class="fas fa-play"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="position-absolute top-0 end-0 m-3" style="z-index: 20;">
+                  <span class="badge bg-primary fs-6 px-3 py-2">Video Message</span>
+                </div>
+              </div>
+              
+              <div class="text-center mt-4">
+                <p class="text-muted mb-0">
+                  <i class="fas fa-video me-2"></i>
+                  Mr. Kevin O'Brien shares his vision and commitment to excellence at Royal Canadian School
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Head of School Video Section End -->
+
+       <!-- Footer Start -->
+      <div
+        class="container-fluid bg-dark text-white-50 footer pt-5 mt-0 wow fadeIn"
+        data-wow-delay="0.1s"
+      >
+        <div class="container pb-5">
+          <div class="bg-dark text-start pb-4">
+            <img
+              src="img/logo-red-2.png"
+              alt="School Logo"
+              class="img-fluid"
+              style="max-height: 70px; margin: 0 auto"
+            />
+          </div>
+          <div class="row gy-5">
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get In Touch</h3>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-3"></i>DC-SC-3, LAND R2, THE RESIDENTIAL NEIGHBOURHOOD,
+                              NEW CAIRO (THE NEW ADMINISTRATION CAPITAL)
+                              EGYPT
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-phone-alt me-3"></i>+201289955185
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>info@rcs.edu.eg
+              </p>
+<p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>admissions@rcs.edu.eg
+              </p>
+              <div class="d-flex pt-2">
+                <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/royalcanadianschool/"  target="_blank"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/royalcanadianschool"  target="_blank"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@royalcanadianschool" target="_blank"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/company/rcsinegypt/" target="_blank"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Quick Links</h3>
+              <a class="btn btn-link text-white-50" href="vision-mission-values.html">About Us</a>
+              <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+              <a class="btn btn-link text-white-50" href="why-rcs.html">Our Services</a>
+              <!-- <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+              <a class="btn btn-link text-white-50" href=""
+                >Terms & Condition</a
+              > -->
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Photo Gallery</h3>
+              <div class="row g-2 pt-2">
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-1.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-2.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-3.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-4.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-5.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-6.jpg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get in Touch</h3>
+<p>Reach out to our team with your questions or inquiries. We’ll get back to you as soon as possible.</p>
+
+              <form
+                class="position-relative mx-auto"
+                style="max-width: 400px"
+                onsubmit="sendEmail(event)"
+              >
+                <input
+                  id="userEmail"
+                  class="form-control bg-transparent w-100 py-3 ps-4 pe-5"
+                  type="text"
+                  placeholder="Your email"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="copyright">
+            <div class="row">
+              <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" href="/">Royal Canadian School</a>, All
+                Right Reserved.
+
+                <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                <!-- Designed By
+                <a class="border-bottom" href="https://htmlcodex.com"
+                  >HTML Codex</a
+                > -->
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                <div class="footer-menu">
+                  <!-- <a href="">Home</a>
+                  <a href="">Cookies</a> -->
+                  <a href="mailto:info@rcs.edu.eg">Help</a>
+                  <!-- <a href="">FQAs</a> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer End -->
+
+      <!-- whatsapp -->
+      <a
+        href="https://wa.me/1234567890"
+        class="btn btn-lg btn-primary btn-lg-square whatsapp-link"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+
+      <!-- Back to Top -->
+      <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </div>
+
+    <script>
+      function sendEmail(event) {
+        event.preventDefault();
+        const email = document.getElementById("userEmail").value;
+        const subject = "Inquiry from Website";
+        const mailtoLink = `mailto:info@example.com?subject=${encodeURIComponent(
+          subject
+        )}&body=From:%20${encodeURIComponent(email)}%0A%0AMessage:%0A`;
+        window.location.href = mailtoLink;
+      }
+      
+      // Custom Video Controls for Head of School Video
+      document.addEventListener('DOMContentLoaded', function() {
+        const hosVideo = document.getElementById('hosVideo');
+        if (!hosVideo) return;
+
+        const hosContainer = hosVideo.closest('.custom-video-container');
+        const hosPlayPauseBtn = document.querySelector('.hos-playPauseBtn');
+        const hosPlayOverlay = document.querySelector('.hos-playOverlay');
+        const hosPlayButton = document.querySelector('.hos-playButton');
+        const hosVolumeBtn = document.querySelector('.hos-volumeBtn');
+        const hosVolumeSlider = document.querySelector('.hos-volumeSlider');
+        const hosProgressSlider = hosContainer.querySelector('.video-progress-slider');
+        const hosProgressFilled = hosContainer.querySelector('.video-progress-filled');
+        const hosProgressBar = hosContainer.querySelector('.video-progress-bar');
+        const hosCurrentTimeDisplay = document.querySelector('.hos-currentTime');
+        const hosDurationDisplay = document.querySelector('.hos-duration');
+        const hosFullscreenBtn = document.querySelector('.hos-fullscreenBtn');
+
+        // Format time helper
+        function formatTime(seconds) {
+          const mins = Math.floor(seconds / 60);
+          const secs = Math.floor(seconds % 60);
+          return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+          if (hosVideo.duration) {
+            const percent = (hosVideo.currentTime / hosVideo.duration) * 100;
+            hosProgressFilled.style.width = percent + '%';
+            hosProgressSlider.value = percent;
+            hosCurrentTimeDisplay.textContent = formatTime(hosVideo.currentTime);
+          }
+        }
+
+        // Fix video container height
+        function fixVideoHeight() {
+          const wrapper = hosVideo.closest('.video-wrapper');
+          if (wrapper && hosContainer) {
+            const currentHeight = hosContainer.offsetHeight;
+            if (currentHeight > 0) {
+              hosContainer.style.height = currentHeight + 'px';
+              wrapper.style.height = currentHeight + 'px';
+            }
+          }
+        }
+
+        // Update duration display
+        hosVideo.addEventListener('loadedmetadata', function() {
+          hosDurationDisplay.textContent = formatTime(hosVideo.duration);
+          fixVideoHeight();
+        });
+
+        // Ensure height doesn't change when playing
+        hosVideo.addEventListener('loadstart', fixVideoHeight);
+        hosVideo.addEventListener('canplay', fixVideoHeight);
+        hosVideo.addEventListener('playing', fixVideoHeight);
+
+        // Play/Pause functionality
+        function togglePlay() {
+          if (hosVideo.paused) {
+            fixVideoHeight();
+            hosVideo.play();
+            hosPlayPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            hosPlayOverlay.classList.add('hidden');
+            hosContainer.classList.add('playing');
+          } else {
+            hosVideo.pause();
+            hosPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            hosPlayOverlay.classList.remove('hidden');
+            hosContainer.classList.remove('playing');
+          }
+        }
+
+        // Fix height on initial load
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fixVideoHeight);
+        } else {
+          setTimeout(fixVideoHeight, 100);
+        }
+
+        // Fix height on window resize
+        window.addEventListener('resize', fixVideoHeight);
+
+        hosPlayPauseBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        hosPlayButton.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        hosPlayOverlay.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        hosVideo.addEventListener('click', function(e) {
+          if (e.target === hosVideo || e.target.classList.contains('custom-video-player')) {
+            togglePlay();
+          }
+        });
+
+        hosVideo.addEventListener('play', function() {
+          hosPlayPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+          hosPlayOverlay.classList.add('hidden');
+          hosContainer.classList.add('playing');
+        });
+
+        hosVideo.addEventListener('pause', function() {
+          hosPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          hosContainer.classList.remove('playing');
+        });
+
+        // Progress bar scrubbing
+        hosProgressSlider.addEventListener('input', function() {
+          const percent = this.value;
+          hosVideo.currentTime = (percent / 100) * hosVideo.duration;
+          hosProgressFilled.style.width = percent + '%';
+        });
+
+        hosProgressBar.addEventListener('click', function(e) {
+          const rect = hosProgressBar.getBoundingClientRect();
+          const percent = ((e.clientX - rect.left) / rect.width) * 100;
+          hosVideo.currentTime = (percent / 100) * hosVideo.duration;
+          hosProgressFilled.style.width = percent + '%';
+          hosProgressSlider.value = percent;
+        });
+
+        // Update progress on time update
+        hosVideo.addEventListener('timeupdate', updateProgress);
+
+        // Volume control
+        hosVolumeSlider.addEventListener('input', function() {
+          hosVideo.volume = this.value / 100;
+          updateVolumeIcon(this.value);
+        });
+
+        function updateVolumeIcon(volume) {
+          if (volume == 0) {
+            hosVolumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          } else if (volume < 50) {
+            hosVolumeBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+          } else {
+            hosVolumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+          }
+        }
+
+        hosVolumeBtn.addEventListener('click', function() {
+          if (hosVideo.volume > 0) {
+            hosVideo.volume = 0;
+            hosVolumeSlider.value = 0;
+            hosVolumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          } else {
+            hosVideo.volume = 1;
+            hosVolumeSlider.value = 100;
+            hosVolumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+          }
+        });
+
+        // Initialize volume icon
+        updateVolumeIcon(hosVolumeSlider.value);
+
+        // Fullscreen functionality
+        function enterFullscreen() {
+          if (hosContainer.requestFullscreen) {
+            hosContainer.requestFullscreen();
+          } else if (hosContainer.webkitRequestFullscreen) {
+            hosContainer.webkitRequestFullscreen();
+          } else if (hosContainer.mozRequestFullScreen) {
+            hosContainer.mozRequestFullScreen();
+          } else if (hosContainer.msRequestFullscreen) {
+            hosContainer.msRequestFullscreen();
+          }
+        }
+
+        function exitFullscreen() {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.mozCancelFullScreen) {
+            document.mozCancelFullScreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+        }
+
+        function updateFullscreenSize() {
+          const wrapper = hosContainer.querySelector('.video-wrapper');
+          if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+            // In fullscreen
+            hosContainer.style.width = '100vw';
+            hosContainer.style.height = '100vh';
+            if (wrapper) {
+              wrapper.style.width = '100vw';
+              wrapper.style.height = '100vh';
+              wrapper.style.minHeight = '100vh';
+              wrapper.style.maxHeight = '100vh';
+            }
+            hosVideo.style.width = '100vw';
+            hosVideo.style.height = '100vh';
+            hosVideo.style.maxWidth = '100vw';
+            hosVideo.style.maxHeight = '100vh';
+          } else {
+            // Exit fullscreen - restore original
+            hosContainer.style.width = '';
+            hosContainer.style.height = '';
+            if (wrapper) {
+              wrapper.style.width = '';
+              wrapper.style.height = '';
+              wrapper.style.minHeight = '';
+              wrapper.style.maxHeight = '';
+            }
+            hosVideo.style.width = '';
+            hosVideo.style.height = '';
+            hosVideo.style.maxWidth = '';
+            hosVideo.style.maxHeight = '';
+            fixVideoHeight();
+          }
+        }
+
+        hosFullscreenBtn.addEventListener('click', function() {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement) {
+            enterFullscreen();
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          } else {
+            exitFullscreen();
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          }
+        });
+
+        document.addEventListener('fullscreenchange', function() {
+          if (document.fullscreenElement === hosContainer) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.fullscreenElement) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        document.addEventListener('webkitfullscreenchange', function() {
+          if (document.webkitFullscreenElement === hosContainer) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.webkitFullscreenElement) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        document.addEventListener('mozfullscreenchange', function() {
+          if (document.mozFullScreenElement === hosContainer) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.mozFullScreenElement) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        document.addEventListener('msfullscreenchange', function() {
+          if (document.msFullscreenElement === hosContainer) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.msFullscreenElement) {
+            hosFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        // Hide controls when video ends
+        hosVideo.addEventListener('ended', function() {
+          hosPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          hosPlayOverlay.classList.remove('hidden');
+          hosContainer.classList.remove('playing');
+        });
+      });
+    </script>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

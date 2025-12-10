@@ -1,0 +1,1716 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>
+      Students Wellbeing & Development Program - Royal Canadian School
+    </title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon2.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+      /* Team Section Styles */
+      .team-item {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0,0,0,0.05);
+      }
+      
+      .team-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+      }
+      
+      .team-img {
+        position: relative;
+      }
+      
+      .team-social {
+        position: absolute;
+        bottom: -30px;
+        left: 0;
+        right: 0;
+        opacity: 0;
+        transition: all 0.3s ease;
+      }
+      
+      .team-item:hover .team-social {
+        bottom: 20px;
+        opacity: 1;
+      }
+      
+      .team-social a {
+        transition: all 0.3s ease;
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      
+      .team-item:hover .team-social a {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      
+      .team-social a:nth-child(1) { transition-delay: 0.1s; }
+      .team-social a:nth-child(2) { transition-delay: 0.2s; }
+      
+      /* Custom carousel height */
+      .header-carousel {
+        max-height: calc(
+          100vh - 80px
+        ); /* 80px is an estimate of the header height */
+      }
+      .header-carousel .owl-carousel-item {
+        height: calc(100vh - 130px);
+        min-height: 500px; /* Minimum height to ensure content is visible */
+      }
+      .header-carousel .owl-carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* Top Bar */
+      .top-bar {
+        background-color: var(--primary);
+        padding: 8px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-bar a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .top-bar .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .top-bar .contact-item {
+        display: flex;
+        align-items: center;
+        color: white;
+        white-space: nowrap;
+      }
+      .top-bar .contact-item i {
+        margin-right: 5px;
+        font-size: 0.9em;
+      }
+      .top-bar .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+      .top-bar .social-icons a:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+      .top-bar .btn-apply {
+        background: white;
+        color: var(--primary) !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-apply:hover {
+        background: #f8f9fa !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .top-bar .btn-parents {
+        border-color: white;
+        color: white !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-parents:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      @media (max-width: 1199.98px) {
+        .top-bar .container > div {
+          justify-content: center !important;
+          text-align: center;
+        }
+        .top-bar .contact-info {
+          justify-content: center;
+          margin-bottom: 8px;
+        }
+        .top-bar .btn-group {
+          margin-top: 8px;
+        }
+      }
+
+      /* Circle Section */
+      .circle-section {
+        position: relative;
+        text-align: center;
+      }
+
+      .circle-section .circle-container {
+        position: relative;
+        width: 600px;
+        height: 600px;
+        margin: auto;
+      }
+
+      .circle-section .center-img {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 180px;
+        height: 180px;
+        border-radius: 50%;
+        border: 10px solid #233669;
+        overflow: hidden;
+        z-index: 2;
+      }
+
+      .circle-section .center-img img {
+        height: 100%;
+        object-fit: contain;
+      }
+
+      .circle-section .item {
+        position: absolute;
+        width: 200px;
+        padding: 15px 20px;
+        color: #fff;
+        font-weight: 500;
+        text-align: center;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+        transform: skew(-10deg);
+        transition: all 0.3s ease;
+        border-radius: 10px;
+      }
+
+      .circle-section .item i,
+      .circle-section .item span {
+        display: inline-block;
+        transform: skew(10deg);
+      }
+
+      /* Colors and positions */
+      .circle-section .item1 {
+        background: #e74c3c;
+        top: 5%;
+        left: 50%;
+        transform: translateX(-50%) skew(-10deg);
+      }
+
+      .circle-section .item2 {
+        background: #f39c12;
+        top: 25%;
+        right: -25px;
+        transform: translateY(0) skew(-10deg);
+      }
+
+      .circle-section .item3 {
+        background: #8dc63f;
+        top: 55%;
+        right: -25px;
+        transform: translateY(0) skew(-10deg);
+      }
+
+      .circle-section .item4 {
+        background: #0078a0;
+        top: 55%;
+        left: -25px;
+        transform: skew(-10deg);
+      }
+
+      .circle-section .item5 {
+        background: #009688;
+        bottom: 20%;
+        left: 5%;
+        transform: skew(-10deg);
+      }
+
+      .circle-section .item6 {
+        background: #112b4b;
+        top: 25%;
+        left: -25px;
+        transform: skew(-10deg);
+      }
+
+      .circle-section .item7 {
+        background: #f1c40f;
+        left: -30px;
+        top: 25%;
+        transform: skew(-10deg);
+      }
+
+      /* Optional dashed circle */
+      .circle-section .circle-container::before {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 500px;
+        height: 500px;
+        border: 2px dashed #ccc;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+      }
+
+      /* Decorative SVG Backgrounds */
+      .decoration {
+        position: absolute;
+        z-index: 0;
+        opacity: 0.5;
+        transition: all 0.3s ease;
+      }
+
+      .decoration:hover {
+        opacity: 0.9;
+        transform: scale(1.1);
+      }
+
+      .decoration-1 {
+        top: 25%;
+        left: 15%;
+        width: 80px;
+        animation: float 6s ease-in-out infinite;
+      }
+
+      .decoration-2 {
+        bottom: 20%;
+        right: 10%;
+        width: 60px;
+        transform: rotate(45deg);
+        animation: float 8s ease-in-out infinite 1s;
+      }
+
+      .decoration-3 {
+        top: 25%;
+        right: 15%;
+        width: 50px;
+        transform: rotate(-15deg);
+        animation: float 7s ease-in-out infinite 0.5s;
+      }
+
+      .decoration-4 {
+        bottom: 20%;
+        left: 15%;
+        width: 90px;
+        transform: rotate(15deg);
+        animation: float 6.5s ease-in-out infinite 0.7s;
+      }
+
+      .decoration-5 {
+        top: 45%;
+        left: 25%;
+        width: 90px;
+        transform: rotate(15deg);
+        animation: float 6.5s ease-in-out infinite 0.7s;
+      }
+
+      .decoration-6 {
+        top: 45%;
+        right: 25%;
+        width: 90px;
+        transform: rotate(15deg);
+        animation: float 6.5s ease-in-out infinite 0.7s;
+      }
+
+      .decoration-7 {
+        bottom: 15%;
+        left: 50%;
+        width: 50px;
+        transform: rotate(15deg);
+        animation: float 6.5s ease-in-out infinite 0.7s;
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0);
+        }
+        50% {
+          transform: translateY(-15px) rotate(5deg);
+        }
+      }
+
+      .circle-section {
+        position: relative;
+        padding: 50px 0;
+        overflow: hidden;
+      }
+
+      .circle-container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .center-img {
+        border: 10px solid #233669;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .center-img:hover {
+        transform: translate(-50%, -50%) scale(1.05);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+      }
+
+      /* Responsive */
+      @media (max-width: 768px) {
+      .circle-section {
+        position: relative;
+        text-align: center;
+      }
+
+        .circle-section .circle-container {
+          width: 400px;
+          height: 400px;
+        }
+
+        .circle-section .center-img {
+          width: 120px;
+          height: 120px;
+          border-width: 6px;
+        }
+
+        .circle-section .item {
+          width: 100px;
+          /*height: 45px;*/
+          font-size: 10px;
+          padding: 12px;
+        }
+
+        .circle-section .item i,
+        .circle-section .item span {
+          transform: skew(20deg) scale(0.9);
+        }
+
+         /* Colors and positions */
+      .circle-section .item1 {
+        top: 5%;
+        left: 50%;
+        
+      }
+
+      .circle-section .item2 {
+        top: 25%;
+        right: 35px;
+      }
+
+      .circle-section .item3 {
+        top: 55%;
+        right: 34px;
+      }
+
+      .circle-section .item4 {
+        top: 55%;
+        left: 25px;
+      }
+
+      .circle-section .item5 {
+        bottom: 20%;
+        left: 15%;
+      }
+
+      .circle-section .item6 {
+        top: 25%;
+        left: 25px;
+      }
+
+      .circle-section .item7 {
+        top: 25%;
+        left: 25px;
+      }
+      .circle-section .item i{
+        display: none;
+      }
+
+      }
+    </style>
+    <!-- Page Header Style -->
+    <style>
+      /* Navbar with professional box shadow */
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+      }
+      
+      /* Page header wrapper with white background - professional style */
+      .page-header-wrapper {
+        background: white;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+      
+      .page-header-wrapper .container {
+        position: relative;
+      }
+      
+      /* Professional title styling */
+      .page-header-wrapper h1 {
+        letter-spacing: -0.5px;
+        font-weight: 700;
+      }
+      
+      /* Breadcrumb styling - professional */
+      .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "/";
+        color: #adb5bd;
+        padding: 0 0.75rem;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      
+      .breadcrumb-item.active {
+        color: #495057;
+        font-weight: 500;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="test-test bg-white p-0">
+      <!-- Spinner Start -->
+      <div
+        id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        >
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <!-- Spinner End -->
+
+      <!-- Top Bar Start -->
+      <div class="top-bar">
+        <div class="container">
+          <div
+            class="d-flex flex-column flex-lg-row justify-content-between align-items-center"
+          >
+            <div class="contact-info mb-2 mb-lg-0">
+              <a href="mailto:info@rcs.edu.eg" class="contact-item">
+                <i class="fas fa-envelope"></i>info@rcs.edu.eg
+              </a>
+              <a href="tel:+201289831111" class="contact-item">
+                <i class="fas fa-phone-alt"></i>+201289831111
+              </a>
+              <a
+                href="tel:+201289955185"
+                class="contact-item d-none d-md-inline-flex"
+              >
+                <i class="fas fa-phone-alt"></i>+201289955185
+              </a>
+              <span class="contact-item d-none d-lg-inline-flex">
+                <i class="fas fa-phone-alt"></i>PEI +15877427085
+              </span>
+              
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="social-icons me-3">
+                <a href="https://www.facebook.com/royalcanadianschool"  target="_blank" title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.instagram.com/royalcanadianschool/"  target="_blank"title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                >
+                <a href="https://www.youtube.com/@royalcanadianschool" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+              <div class="btn-group">
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply btn-sm rounded-pill me-2"
+                  >Apply</a
+                >
+                <a href="https://winix.rcs.edu.eg/login/index.php" target="_blank" class="btn btn-parents btn-sm rounded-pill"
+                  >Parents Support</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Top Bar End -->
+
+      <!-- Navbar Start -->
+      <nav
+        class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0"
+        style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);"
+      >
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="img/logo-red-1.png"
+            alt="School Logo"
+            class="img-fluid"
+            style="max-height: 60px"
+          />
+        </a>
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav mx-auto">
+            <a href="index.html" class="nav-item nav-link">Home</a>
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <div class="dropdown-menu">
+                <a href="vision-mission-values.html" class="dropdown-item">
+                  <!-- <i class="fas fa-bullseye" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-values-100.png" width="50" height="50" alt="">
+                  <span>RCS Vison, Mission & Values</span>
+                </a>
+                <a href="why-rcs.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-question-circle"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-why-100.png" width="50" height="50" alt="">
+                  <span>Why RCS?</span>
+                </a>
+                <a href="head-of-school-message.html" class="dropdown-item">
+                  <!-- <i class="fas fa-user-tie" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-manager-100.png" width="50" height="50" alt="">
+                  <span>Head of School Message</span>
+                </a>
+                <a href="accreditation.html" class="dropdown-item">
+                  <!-- <i class="fas fa-award" style="background: #ff9800"></i> -->
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                  <span>Accreditation</span>
+                </a>
+                <a href="leadership.html" class="dropdown-item">
+                  <!-- <i class="fas fa-users" style="background: #ff2600"></i> -->
+                  <img src="/img/icons/icons8-leadership-100.png" width="50" height="50" alt="">
+                  <span>Leadership</span>
+                </a>
+                <a href="qualified-staff.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ffc107"
+                  ></i> -->
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                  <span>Qualified Staff</span>
+                </a>
+                <a href="our-campus.html" class="dropdown-item">
+                  <!-- <i class="fas fa-school" style="background: #06ffd6"></i> -->
+                  <img src="/img/icons/icons8-notre-dame-100.png" width="50" height="50" alt="">
+                  <span>Our Campus</span>
+                </a>
+                <a href="gallery.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-gallery-100.png" width="50" height="50" alt="">
+                  <span>Gallery</span>
+                </a>
+              </div>
+            </div>
+            <li class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Learning</a
+              >
+              <div class="dropdown-menu">
+                <a href="learning.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-graduation-cap"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                  <span>Learning Overview</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">School Divisions</h6>
+                <a href="elementary.html" class="dropdown-item">
+                  <!-- <i class="fas fa-baby" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-numbers-96.png" width="50" height="50" alt="">
+                  <span>KG & Elementary (G1-G6)</span>
+                </a>
+                <a href="middle.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ff9800"
+                  ></i> -->
+                  <img src="/img/icons/icons8-school-100.png" width="50" height="50" alt="">
+                  <span>Middle School (G7-G9)</span>
+                </a>
+                <a href="high.html" class="dropdown-item">
+                  <!-- <i class="fas fa-university" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                  <span>High School (G10-G12)</span>
+                </a>
+              </div>
+            </li>
+            <!-- <a href="classes.html" class="nav-item nav-link">Classes</a> -->
+            <a href="students-wellbeing.html" class="nav-item nav-link active"
+              >Students Wellbeing</a
+            >
+
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <div class="dropdown-menu">
+                <a href="admissions.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-clipboard-list"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-process-100.png" width="50" height="50" alt="">
+                  <span>Admissions Process</span>
+                </a>
+                <a href="transportation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-transportation-100.png" width="50" height="50" alt="">
+                  <span>School Transportation</span>
+                </a>
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-file-signature"
+                    style="background: #4caf50"
+                  ></i> -->
+                  <img src="/img/icons/icons8-cv-100.png" width="50" height="50" alt="">
+                  <span>Apply Now</span>
+                </a>
+              </div>
+            </div>
+                        <a href="staff.html" class="nav-item nav-link">Staff</a>
+            <a href="events.html" class="nav-item nav-link">Events</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+          </div>
+          <!-- <a href="" class="btn btn-primary rounded-pill px-3 d-none d-lg-block"
+            >Join Us<i class="fa fa-arrow-right ms-3"></i
+          ></a> -->
+        </div>
+      </nav>
+      <!-- Navbar End -->
+
+       <!-- Page Header Start -->
+<div class="page-header-wrapper bg-white">
+  <div class="container py-5">
+    <div class="d-flex flex-column justify-content-between" style="min-height: 120px;">
+      <!-- Title - Centered at top -->
+      <div class="text-center mb-4">
+        <h1 class="display-4 fw-bold text-primary mb-0">Holistic Education</h1>
+      </div>
+      
+      <!-- Breadcrumb - Bottom left -->
+      <div class="mt-auto">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Students Wellbeing</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Page Header End -->
+
+
+      <!-- Students Wellbeing & Development Program Start -->
+      <div class="container-xxl py-5 position-relative">
+        <!-- Decorative SVG Backgrounds -->
+        <img
+          src="img/ic-tray.svg"
+          class="decoration decoration-1"
+          alt="Decoration"
+        />
+        <img
+          src="img/ic-plane.svg"
+          class="decoration decoration-2"
+          alt="Decoration"
+        />
+        <img
+          src="img/ic-music-note.svg"
+          class="decoration decoration-3"
+          alt="Decoration"
+        />
+        <img
+          src="img/ic-book.svg"
+          class="decoration decoration-4"
+          alt="Decoration"
+        />
+        <img
+          src="img/ic-heart.svg"
+          class="decoration decoration-5"
+          alt="Decoration"
+        />
+        <img
+          src="img/ic-ruler.svg"
+          class="decoration decoration-6"
+          alt="Decoration"
+        />
+        <img
+          src="img/ic-tube.svg"
+          class="decoration decoration-7"
+          alt="Decoration"
+        />
+        
+
+        <div class="container">
+          <div class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <h2 class="section-title">Holistic Student Development</h2>
+            <p class="lead text-muted">
+              Our well-being programs foster values, belonging, and accountability through positive reinforcement and holistic education.
+            </p>
+          </div>
+
+          <section class="circle-section wow fadeIn" data-wow-delay="0.3s">
+            <div class="circle-container">
+              <div class="center-img">
+                <img src="img/students-wellbeing.svg" alt="Student" />
+              </div>
+
+              <a
+                href="discipline-behaviour.html"
+                target="_blank"
+                class="item item1"
+              >
+                <i class="fas fa-graduation-cap me-2"></i> Discipline &
+                Behaviour
+              </a>
+              <a href="students-support.html" class="item item2">
+                <i class="fas fa-brain me-2"></i>Support Services
+              </a>
+              <div class="item item3">
+                <i class="fas fa-heartbeat me-2"></i> Student Council
+              </div>
+              <div class="item item4">
+                <i class="fas fa-smile me-2"></i> Students Achievements
+              </div>
+              <!-- <div class="item item5">
+                <i class="fas fa-users me-2"></i> Houses System
+              </div> -->
+              <a
+                href="files/students-parent-handbook-2025-26.pdf"
+                target="_blank"
+                class="item item6"
+              >
+                <i class="fas fa-balance-scale me-2"></i> Student's P. Handbook
+              </a>
+              <!-- <div class="item item7">
+                <i class="fas fa-globe-americas me-2"></i> Culture and Language
+              </div> -->
+            </div>
+          </section>
+
+          <div class="text-center wow fadeInUp" data-wow-delay="0.5s" style="margin-top: 50px;">
+            <p class="lead">
+              Our comprehensive approach ensures students develop in all areas
+              of life, preparing them for success in an ever-changing world.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Students Wellbeing & Development Program End -->
+      <!-- students calendar start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <!-- Designed Calendar Section -->
+          <div class="mb-5 wow fadeInUp" data-wow-delay="0.1s">
+            <!-- <h2 class="section-title text-center mb-4">Upcoming Events</h2>
+            <div class="row g-4">
+              <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.2s">
+                <div
+                  class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden"
+                >
+                  <div
+                    class="card-header bg-primary text-white text-center py-3"
+                  >
+                    <h4 class="mb-0">October 2023</h4>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="calendar-month">
+                      <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                      </div>
+                      <div class="calendar-days">
+                        <div class="text-muted">30</div>
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div class="event-day">
+                          8<span class="event-dot"></span>
+                        </div>
+                        <div>9</div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                        <div>13</div>
+                        <div class="event-day">
+                          14<span class="event-dot"></span>
+                        </div>
+                        <div>15</div>
+                        <div>16</div>
+                        <div>17</div>
+                        <div>18</div>
+                        <div>19</div>
+                        <div>20</div>
+                        <div>21</div>
+                        <div>22</div>
+                        <div class="event-day">
+                          23<span class="event-dot"></span>
+                        </div>
+                        <div>24</div>
+                        <div>25</div>
+                        <div>26</div>
+                        <div>27</div>
+                        <div>28</div>
+                        <div>29</div>
+                        <div>30</div>
+                        <div>31</div>
+                        <div class="text-muted">1</div>
+                        <div class="text-muted">2</div>
+                        <div class="text-muted">3</div>
+                      </div>
+                    </div>
+                    <div class="p-3">
+                      <div class="event-item mb-2">
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="event-date bg-primary text-white rounded-3 text-center p-2 me-3"
+                          >
+                            <div class="fw-bold">08</div>
+                            <small>OCT</small>
+                          </div>
+                          <div>
+                            <h6 class="mb-0">Parent-Teacher Conference</h6>
+                            <small class="text-muted">8:00 AM - 3:00 PM</small>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="event-item mb-2">
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="event-date bg-success text-white rounded-3 text-center p-2 me-3"
+                          >
+                            <div class="fw-bold">14</div>
+                            <small>OCT</small>
+                          </div>
+                          <div>
+                            <h6 class="mb-0">School Trip</h6>
+                            <small class="text-muted">9:00 AM - 2:00 PM</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.3s">
+                <div
+                  class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden"
+                >
+                  <div
+                    class="card-header bg-primary text-white text-center py-3"
+                  >
+                    <h4 class="mb-0">November 2023</h4>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="calendar-month">
+                      <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                      </div>
+                      <div class="calendar-days">
+                        <div class="text-muted">29</div>
+                        <div class="text-muted">30</div>
+                        <div class="text-muted">31</div>
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div class="event-day">
+                          9<span class="event-dot"></span>
+                        </div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                        <div>13</div>
+                        <div>14</div>
+                        <div>15</div>
+                        <div>16</div>
+                        <div>17</div>
+                        <div>18</div>
+                        <div class="event-day">
+                          19<span class="event-dot"></span>
+                        </div>
+                        <div>20</div>
+                        <div>21</div>
+                        <div>22</div>
+                        <div>23</div>
+                        <div>24</div>
+                        <div>25</div>
+                        <div>26</div>
+                        <div>27</div>
+                        <div>28</div>
+                        <div>29</div>
+                        <div>30</div>
+                        <div class="text-muted">1</div>
+                        <div class="text-muted">2</div>
+                      </div>
+                    </div>
+                    <div class="p-3">
+                      <div class="event-item mb-2">
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="event-date bg-warning text-dark rounded-3 text-center p-2 me-3"
+                          >
+                            <div class="fw-bold">09</div>
+                            <small>NOV</small>
+                          </div>
+                          <div>
+                            <h6 class="mb-0">Mid-Term Exams</h6>
+                            <small class="text-muted">All Day</small>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="event-item mb-2">
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="event-date bg-info text-white rounded-3 text-center p-2 me-3"
+                          >
+                            <div class="fw-bold">19</div>
+                            <small>NOV</small>
+                          </div>
+                          <div>
+                            <h6 class="mb-0">Sports Day</h6>
+                            <small class="text-muted">9:00 AM - 1:00 PM</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-4 wow fadeInUp" data-wow-delay="0.4s">
+                <div
+                  class="card h-100 shadow-sm border-0 rounded-3 overflow-hidden"
+                >
+                  <div
+                    class="card-header bg-primary text-white text-center py-3"
+                  >
+                    <h4 class="mb-0">December 2023</h4>
+                  </div>
+                  <div class="card-body p-0">
+                    <div class="calendar-month">
+                      <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                      </div>
+                      <div class="calendar-days">
+                        <div class="text-muted">26</div>
+                        <div class="text-muted">27</div>
+                        <div class="text-muted">28</div>
+                        <div class="text-muted">29</div>
+                        <div class="text-muted">30</div>
+                        <div>1</div>
+                        <div>2</div>
+                        <div>3</div>
+                        <div>4</div>
+                        <div>5</div>
+                        <div>6</div>
+                        <div>7</div>
+                        <div>8</div>
+                        <div>9</div>
+                        <div>10</div>
+                        <div>11</div>
+                        <div>12</div>
+                        <div>13</div>
+                        <div>14</div>
+                        <div>15</div>
+                        <div>16</div>
+                        <div>17</div>
+                        <div class="event-day">
+                          18<span class="event-dot"></span>
+                        </div>
+                        <div>19</div>
+                        <div>20</div>
+                        <div>21</div>
+                        <div>22</div>
+                        <div>23</div>
+                        <div>24</div>
+                        <div>25</div>
+                        <div>26</div>
+                        <div>27</div>
+                        <div>28</div>
+                        <div>29</div>
+                        <div>30</div>
+                        <div>31</div>
+                        <div class="text-muted">1</div>
+                        <div class="text-muted">2</div>
+                        <div class="text-muted">3</div>
+                        <div class="text-muted">4</div>
+                        <div class="text-muted">5</div>
+                        <div class="text-muted">6</div>
+                      </div>
+                    </div>
+                    <div class="p-3">
+                      <div class="event-item mb-2">
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="event-date bg-danger text-white rounded-3 text-center p-2 me-3"
+                          >
+                            <div class="fw-bold">18</div>
+                            <small>DEC</small>
+                          </div>
+                          <div>
+                            <h6 class="mb-0">Winter Concert</h6>
+                            <small class="text-muted">6:00 PM - 8:00 PM</small>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="event-item mb-2">
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="event-date bg-secondary text-white rounded-3 text-center p-2 me-3"
+                          >
+                            <div class="fw-bold">22</div>
+                            <small>DEC</small>
+                          </div>
+                          <div>
+                            <h6 class="mb-0">Winter Break Begins</h6>
+                            <small class="text-muted">After School</small>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+
+            <!-- Monthly Calendar Navigation -->
+            <div class="container-fluid py-5">
+                <div class="container">
+                    <div class="text-center mb-5 wow fadeInUp" data-wow-delay="0.1s">
+                        <h2 class="mb-3">Academic Calendar</h2>
+                        <p class="mb-0">Explore our monthly events and activities</p>
+                    </div>
+                    
+                    <div class="row g-4 justify-content-center">
+                        <div id="month-navigation" class="d-flex flex-wrap justify-content-center">
+                            <!-- Months will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+
+                </div>
+            </div>
+
+            <style>
+                .month-btn {
+                    width: 200px;
+                    height: 80px;
+                    margin: 15px;
+                    border: none;
+                    border-radius: 15px;
+                    background: linear-gradient(45deg, #1a5f7a, #159895, #57c5d0);
+                    color: white;
+                    font-size: 1.2rem;
+                    font-weight: 700;
+                    text-transform: uppercase;
+                    letter-spacing: 1.5px;
+                    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+                    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+                    position: relative;
+                    overflow: hidden;
+                    cursor: pointer;
+                    perspective: 1000px;
+                    transform-style: preserve-3d;
+                    will-change: transform, box-shadow;
+                    z-index: 1;
+                }
+                
+                .month-btn::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(45deg, #ff6b6b, #ff8e53, #ff6b6b);
+                    background-size: 200% 200%;
+                    z-index: -1;
+                    opacity: 0;
+                    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+                    animation: gradientBG 8s ease infinite;
+                }
+                
+                .month-btn:hover {
+                    transform: translateY(-8px) scale(1.03) rotateX(5deg);
+                    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+                    background: linear-gradient(45deg, #ff6b6b, #ff8e53, #ff6b6b);
+                    background-size: 200% 200%;
+                    animation: gradientBG 3s ease infinite;
+                }
+                
+                .month-btn:hover::before {
+                    opacity: 1;
+                    animation: shine 1.5s ease-in-out infinite;
+                }
+                
+                .month-btn::after {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+                    transform: translateX(-100%) skewX(-15deg);
+                    transition: 0.6s;
+                }
+                
+                .month-btn:hover::after {
+                    transform: translateX(100%) skewX(-15deg);
+                }
+                
+                @keyframes gradientBG {
+                    0% { background-position: 0% 50%; }
+                    50% { background-position: 100% 50%; }
+                    100% { background-position: 0% 50%; }
+                }
+                
+                @keyframes shine {
+                    from { transform: translateX(-100%) skewX(-15deg); }
+                    to { transform: translateX(100%) skewX(-15deg); }
+                }
+                
+                /* Different colors for each button */
+                .month-btn:nth-child(3n+1) {
+                    background: linear-gradient(45deg, #1a5f7a, #159895);
+                }
+                
+                .month-btn:nth-child(3n+2) {
+                    background: linear-gradient(45deg, #9c27b0, #e91e63);
+                }
+                
+                .month-btn:nth-child(3n+3) {
+                    background: linear-gradient(45deg, #ff9800, #ff5722);
+                }
+                
+                /* Hover effects for each color variant */
+                .month-btn:nth-child(3n+1):hover {
+                    background: linear-gradient(45deg, #1a5f7a, #159895, #57c5d0);
+                    background-size: 200% 200%;
+                }
+                
+                .month-btn:nth-child(3n+2):hover {
+                    background: linear-gradient(45deg, #9c27b0, #e91e63, #ff9800);
+                    background-size: 200% 200%;
+                }
+                
+                .month-btn:nth-child(3n+3):hover {
+                    background: linear-gradient(45deg, #ff9800, #ff5722, #f44336);
+                    background-size: 200% 200%;
+                }
+                
+                /* Pulsing animation on load */
+                @keyframes pulse {
+                    0% { transform: scale(0.95); }
+                    50% { transform: scale(1.02); }
+                    100% { transform: scale(0.95); }
+                }
+                
+                .month-btn {
+                    animation: pulse 4s ease-in-out infinite;
+                }
+                
+                @media (max-width: 768px) {
+                    .month-btn {
+                        width: 140px;
+                        height: 65px;
+                        font-size: 0.9rem;
+                        margin: 8px;
+                    }
+                }
+            </style>
+            
+  
+
+            <!-- Full Calendar Image Section -->
+            <!-- <div class="row mt-5 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="col-12">
+                <h3 class="text-center mb-4">
+                  Full Academic Calendar 2025-2026
+                </h3>
+                <div class="calendar-image-container">
+                  <img
+                    src="/img/calendar.jpg"
+                    alt="Academic Calendar"
+                    class="img-fluid rounded-3 shadow"
+                  />
+                  <div class="calendar-overlay">
+                    <a
+                      href="/img/calendar.jpg"
+                      class="btn btn-primary"
+                      download
+                    >
+                      <i class="fas fa-download me-2"></i>Download Calendar
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div> -->
+          </div>
+        </div>
+      </div>
+
+      <style>
+        /* Calendar Styles */
+        .calendar-month {
+          background: white;
+          padding: 15px;
+        }
+
+        .calendar-weekdays {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          text-align: center;
+          font-weight: 600;
+          margin-bottom: 10px;
+          color: #6c757d;
+          font-size: 0.85rem;
+        }
+
+        .calendar-days {
+          display: grid;
+          grid-template-columns: repeat(7, 1fr);
+          gap: 5px;
+        }
+
+        .calendar-days > div {
+          aspect-ratio: 1;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          border-radius: 50%;
+          cursor: pointer;
+          transition: all 0.2s;
+          position: relative;
+        }
+
+        .calendar-days > div:hover:not(.text-muted) {
+          background: #f8f9fa;
+        }
+
+        .event-day {
+          font-weight: 600;
+          color: #0d6efd;
+        }
+
+        .event-dot {
+          position: absolute;
+          width: 6px;
+          height: 6px;
+          background-color: #0d6efd;
+          border-radius: 50%;
+          bottom: 5px;
+          left: 50%;
+          transform: translateX(-50%);
+        }
+
+        .event-date {
+          min-width: 50px;
+          font-weight: 600;
+        }
+
+        .event-item {
+          border-left: 3px solid #0d6efd;
+          padding-left: 10px;
+          transition: all 0.3s;
+        }
+
+        .event-item:hover {
+          transform: translateX(5px);
+        }
+
+        .calendar-image-container {
+          position: relative;
+          border-radius: 10px;
+          overflow: hidden;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .calendar-overlay {
+          position: absolute;
+          bottom: 20px;
+          left: 0;
+          right: 0;
+          text-align: center;
+          opacity: 0;
+          transition: opacity 0.3s;
+        }
+
+        .calendar-image-container:hover .calendar-overlay {
+          opacity: 1;
+        }
+
+        @media (max-width: 768px) {
+          .calendar-days > div {
+            font-size: 0.8rem;
+          }
+
+          .event-date {
+            min-width: 40px;
+            padding: 5px !important;
+          }
+        }
+      </style>
+      <!-- students calendar end -->
+
+       <!-- Footer Start -->
+      <div
+        class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn"
+        data-wow-delay="0.1s"
+      >
+        <div class="container pb-5">
+          <div class="bg-dark text-start pb-4">
+            <img
+              src="img/logo-red-2.png"
+              alt="School Logo"
+              class="img-fluid"
+              style="max-height: 70px; margin: 0 auto"
+            />
+          </div>
+          <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get In Touch</h3>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-3"></i>DC-SC-3, LAND R2, THE RESIDENTIAL NEIGHBOURHOOD,
+                              NEW CAIRO (THE NEW ADMINISTRATION CAPITAL)
+                              EGYPT
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-phone-alt me-3"></i>+201289955185
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>info@rcs.edu.eg
+              </p>
+<p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>admissions@rcs.edu.eg
+              </p>
+              <div class="d-flex pt-2">
+                <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/royalcanadianschool/"  target="_blank"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/royalcanadianschool"  target="_blank"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@royalcanadianschool" target="_blank"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/company/rcsinegypt/" target="_blank"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Quick Links</h3>
+              <a class="btn btn-link text-white-50" href="vision-mission-values.html">About Us</a>
+              <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+              <a class="btn btn-link text-white-50" href="why-rcs.html">Our Services</a>
+              <!-- <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+              <a class="btn btn-link text-white-50" href=""
+                >Terms & Condition</a
+              > -->
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Photo Gallery</h3>
+              <div class="row g-2 pt-2">
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-1.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-2.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-3.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-4.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-5.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-6.jpg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get in Touch</h3>
+<p>Reach out to our team with your questions or inquiries. We’ll get back to you as soon as possible.</p>
+
+              <form
+                class="position-relative mx-auto"
+                style="max-width: 400px"
+                onsubmit="sendEmail(event)"
+              >
+                <input
+                  id="userEmail"
+                  class="form-control bg-transparent w-100 py-3 ps-4 pe-5"
+                  type="text"
+                  placeholder="Your email"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="copyright">
+            <div class="row">
+              <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" href="/">Royal Canadian School</a>, All
+                Right Reserved.
+
+                <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                <!-- Designed By
+                <a class="border-bottom" href="https://htmlcodex.com"
+                  >HTML Codex</a
+                > -->
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                <div class="footer-menu">
+                  <!-- <a href="">Home</a>
+                  <a href="">Cookies</a> -->
+                  <a href="mailto:info@rcs.edu.eg">Help</a>
+                  <!-- <a href="">FQAs</a> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer End -->
+
+      <!-- whatsapp -->
+      <a
+        href="https://wa.me/1234567890"
+        class="btn btn-lg btn-primary btn-lg-square whatsapp-link"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+
+      <!-- Back to Top -->
+      <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </div>
+
+    <script>
+      function sendEmail(event) {
+        event.preventDefault();
+        const email = document.getElementById("userEmail").value;
+        const subject = "Inquiry from Website";
+        const mailtoLink = `mailto:info@example.com?subject=${encodeURIComponent(
+          subject
+        )}&body=From:%20${encodeURIComponent(email)}%0A%0AMessage:%0A`;
+        window.location.href = mailtoLink;
+      }
+    </script>
+
+                        <!-- Include calendar data first -->
+                    <script src="js/calendar-data.js"></script>
+
+                              <script>
+                document.addEventListener('DOMContentLoaded', function() {
+                    const monthNavigation = document.getElementById('month-navigation');
+                    const colors = [
+                        'linear-gradient(45deg, #1a5f7a, #159895, #57c5d0)',
+                        'linear-gradient(45deg, #9c27b0, #e91e63, #ff9800)',
+                        'linear-gradient(45deg, #ff9800, #ff5722, #f44336)'
+                    ];
+                    
+                    calendarData.months.forEach((month, index) => {
+                        const monthButton = document.createElement('button');
+                        monthButton.className = 'month-btn wow fadeInUp';
+                        monthButton.style.animationDelay = `${index * 0.1}s`;
+                        monthButton.textContent = month.name;
+                        
+                        // Add ripple effect
+                        monthButton.addEventListener('click', function(e) {
+                            const ripple = document.createElement('span');
+                            ripple.className = 'ripple';
+                            this.appendChild(ripple);
+                            
+                            const rect = this.getBoundingClientRect();
+                            const size = Math.max(rect.width, rect.height);
+                            
+                            ripple.style.width = ripple.style.height = `${size}px`;
+                            ripple.style.left = `${e.clientX - rect.left - size/2}px`;
+                            ripple.style.top = `${e.clientY - rect.top - size/2}px`;
+                            
+                            setTimeout(() => {
+                                window.location.href = `calendar-month.html?month=${month.id}`;
+                            }, 300);
+                            
+                            ripple.addEventListener('animationend', () => ripple.remove());
+                        });
+                        
+                        monthNavigation.appendChild(monthButton);
+                    });
+                    
+                    // Add ripple effect styles
+                    const style = document.createElement('style');
+                    style.textContent = `
+                        .ripple {
+                            position: absolute;
+                            border-radius: 50%;
+                            background: rgba(255, 255, 255, 0.4);
+                            transform: scale(0);
+                            animation: ripple 0.6s linear;
+                            pointer-events: none;
+                        }
+                        
+                        @keyframes ripple {
+                            to {
+                                transform: scale(4);
+                                opacity: 0;
+                            }
+                        }
+                    `;
+                    document.head.appendChild(style);
+                    
+                    // Initialize WOW.js for animations
+                    new WOW().init();
+                });
+            </script>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>

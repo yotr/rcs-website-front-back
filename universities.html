@@ -1,0 +1,1302 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>University Acceptance - Royal Canadian School</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon2.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+    <style>
+      /* Top Bar */
+      .top-bar {
+        background-color: var(--primary);
+        padding: 8px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-bar a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .top-bar .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .top-bar .contact-item {
+        display: flex;
+        align-items: center;
+        color: white;
+        white-space: nowrap;
+      }
+      .top-bar .contact-item i {
+        margin-right: 5px;
+        font-size: 0.9em;
+      }
+      .top-bar .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+      .top-bar .social-icons a:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+      .top-bar .btn-apply {
+        background: white;
+        color: var(--primary) !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-apply:hover {
+        background: #f8f9fa !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .top-bar .btn-parents {
+        border-color: white;
+        color: white !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-parents:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      @media (max-width: 1199.98px) {
+        .top-bar .container > div {
+          justify-content: center !important;
+          text-align: center;
+        }
+        .top-bar .contact-info {
+          justify-content: center;
+          margin-bottom: 8px;
+        }
+        .top-bar .btn-group {
+          margin-top: 8px;
+        }
+      }
+
+      /* Page Header Style */
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+      }
+      
+      .page-header-wrapper {
+        background: white;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+      
+      .page-header-wrapper .container {
+        position: relative;
+      }
+      
+      .page-header-wrapper h1 {
+        letter-spacing: -0.5px;
+        font-weight: 700;
+      }
+      
+      .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "/";
+        color: #adb5bd;
+        padding: 0 0.75rem;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      
+      .breadcrumb-item.active {
+        color: #495057;
+        font-weight: 500;
+      }
+
+      /* University Cards */
+      .university-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      }
+
+      .university-card:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+        border-color: var(--primary);
+      }
+
+      .university-logo {
+        width: 80px;
+        height: 80px;
+        object-fit: contain;
+        margin-bottom: 1rem;
+        background: #f8f9fa;
+        padding: 0.5rem;
+        border-radius: 12px;
+      }
+
+      .university-name {
+        font-size: 1.25rem;
+        font-weight: 700;
+        color: var(--dark);
+        margin-bottom: 0.5rem;
+      }
+
+      .university-location {
+        color: #6c757d;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+      }
+
+      .university-badge {
+        display: inline-block;
+        padding: 0.35rem 0.85rem;
+        background: rgba(173, 29, 55, 0.1);
+        color: var(--primary);
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-top: 0.5rem;
+      }
+
+      /* Acceptance Cards */
+      .acceptance-card {
+        background: linear-gradient(135deg, rgba(173, 29, 55, 0.05) 0%, rgba(33, 52, 103, 0.05) 100%);
+        border-radius: 20px;
+        padding: 2.5rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        border: 2px solid transparent;
+        height: 100%;
+      }
+
+      .acceptance-card:hover {
+        transform: translateY(-5px);
+        border-color: var(--primary);
+        box-shadow: 0 15px 40px rgba(173, 29, 55, 0.15);
+      }
+
+      .acceptance-icon {
+        width: 80px;
+        height: 80px;
+        background: linear-gradient(135deg, var(--primary), var(--dark));
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.5rem;
+        font-size: 2rem;
+        color: white;
+        box-shadow: 0 8px 20px rgba(173, 29, 55, 0.2);
+      }
+
+      .acceptance-number {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--dark));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Requirements Section */
+      .requirement-item {
+        background: white;
+        border-radius: 12px;
+        padding: 1.5rem;
+        margin-bottom: 1rem;
+        border-left: 4px solid var(--primary);
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+      }
+
+      .requirement-item:hover {
+        transform: translateX(5px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .requirement-icon {
+        width: 50px;
+        height: 50px;
+        background: rgba(173, 29, 55, 0.1);
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--primary);
+        font-size: 1.5rem;
+        margin-right: 1rem;
+        flex-shrink: 0;
+      }
+
+      /* Why Accept Section */
+      .why-accept-card {
+        background: white;
+        border-radius: 16px;
+        padding: 2rem;
+        height: 100%;
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+      }
+
+      .why-accept-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        border-color: var(--primary);
+      }
+
+      .why-accept-icon {
+        width: 60px;
+        height: 60px;
+        background: linear-gradient(135deg, var(--primary), var(--dark));
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+      }
+
+      /* Stats Section */
+      .stat-card {
+        text-align: center;
+        padding: 2rem;
+        background: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        transition: all 0.3s ease;
+      }
+
+      .stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+      }
+
+      .stat-number {
+        font-size: 3rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, var(--primary), var(--dark));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0.5rem;
+      }
+
+      /* Hero Section */
+      .hero-section {
+        background: linear-gradient(135deg, rgba(173, 29, 55, 0.05) 0%, rgba(33, 52, 103, 0.05) 100%);
+        padding: 4rem 0;
+        border-radius: 0 0 30px 30px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="test-test bg-white p-0">
+      <!-- Spinner Start -->
+      <div
+        id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        >
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <!-- Spinner End -->
+
+      <!-- Top Bar Start -->
+      <div class="top-bar">
+        <div class="container">
+          <div
+            class="d-flex flex-column flex-lg-row justify-content-between align-items-center"
+          >
+            <div class="contact-info mb-2 mb-lg-0">
+              <a href="mailto:info@rcs.edu.eg" class="contact-item">
+                <i class="fas fa-envelope"></i>info@rcs.edu.eg
+              </a>
+              <a href="tel:+201289831111" class="contact-item">
+                <i class="fas fa-phone-alt"></i>+201289831111
+              </a>
+              <a
+                href="tel:+201289955185"
+                class="contact-item d-none d-md-inline-flex"
+              >
+                <i class="fas fa-phone-alt"></i>+201289955185
+              </a>
+              <span class="contact-item d-none d-lg-inline-flex">
+                <i class="fas fa-phone-alt"></i>PEI +15877427085
+              </span>
+              
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="social-icons me-3">
+                <a href="https://www.facebook.com/royalcanadianschool"  target="_blank" title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.instagram.com/royalcanadianschool/"  target="_blank"title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                >
+                <a href="https://www.youtube.com/@royalcanadianschool" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+              <div class="btn-group">
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply btn-sm rounded-pill me-2"
+                  >Apply</a
+                >
+                <a href="https://winix.rcs.edu.eg/login/index.php" target="_blank" class="btn btn-parents btn-sm rounded-pill"
+                  >Parents Support</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Top Bar End -->
+
+      <!-- Navbar Start -->
+      <nav
+        class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0"
+        style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);"
+      >
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="img/logo-red-1.png"
+            alt="School Logo"
+            class="img-fluid"
+            style="max-height: 60px"
+          />
+        </a>
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav mx-auto">
+            <a href="index.html" class="nav-item nav-link">Home</a>
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <div class="dropdown-menu">
+                <a href="vision-mission-values.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-values-100.png" width="50" height="50" alt="">
+                  <span>RCS Vison, Mission & Values</span>
+                </a>
+                <a href="why-rcs.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-why-100.png" width="50" height="50" alt="">
+                  <span>Why RCS?</span>
+                </a>
+                <a href="head-of-school-message.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-manager-100.png" width="50" height="50" alt="">
+                  <span>Head of School Message</span>
+                </a>
+                <a href="accreditation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                  <span>Accreditation</span>
+                </a>
+                <a href="leadership.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-leadership-100.png" width="50" height="50" alt="">
+                  <span>Leadership</span>
+                </a>
+                <a href="qualified-staff.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                  <span>Qualified Staff</span>
+                </a>
+                <a href="our-campus.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-notre-dame-100.png" width="50" height="50" alt="">
+                  <span>Our Campus</span>
+                </a>
+                <a href="gallery.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-gallery-100.png" width="50" height="50" alt="">
+                  <span>Gallery</span>
+                </a>
+              </div>
+            </div>
+            <li class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Learning</a
+              >
+              <div class="dropdown-menu">
+                <a href="learning.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                  <span>Learning Overview</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">School Divisions</h6>
+                <a href="elementary.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-numbers-96.png" width="50" height="50" alt="">
+                  <span>KG & Elementary (G1-G6)</span>
+                </a>
+                <a href="middle.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-school-100.png" width="50" height="50" alt="">
+                  <span>Middle School (G7-G9)</span>
+                </a>
+                <a href="high.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                  <span>High School (G10-G12)</span>
+                </a>
+              </div>
+            </li>
+            <a href="students-wellbeing.html" class="nav-item nav-link"
+              >Students Wellbeing</a
+            >
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <div class="dropdown-menu">
+                <a href="admissions.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-process-100.png" width="50" height="50" alt="">
+                  <span>Admissions Process</span>
+                </a>
+                <a href="transportation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-transportation-100.png" width="50" height="50" alt="">
+                  <span>School Transportation</span>
+                </a>
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="dropdown-item">
+                  <img src="/img/icons/icons8-cv-100.png" width="50" height="50" alt="">
+                  <span>Apply Now</span>
+                </a>
+              </div>
+            </div>
+            <a href="staff.html" class="nav-item nav-link">Staff</a>
+            <a href="events.html" class="nav-item nav-link">Events</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+          </div>
+        </div>
+      </nav>
+      <!-- Navbar End -->
+
+      <!-- Page Header Start -->
+      <div class="page-header-wrapper bg-white">
+        <div class="container py-5">
+          <div class="d-flex flex-column justify-content-between" style="min-height: 120px;">
+            <div class="text-center mb-4">
+              <h1 class="display-4 fw-bold text-primary mb-0">University Acceptance</h1>
+            </div>
+            <div class="mt-auto">
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-0">
+                  <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+                  <li class="breadcrumb-item"><a href="learning.html" class="text-muted">Learning</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">University Acceptance</li>
+                </ol>
+              </nav>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Page Header End -->
+
+      <!-- Hero Section Start -->
+      <div class="hero-section">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center wow fadeInUp">
+              <h2 class="display-5 fw-bold mb-4">Your Pathway to Global Universities</h2>
+              <p class="lead text-muted mb-5">
+                Royal Canadian School graduates are accepted by leading universities worldwide. 
+                Our K-12 Canadian curriculum prepares students for success at top institutions 
+                in Egypt, Canada, the United States, the United Kingdom, and beyond.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Hero Section End -->
+
+      <!-- Acceptance Stats Section Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row g-4 mb-5">
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="acceptance-card">
+                <div class="acceptance-icon">
+                  <i class="fas fa-globe"></i>
+                </div>
+                <div class="acceptance-number">100+</div>
+                <h5 class="mb-0">Universities Worldwide</h5>
+                <p class="text-muted small mb-0 mt-2">Accept RCS graduates</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="acceptance-card">
+                <div class="acceptance-icon">
+                  <i class="fas fa-map-marker-alt"></i>
+                </div>
+                <div class="acceptance-number">50+</div>
+                <h5 class="mb-0">Countries</h5>
+                <p class="text-muted small mb-0 mt-2">Where our students study</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="acceptance-card">
+                <div class="acceptance-icon">
+                  <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="acceptance-number">95%+</div>
+                <h5 class="mb-0">Acceptance Rate</h5>
+                <p class="text-muted small mb-0 mt-2">To first-choice universities</p>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+              <div class="acceptance-card">
+                <div class="acceptance-icon">
+                  <i class="fas fa-trophy"></i>
+                </div>
+                <div class="acceptance-number">Top</div>
+                <h5 class="mb-0">Ranked Universities</h5>
+                <p class="text-muted small mb-0 mt-2">Accept our graduates</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Acceptance Stats Section End -->
+
+      <!-- Why Universities Accept RCS Section Start -->
+      <div class="container-xxl py-5" style="background: #f8f9fa">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" style="max-width: 800px">
+            <h1 class="mb-3">Why Universities Accept RCS Graduates Easily</h1>
+            <p class="lead">
+              Our Canadian curriculum and rigorous academic standards ensure our students 
+              are well-prepared for university-level studies.
+            </p>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="why-accept-card">
+                <div class="why-accept-icon">
+                  <i class="fas fa-certificate"></i>
+                </div>
+                <h4 class="mb-3">Internationally Recognized Curriculum</h4>
+                <p class="text-muted">
+                  Our Canadian curriculum is recognized by universities worldwide, 
+                  ensuring seamless admission processes and credit transfers.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="why-accept-card">
+                <div class="why-accept-icon">
+                  <i class="fas fa-award"></i>
+                </div>
+                <h4 class="mb-3">Accredited Programs</h4>
+                <p class="text-muted">
+                  RCS is fully accredited, providing transcripts and diplomas that 
+                  meet international university admission standards.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="why-accept-card">
+                <div class="why-accept-icon">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <h4 class="mb-3">Strong Academic Performance</h4>
+                <p class="text-muted">
+                  Our students consistently achieve high academic standards, 
+                  demonstrating readiness for rigorous university coursework.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+              <div class="why-accept-card">
+                <div class="why-accept-icon">
+                  <i class="fas fa-language"></i>
+                </div>
+                <h4 class="mb-3">English Proficiency</h4>
+                <p class="text-muted">
+                  English-medium instruction ensures our graduates meet language 
+                  requirements for international universities.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="why-accept-card">
+                <div class="why-accept-icon">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h4 class="mb-3">Well-Rounded Education</h4>
+                <p class="text-muted">
+                  Our holistic approach develops critical thinking, research skills, 
+                  and independent learning abilities valued by universities.
+                </p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
+              <div class="why-accept-card">
+                <div class="why-accept-icon">
+                  <i class="fas fa-handshake"></i>
+                </div>
+                <h4 class="mb-3">University Partnerships</h4>
+                <p class="text-muted">
+                  We maintain strong relationships with universities worldwide, 
+                  facilitating smooth admission processes for our graduates.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Why Universities Accept RCS Section End -->
+
+      <!-- University Requirements Section Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" style="max-width: 800px">
+            <h1 class="mb-3">General University Requirements</h1>
+            <p class="lead">
+              While requirements vary by institution, here are the common prerequisites 
+              for university admission that RCS students are well-prepared to meet.
+            </p>
+          </div>
+
+          <div class="row">
+            <div class="col-lg-8 mx-auto">
+              <div class="requirement-item wow fadeInUp" data-wow-delay="0.1s">
+                <div class="d-flex align-items-start">
+                  <div class="requirement-icon">
+                    <i class="fas fa-file-alt"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-2">High School Diploma</h5>
+                    <p class="text-muted mb-0">
+                      Completion of Grade 12 with a recognized Canadian curriculum diploma. 
+                      RCS provides official transcripts and diplomas accepted worldwide.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="requirement-item wow fadeInUp" data-wow-delay="0.2s">
+                <div class="d-flex align-items-start">
+                  <div class="requirement-icon">
+                    <i class="fas fa-percent"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-2">Minimum Grade Point Average (GPA)</h5>
+                    <p class="text-muted mb-0">
+                      Most universities require a minimum GPA (typically 2.5-3.5 on a 4.0 scale). 
+                      Competitive programs may require higher averages. RCS students consistently 
+                      meet and exceed these standards.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="requirement-item wow fadeInUp" data-wow-delay="0.3s">
+                <div class="d-flex align-items-start">
+                  <div class="requirement-icon">
+                    <i class="fas fa-language"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-2">English Language Proficiency</h5>
+                    <p class="text-muted mb-0">
+                      For English-speaking universities, proof of English proficiency may be required 
+                      (IELTS, TOEFL, or equivalent). RCS graduates typically meet these requirements 
+                      through our English-medium curriculum.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="requirement-item wow fadeInUp" data-wow-delay="0.4s">
+                <div class="d-flex align-items-start">
+                  <div class="requirement-icon">
+                    <i class="fas fa-book"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-2">Prerequisite Courses</h5>
+                    <p class="text-muted mb-0">
+                      Specific programs may require certain courses (e.g., Mathematics, Sciences, 
+                      English). RCS offers a comprehensive curriculum covering all major subject areas.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="requirement-item wow fadeInUp" data-wow-delay="0.5s">
+                <div class="d-flex align-items-start">
+                  <div class="requirement-icon">
+                    <i class="fas fa-pencil-alt"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-2">Standardized Tests</h5>
+                    <p class="text-muted mb-0">
+                      Some universities require SAT, ACT, or other standardized test scores. 
+                      RCS provides guidance and preparation support for these examinations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="requirement-item wow fadeInUp" data-wow-delay="0.6s">
+                <div class="d-flex align-items-start">
+                  <div class="requirement-icon">
+                    <i class="fas fa-envelope-open-text"></i>
+                  </div>
+                  <div>
+                    <h5 class="mb-2">Application Materials</h5>
+                    <p class="text-muted mb-0">
+                      Personal statements, letters of recommendation, and portfolios may be required. 
+                      RCS provides comprehensive support throughout the application process.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- University Requirements Section End -->
+
+      <!-- Universities List Section Start -->
+      <div class="container-xxl py-5" style="background: #f8f9fa">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" style="max-width: 800px">
+            <h1 class="mb-3">Universities Accepting RCS Graduates</h1>
+            <p class="lead">
+              Our graduates have been accepted to prestigious universities around the world. 
+              Below are examples of institutions that recognize and accept RCS diplomas.
+            </p>
+          </div>
+
+          <div class="row g-4 mb-5">
+            <div class="col-12 mb-4">
+              <h3 class="text-center mb-4">
+                <i class="fas fa-map-marker-alt text-primary me-2"></i>
+                Universities in Egypt
+              </h3>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">Cairo University</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cairo, Egypt
+                  </p>
+                  <span class="university-badge">Public University</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">American University in Cairo</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cairo, Egypt
+                  </p>
+                  <span class="university-badge">Private University</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">Ain Shams University</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cairo, Egypt
+                  </p>
+                  <span class="university-badge">Public University</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">Alexandria University</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Alexandria, Egypt
+                  </p>
+                  <span class="university-badge">Public University</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">German University in Cairo</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cairo, Egypt
+                  </p>
+                  <span class="university-badge">Private University</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">British University in Egypt</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cairo, Egypt
+                  </p>
+                  <span class="university-badge">Private University</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="row g-4">
+            <div class="col-12 mb-4 mt-5">
+              <h3 class="text-center mb-4">
+                <i class="fas fa-globe text-primary me-2"></i>
+                International Universities
+              </h3>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">University of Toronto</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Toronto, Canada
+                  </p>
+                  <span class="university-badge">Top Ranked</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">McGill University</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Montreal, Canada
+                  </p>
+                  <span class="university-badge">Top Ranked</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">University of British Columbia</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Vancouver, Canada
+                  </p>
+                  <span class="university-badge">Top Ranked</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">Harvard University</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cambridge, USA
+                  </p>
+                  <span class="university-badge">Ivy League</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">MIT</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cambridge, USA
+                  </p>
+                  <span class="university-badge">Top Ranked</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.6s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">Oxford University</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Oxford, UK
+                  </p>
+                  <span class="university-badge">Top Ranked</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">Cambridge University</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>Cambridge, UK
+                  </p>
+                  <span class="university-badge">Top Ranked</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.8s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">University of California</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>California, USA
+                  </p>
+                  <span class="university-badge">Public University</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.9s">
+              <div class="university-card">
+                <div class="text-center">
+                  <div class="university-logo mx-auto">
+                    <i class="fas fa-university text-primary" style="font-size: 3rem;"></i>
+                  </div>
+                  <h4 class="university-name">London School of Economics</h4>
+                  <p class="university-location">
+                    <i class="fas fa-map-marker-alt me-1"></i>London, UK
+                  </p>
+                  <span class="university-badge">Top Ranked</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center mt-5">
+            <p class="lead text-muted">
+              <i class="fas fa-info-circle text-primary me-2"></i>
+              This is a representative list. RCS graduates have been accepted to many more 
+              universities worldwide. Contact our guidance department for personalized 
+              university counseling.
+            </p>
+          </div>
+        </div>
+      </div>
+      <!-- Universities List Section End -->
+
+      <!-- CTA Section Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row align-items-center">
+            <div class="col-lg-8 mx-auto text-center wow fadeInUp">
+              <div class="bg-primary text-white rounded-4 p-5">
+                <h2 class="display-5 fw-bold mb-3">Ready to Start Your University Journey?</h2>
+                <p class="lead mb-4">
+                  Join Royal Canadian School and prepare for acceptance to top universities worldwide. 
+                  Our K-12 Canadian curriculum sets you on the path to success.
+                </p>
+                <a href="admissions.html" class="btn btn-light btn-lg rounded-pill px-5">
+                  Apply Now <i class="fas fa-arrow-right ms-2"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- CTA Section End -->
+
+      <!-- Footer Start -->
+      <div
+        class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn"
+        data-wow-delay="0.1s"
+      >
+        <div class="container pb-5">
+          <div class="bg-dark text-start pb-4">
+            <img
+              src="img/logo-red-2.png"
+              alt="School Logo"
+              class="img-fluid"
+              style="max-height: 70px; margin: 0 auto"
+            />
+          </div>
+          <div class="row gy-5">
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get In Touch</h3>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-3"></i>DC-SC-3, LAND R2, THE RESIDENTIAL NEIGHBOURHOOD,
+                              NEW CAIRO (THE NEW ADMINISTRATION CAPITAL)
+                              EGYPT
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-phone-alt me-3"></i>+201289955185
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>info@rcs.edu.eg
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>admissions@rcs.edu.eg
+              </p>
+              <div class="d-flex pt-2">
+                <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/royalcanadianschool/"  target="_blank"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/royalcanadianschool"  target="_blank"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@royalcanadianschool" target="_blank"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/company/rcsinegypt/" target="_blank"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Quick Links</h3>
+              <a class="btn btn-link text-white-50" href="vision-mission-values.html">About Us</a>
+              <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+              <a class="btn btn-link text-white-50" href="why-rcs.html">Our Services</a>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Photo Gallery</h3>
+              <div class="row g-2 pt-2">
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-1.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-2.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-3.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-4.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-5.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-6.jpg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get in Touch</h3>
+              <p>Reach out to our team with your questions or inquiries. We'll get back to you as soon as possible.</p>
+
+              <form
+                class="position-relative mx-auto"
+                style="max-width: 400px"
+                onsubmit="sendEmail(event)"
+              >
+                <input
+                  id="userEmail"
+                  class="form-control bg-transparent w-100 py-3 ps-4 pe-5"
+                  type="text"
+                  placeholder="Your email"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="copyright">
+            <div class="row">
+              <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" href="/">Royal Canadian School</a>, All
+                Right Reserved.
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                <div class="footer-menu">
+                  <a href="mailto:info@rcs.edu.eg">Help</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer End -->
+
+      <!-- whatsapp -->
+      <a
+        href="https://wa.me/1234567890"
+        class="btn btn-lg btn-primary btn-lg-square whatsapp-link"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+
+      <!-- Back to Top -->
+      <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </div>
+
+    <script>
+      function sendEmail(event) {
+        event.preventDefault();
+        const email = document.getElementById("userEmail").value;
+        const subject = "Inquiry from Website";
+        const mailtoLink = `mailto:info@example.com?subject=${encodeURIComponent(
+          subject
+        )}&body=From:%20${encodeURIComponent(email)}%0A%0AMessage:%0A`;
+        window.location.href = mailtoLink;
+      }
+    </script>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
+

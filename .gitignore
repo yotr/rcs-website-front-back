@@ -1,0 +1,61 @@
+# Node.js dependencies
+node_modules/
+npm-debug.log
+yarn-debug.log
+yarn-error.log
+package-lock.json
+pnpm-lock.yaml
+
+# Logs
+logs
+*.log
+*.log.*
+
+# Runtime data
+pids
+*.pid
+*.seed
+*.pid.lock
+
+# Build output
+dist/
+build/
+coverage/
+.cache/
+
+# Environment variables
+.env
+.env.local
+.env.*.local
+
+# IDE/editor settings
+.vscode/
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Ignore uploads/images folder
+img/
+*.mp4
+*backend/dashboard/uploads
+backend/dashboard/uploads/*.jpg
+backend/dashboard/uploads/*.jpeg    
+backend/dashboard/uploads/*.png
+backend/dashboard/uploads/*.gif
+backend/dashboard/uploads/*.webp
+backend/dashboard/uploads/*.mp4
+*.zip
+*.pdf
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.sql
+*.htaccess

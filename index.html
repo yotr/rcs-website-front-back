@@ -1,0 +1,4635 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <title>RCS - Royal Canadian School</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon2.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="/lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="/css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="/css/style.css" rel="stylesheet" />
+    <style>
+      /* Custom carousel height */
+      .header-carousel {
+        max-height: calc(
+          100vh - 80px
+        ); 
+      }
+      .header-carousel .owl-carousel-item {
+        height: calc(100vh - 118px);
+        min-height: 500px; 
+      }
+      .header-carousel .owl-carousel-item img {
+        width: 100%;
+        height: 100%;
+      }
+
+      /* Top Bar */
+      .top-bar {
+        background-color: var(--primary);
+        padding: 8px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-bar a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .top-bar .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .top-bar .contact-item {
+        display: flex;
+        align-items: center;
+        color: white;
+        white-space: nowrap;
+      }
+      .top-bar .contact-item i {
+        margin-right: 5px;
+        font-size: 0.9em;
+      }
+      .top-bar .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+      .top-bar .social-icons a:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+      .top-bar .btn-apply {
+        background: white;
+        color: var(--primary) !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-apply:hover {
+        background: #f8f9fa !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .top-bar .btn-parents {
+        border-color: white;
+        color: white !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-parents:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .apply-now-button {
+        bottom: 250px;
+      }
+      @media (max-width: 1199.98px) {
+        .apply-now-button {
+          bottom: 150px;
+        }
+      }
+      @media (max-width: 1199.98px) {
+        .top-bar .container > div {
+          justify-content: center !important;
+          text-align: center;
+        }
+        .top-bar .contact-info {
+          justify-content: center;
+          margin-bottom: 8px;
+        }
+        .top-bar .btn-group {
+          margin-top: 8px;
+        }
+      }
+      @media (max-width: 768px) {
+      .header-carousel {
+        max-height: calc(
+          100vh - 184px
+        ); 
+      }
+      .header-carousel .owl-carousel-item {
+        height: calc(100vh - 184px);
+        min-height: 500px; 
+      }
+      }
+
+      /* Feature Card Hover Animations */
+      .feature-item {
+        transition: all 0.3s ease;
+        border-radius: 12px;
+        height: 100%;
+        cursor: pointer;
+      }
+      
+      .feature-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        background: white !important;
+      }
+      
+      .feature-item:hover .icon-square img {
+        transform: scale(1.1) rotate(5deg);
+      }
+      
+      .feature-item .icon-square {
+        transition: all 0.3s ease;
+      }
+      
+      .feature-item .icon-square img {
+        transition: all 0.3s ease;
+      }
+      
+      .feature-item:hover h5 {
+        color: var(--primary);
+      }
+      
+      .feature-item h5 {
+        transition: color 0.3s ease;
+      }
+
+      /* Custom Video Controls */
+      .custom-video-container {
+        position: relative;
+        height: 100%;
+        min-height: 450px;
+        max-height: 650px;
+      }
+
+      .custom-video-container .video-wrapper {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        min-height: 450px;
+        max-height: 650px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .custom-video-container:hover .custom-video-controls {
+        opacity: 1;
+      }
+
+      .custom-video-container:hover .video-play-overlay {
+        opacity: 1;
+      }
+
+      .custom-video-player {
+        display: block;
+        width: 100%;
+        height: 100%;
+        max-width: 100%;
+        max-height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+        z-index: 1;
+        object-fit: contain;
+        object-position: center;
+      }
+
+      .custom-video-player:not([poster]) {
+        background: #000;
+      }
+
+      /* Fullscreen Styles */
+      .custom-video-container:fullscreen,
+      .custom-video-container:-webkit-full-screen,
+      .custom-video-container:-moz-full-screen {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        min-height: 100vh !important;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #000;
+      }
+
+      .custom-video-container:fullscreen .video-wrapper,
+      .custom-video-container:-webkit-full-screen .video-wrapper,
+      .custom-video-container:-moz-full-screen .video-wrapper {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        min-height: 100vh !important;
+      }
+
+      .custom-video-container:fullscreen .custom-video-player,
+      .custom-video-container:-webkit-full-screen .custom-video-player,
+      .custom-video-container:-moz-full-screen .custom-video-player {
+        width: 100vw !important;
+        height: 100vh !important;
+        max-width: 100vw !important;
+        max-height: 100vh !important;
+        object-fit: contain;
+      }
+
+      .custom-video-container:fullscreen .custom-video-controls,
+      .custom-video-container:-webkit-full-screen .custom-video-controls,
+      .custom-video-container:-moz-full-screen .custom-video-controls {
+        width: 100vw !important;
+        bottom: 0;
+      }
+
+      .custom-video-controls {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(to top, rgba(0, 0, 0, 0.85) 0%, rgba(0, 0, 0, 0.5) 60%, transparent 100%);
+        padding: 10px 15px 15px 15px;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        z-index: 10;
+        margin: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+      }
+
+      .custom-video-container.playing .custom-video-controls {
+        opacity: 0;
+      }
+
+      .custom-video-container.playing:hover .custom-video-controls {
+        opacity: 1;
+      }
+
+      .custom-video-container:not(.playing) .custom-video-controls {
+        opacity: 0;
+      }
+
+      .custom-video-container:not(.playing):hover .custom-video-controls {
+        opacity: 1;
+      }
+
+      .video-progress-container {
+        margin-bottom: 10px;
+        cursor: pointer;
+        padding: 5px 0;
+        margin: 5px 0 10px 0;
+      }
+
+      .video-progress-bar {
+        position: relative;
+        height: 8px;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 4px;
+        cursor: pointer;
+        transition: height 0.2s ease;
+        overflow: visible;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+      }
+      
+      .video-progress-bar:hover {
+        height: 10px;
+      }
+      
+      .video-progress-bar::after {
+        content: '';
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 0;
+        height: 12px;
+        background: rgba(173, 29, 55, 0.5);
+        border-radius: 6px;
+        transform: translateY(-50%);
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.2s;
+      }
+      
+      .video-progress-bar:hover::after {
+        opacity: 1;
+      }
+
+      .video-progress-filled {
+        position: absolute;
+        top: 0;
+        left: 0;
+        height: 100%;
+        width: 0%;
+        background: var(--primary, #ad1d37);
+        background-color: #ad1d37;
+        border-radius: 4px;
+        transition: width 0.1s ease;
+        z-index: 1;
+        pointer-events: auto;
+        cursor: pointer;
+        min-width: 0;
+      }
+
+      .video-progress-slider {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        opacity: 0;
+        cursor: pointer;
+        margin: 0;
+        padding: 0;
+        z-index: 2;
+        -webkit-appearance: none;
+        appearance: none;
+        background: transparent;
+        pointer-events: auto;
+      }
+      
+      .video-progress-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ad1d37;
+        cursor: pointer;
+        opacity: 0;
+        transition: opacity 0.2s, transform 0.2s;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      
+      .video-progress-slider:hover::-webkit-slider-thumb,
+      .video-progress-slider:active::-webkit-slider-thumb {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+      
+      .video-progress-slider::-webkit-slider-runnable-track {
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        background: transparent;
+      }
+      
+      .video-progress-slider::-moz-range-thumb {
+        width: 16px;
+        height: 16px;
+        border-radius: 50%;
+        background: #ad1d37;
+        cursor: pointer;
+        border: none;
+        opacity: 0;
+        transition: opacity 0.2s, transform 0.2s;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+      }
+      
+      .video-progress-slider:hover::-moz-range-thumb,
+      .video-progress-slider:active::-moz-range-thumb {
+        opacity: 1;
+        transform: scale(1.2);
+      }
+      
+      .video-progress-slider::-moz-range-track {
+        width: 100%;
+        height: 100%;
+        cursor: pointer;
+        background: transparent;
+      }
+
+      .video-controls-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .video-control-btn {
+        background: transparent;
+        border: none;
+        color: white;
+        font-size: 1.2rem;
+        padding: 8px 12px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .video-control-btn:hover {
+        color: var(--primary);
+        transform: scale(1.1);
+      }
+
+      .video-time-display {
+        color: white;
+        font-size: 0.9rem;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+
+      .video-volume-control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .volume-slider-container {
+        width: 0;
+        overflow: hidden;
+        transition: width 0.3s ease;
+      }
+
+      .video-volume-control:hover .volume-slider-container {
+        width: 80px;
+      }
+
+      .volume-slider {
+        width: 100%;
+        height: 4px;
+        cursor: pointer;
+        -webkit-appearance: none;
+        appearance: none;
+        background: rgba(255, 255, 255, 0.3);
+        border-radius: 2px;
+        outline: none;
+      }
+
+      .volume-slider::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 12px;
+        height: 12px;
+        background: var(--primary);
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      .volume-slider::-moz-range-thumb {
+        width: 12px;
+        height: 12px;
+        background: var(--primary);
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+      }
+
+      .video-play-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.2);
+        opacity: 1;
+        transition: opacity 0.3s ease;
+        z-index: 15;
+        cursor: pointer;
+        pointer-events: auto;
+      }
+
+      .video-play-overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+        z-index: 3;
+      }
+
+      .video-play-button {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: transparent;
+        border: 4px solid rgba(255, 255, 255, 0.9);
+        color: white;
+        font-size: 2rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.3s ease;
+        padding-left: 8px;
+        pointer-events: auto;
+        position: relative;
+        z-index: 16;
+        user-select: none;
+        -webkit-user-select: none;
+        -moz-user-select: none;
+        -ms-user-select: none;
+        backdrop-filter: blur(5px);
+        -webkit-backdrop-filter: blur(5px);
+      }
+
+      .video-play-button:hover {
+        transform: scale(1.15);
+        background: rgba(173, 29, 55, 0.9);
+        box-shadow: 0 6px 25px rgba(173, 29, 55, 0.6);
+        border-color: rgba(255, 255, 255, 1);
+      }
+
+      .video-play-button:active {
+        transform: scale(1.05);
+      }
+
+      .custom-video-container.playing .video-play-overlay {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      @media (max-width: 768px) {
+        .video-controls-bottom {
+          flex-wrap: wrap;
+        }
+
+        .video-time-display {
+          font-size: 0.8rem;
+        }
+
+        .video-control-btn {
+          font-size: 1rem;
+          padding: 6px 10px;
+        }
+
+        .video-play-button {
+          width: 60px;
+          height: 60px;
+          font-size: 1.5rem;
+        }
+
+        .volume-slider-container {
+          display: none;
+        }
+      }
+    </style>
+        <!-- Programs Carousel Styles -->
+    <style>
+        .programs-section {
+            display: flex;
+            flex-direction: column;
+            background: #edf1f4;
+            padding: 30px;
+            border-radius: 10px;
+            max-width: 1100px;
+            margin: 0 auto;
+            box-sizing: border-box;
+        }
+
+        .programs-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .programs-text {
+            color: #063d72;
+            font-weight: 700;
+            font-size: 22px;
+            line-height: 1.4;
+        }
+
+        .programs-nav {
+            display: flex;
+            gap: 10px;
+        }
+
+        .programs-container {
+            position: relative;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .programs-cards {
+            display: flex;
+            gap: 15px;
+            transition: transform 0.4s ease-in-out;
+            width: 100%;
+        }
+
+        .program-card {
+            flex: 0 0 calc(33.333% - 10px);
+            height: 180px;
+            border-radius: 15px;
+            text-align: center;
+            color: #fff;
+            padding: 20px 15px;
+            box-sizing: border-box;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .program-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .program-card img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+
+        .program-card h3 {
+            font-size: 16px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin: 0;
+            color: #fff;
+        }
+
+        .yellow { background-color: #ffb82e; }
+        .red { background-color: #c8282f; }
+        .green { background-color: #9ac641; }
+        .dark-blue { background-color: #113D68; }
+
+        .nav-btn {
+            background: #ffffff;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background: #f0f0f0;
+            transform: scale(1.1);
+        }
+
+        .nav-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        @media (max-width: 900px) {
+            .program-card {
+                flex: 0 0 calc(50% - 10px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .programs-section {
+                padding: 20px 15px;
+                margin: 0 10px;
+            }
+            
+            .program-card {
+                flex: 0 0 100%;
+                height: 160px;
+            }
+            
+            .programs-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+            
+            .programs-nav {
+                align-self: flex-end;
+            }
+        }
+        .btn-primary:hover {
+        background-color: var(--dark) !important;
+        border-color: var(--dark) !important;
+      }
+
+      /* Why RCS Promotion Section Styles */
+      .programs-promo-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 20px 0;
+      }
+
+      .program-card-promo {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 30px 20px;
+        border-radius: 16px;
+        text-decoration: none;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        overflow: hidden;
+        min-height: 200px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      .program-card-promo::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0));
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .program-card-promo:hover::before {
+        opacity: 1;
+      }
+
+      .program-card-promo:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+      }
+
+      .program-card-promo img {
+        width: 60px;
+        height: 60px;
+        object-fit: contain;
+        margin-bottom: 15px;
+        transition: transform 0.4s ease;
+        filter: brightness(0) invert(1);
+      }
+
+      .program-card-promo:hover img {
+        transform: scale(1.2) rotate(5deg);
+      }
+
+      .program-card-promo h3 {
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 0 0 10px 0;
+        color: #fff;
+        text-align: center;
+        transition: all 0.3s ease;
+      }
+
+      .program-card-promo .card-link-text {
+        position: absolute;
+        bottom: 15px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #fff;
+        transition: all 0.4s ease;
+        white-space: nowrap;
+      }
+
+      .program-card-promo:hover .card-link-text {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      .program-card-promo:hover h3 {
+        transform: translateY(-5px);
+      }
+
+      .icon-box {
+        transition: all 0.3s ease;
+      }
+
+      .icon-box:hover {
+        transform: scale(1.1) rotate(5deg);
+        background-color: var(--primary) !important;
+        color: #fff !important;
+      }
+
+      @media (max-width: 991.98px) {
+        .programs-promo-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 15px;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .programs-promo-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 12px;
+        }
+
+        .program-card-promo {
+          min-height: 160px;
+          padding: 20px 15px;
+        }
+
+        .program-card-promo img {
+          width: 50px;
+          height: 50px;
+        }
+
+        .program-card-promo h3 {
+          font-size: 16px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .programs-promo-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Welcome Images Gallery Styles */
+      .welcome-images-gallery {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        padding: 10px 0;
+      }
+
+      .welcome-image-card {
+        position: relative;
+        display: block;
+        text-decoration: none;
+        border-radius: 50%;
+        overflow: hidden;
+        box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        background: #fff;
+        aspect-ratio: 1 / 1;
+        width: 200px;
+        height: 200px;
+      }
+
+      .welcome-image-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+      }
+
+      .image-overlay-wrapper {
+        position: relative;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        border-radius: 50%;
+      }
+
+      .welcome-image-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+        border-radius: 50%;
+      }
+
+      .welcome-image-card:hover img {
+        transform: scale(1.15);
+      }
+
+      .image-hover-overlay {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: linear-gradient(135deg, rgba(173, 29, 55, 0.85), rgba(17, 61, 104, 0.85));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+      }
+
+      .welcome-image-card:hover .image-hover-overlay {
+        opacity: 1;
+      }
+
+      .overlay-content {
+        text-align: center;
+        color: #fff;
+        transform: translateY(20px);
+        transition: transform 0.4s ease;
+      }
+
+      .welcome-image-card:hover .overlay-content {
+        transform: translateY(0);
+      }
+
+      .overlay-content i {
+        display: block;
+        margin-bottom: 10px;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      .overlay-text {
+        font-size: 18px;
+        font-weight: 600;
+        display: block;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+      }
+
+      @media (max-width: 991.98px) {
+        .welcome-images-gallery {
+          gap: 15px;
+          align-items: center;
+          justify-items: center;
+        }
+         .welcome-image-card {
+          height: 120px;
+          width: 120px;
+        }
+
+      }
+
+      @media (max-width: 767.98px) {
+      .welcome-images-gallery {
+          gap: 15px;
+          align-items: center;
+          justify-items: center;
+        }
+
+        .overlay-text {
+          font-size: 16px;
+        }
+
+       
+      }
+
+      @media (max-width: 575.98px) {
+        .welcome-images-gallery {
+          gap: 15px;
+          align-items: center;
+          justify-items: center;
+        }
+
+        
+  
+      }
+
+      /* Programs Showcase Section Styles */
+      .programs-showcase-wrapper {
+        background: linear-gradient(135deg, #113D68 0%, #1a4d7a 50%, #113D68 100%);
+        position: relative;
+        overflow: hidden;
+        margin-top: 0px;
+        margin-bottom: 80px;
+      }
+
+      .programs-showcase-wrapper::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: 
+          radial-gradient(circle at 20% 30%, rgba(173, 29, 55, 0.15) 0%, transparent 50%),
+          radial-gradient(circle at 80% 70%, rgba(200, 40, 47, 0.15) 0%, transparent 50%);
+        pointer-events: none;
+      }
+
+      .programs-showcase-wrapper .container {
+        position: relative;
+        z-index: 1;
+      }
+
+      .programs-showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 30px;
+        padding: 20px 0;
+      }
+
+      .program-card-showcase {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding: 50px 30px;
+        border-radius: 24px;
+        text-decoration: none;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        overflow: hidden;
+        min-height: 320px;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.06));
+      }
+
+      .program-card-showcase::before {
+        content: '';
+        position: absolute;
+        top: -100%;
+        left: -100%;
+        width: 300%;
+        height: 300%;
+        background: radial-gradient(circle, rgba(255, 255, 255, 0.25) 0%, transparent 70%);
+        opacity: 0;
+        transition: opacity 0.6s ease, transform 0.8s ease;
+        transform: scale(0);
+      }
+
+      .program-card-showcase:hover::before {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .program-card-showcase:hover {
+        transform: translateY(-20px) scale(1.05);
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.3);
+      }
+
+      .card-icon-large {
+        width: 140px;
+        height: 140px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 25px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        transition: all 0.6s ease;
+        position: relative;
+        z-index: 2;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      }
+
+      .program-card-showcase:hover .card-icon-large {
+        transform: scale(1.2) rotate(15deg);
+        background: rgba(255, 255, 255, 0.3);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .program-card-showcase img {
+        width: 90px;
+        height: 90px;
+        object-fit: contain;
+        transition: transform 0.6s ease;
+        filter: brightness(0) invert(1);
+        position: relative;
+        z-index: 2;
+      }
+
+      .program-card-showcase:hover img {
+        transform: scale(1.15) rotate(-10deg);
+      }
+
+      .program-card-showcase h3 {
+        font-size: 24px;
+        font-weight: 700;
+        line-height: 1.3;
+        margin: 0 0 20px 0;
+        color: #fff;
+        text-align: center;
+        transition: all 0.4s ease;
+        position: relative;
+        z-index: 2;
+        text-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .program-card-showcase:hover h3 {
+        transform: translateY(-8px);
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.4);
+      }
+
+      .program-card-showcase .card-link-btn {
+        position: absolute;
+        bottom: 25px;
+        left: 50%;
+        transform: translateX(-50%) translateY(40px);
+        opacity: 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: #fff;
+        transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        white-space: nowrap;
+        z-index: 2;
+        background: linear-gradient(135deg, #ad1d37 0%, #c8282f 100%);
+        padding: 12px 28px;
+        border-radius: 30px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        box-shadow: 0 8px 20px rgba(173, 29, 55, 0.4);
+      }
+
+      .program-card-showcase:hover .card-link-btn {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+        background: linear-gradient(135deg, #c8282f 0%, #ad1d37 100%);
+        box-shadow: 0 12px 30px rgba(173, 29, 55, 0.6);
+        border-color: rgba(255, 255, 255, 0.5);
+      }
+
+      .program-card-showcase .card-link-btn i {
+        transition: transform 0.3s ease;
+      }
+
+      .program-card-showcase:hover .card-link-btn i {
+        transform: translateX(8px);
+      }
+
+      @media (max-width: 1200px) {
+        .programs-showcase-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 25px;
+        }
+
+        .program-card-showcase {
+          min-height: 300px;
+          padding: 45px 25px;
+        }
+
+        .card-icon-large {
+          width: 120px;
+          height: 120px;
+        }
+
+        .program-card-showcase img {
+          width: 80px;
+          height: 80px;
+        }
+
+        .program-card-showcase h3 {
+          font-size: 22px;
+        }
+      }
+
+      @media (max-width: 991.98px) {
+        .programs-showcase-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px;
+        }
+
+        .program-card-showcase {
+          min-height: 280px;
+          padding: 40px 20px;
+        }
+
+        .card-icon-large {
+          width: 110px;
+          height: 110px;
+          margin-bottom: 20px;
+        }
+
+        .program-card-showcase img {
+          width: 70px;
+          height: 70px;
+        }
+
+        .program-card-showcase h3 {
+          font-size: 20px;
+        }
+      }
+
+      @media (max-width: 767.98px) {
+        .programs-showcase-grid {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 18px;
+        }
+
+        .program-card-showcase {
+          min-height: 260px;
+          padding: 35px 18px;
+        }
+
+        .card-icon-large {
+          width: 100px;
+          height: 100px;
+          margin-bottom: 18px;
+        }
+
+        .program-card-showcase img {
+          width: 65px;
+          height: 65px;
+        }
+
+        .program-card-showcase h3 {
+          font-size: 18px;
+        }
+
+        .program-card-showcase .card-link-btn {
+          font-size: 14px;
+          padding: 10px 24px;
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .programs-showcase-grid {
+          grid-template-columns: 1fr;
+          gap: 20px;
+        }
+
+        .program-card-showcase {
+          min-height: 250px;
+          padding: 40px 25px;
+        }
+
+        .card-icon-large {
+          width: 110px;
+          height: 110px;
+        }
+
+        .program-card-showcase img {
+          width: 70px;
+          height: 70px;
+        }
+
+        .program-card-showcase h3 {
+          font-size: 20px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="test-test bg-white p-0">
+      <!-- Spinner Start -->
+      <div
+        id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        >
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <!-- Spinner End -->
+
+      <!-- Top Bar Start -->
+      <div class="top-bar">
+        <div class="container">
+          <div
+            class="d-flex flex-column gap-2 flex-lg-row justify-content-between align-items-center"
+          >
+            <div class="contact-info mb-2 mb-lg-0">
+              <a href="mailto:info@rcs.edu.eg" class="contact-item">
+                <i class="fas fa-envelope"></i>info@rcs.edu.eg
+              </a>
+              <a href="tel:+201289831111" class="contact-item">
+                <i class="fas fa-phone-alt"></i>+201289831111
+              </a>
+              <a
+                href="tel:+201289955185"
+                class="contact-item d-none d-md-inline-flex"
+              >
+                <i class="fas fa-phone-alt"></i>+201289955185
+              </a>
+              <span class="contact-item d-none d-lg-inline-flex">
+                <i class="fas fa-phone-alt"></i>PEI +15877427085
+              </span>
+              
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="social-icons me-3">
+                <a href="https://www.facebook.com/royalcanadianschool"  target="_blank" title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.instagram.com/royalcanadianschool/"  target="_blank"title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                >
+                <a href="https://www.youtube.com/@royalcanadianschool" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+              <div class="btn-group">
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply btn-sm rounded-pill me-2"
+                  >Apply</a
+                >
+                <a href="https://winix.rcs.edu.eg/login/index.php" target="_blank" class="btn btn-parents btn-sm rounded-pill"
+                  >Parents Support</a
+                >
+              </div>
+            </div>
+            <!-- <div class="d-flex align-items-center">
+              <button id="langToggle">عربي</button>
+            </div> -->
+          </div>
+        </div>
+      </div>
+      <!-- Top Bar End -->
+
+      <!-- Navbar Start -->
+      <nav
+        class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0"
+      >
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="img/logo-red-1.png"
+            alt="School Logo"
+            class="img-fluid"
+            style="max-height: 70px"
+          />
+        </a>
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav mx-auto py-2">
+            <a href="index.html" class="nav-item nav-link active">Home</a>
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <div class="dropdown-menu">
+                <a href="vision-mission-values.html" class="dropdown-item">
+                  <!-- <i class="fas fa-bullseye" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-values-100.png" width="50" height="50" alt="">
+                  <span>RCS Vison, Mission & Values</span>
+                </a>
+                <a href="why-rcs.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-question-circle"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-why-100.png" width="50" height="50" alt="">
+                  <span>Why RCS?</span>
+                </a>
+                <a href="head-of-school-message.html" class="dropdown-item">
+                  <!-- <i class="fas fa-user-tie" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-manager-100.png" width="50" height="50" alt="">
+                  <span>Head of School Message</span>
+                </a>
+                <a href="accreditation.html" class="dropdown-item">
+                  <!-- <i class="fas fa-award" style="background: #ff9800"></i> -->
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                  <span>Accreditation</span>
+                </a>
+                <a href="leadership.html" class="dropdown-item">
+                  <!-- <i class="fas fa-users" style="background: #ff2600"></i> -->
+                  <img src="/img/icons/icons8-leadership-100.png" width="50" height="50" alt="">
+                  <span>Leadership</span>
+                </a>
+                <a href="qualified-staff.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ffc107"
+                  ></i> -->
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                  <span>Qualified Staff</span>
+                </a>
+                <a href="our-campus.html" class="dropdown-item">
+                  <!-- <i class="fas fa-school" style="background: #06ffd6"></i> -->
+                  <img src="/img/icons/icons8-notre-dame-100.png" width="50" height="50" alt="">
+                  <span>Our Campus</span>
+                </a>
+                <a href="gallery.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-gallery-100.png" width="50" height="50" alt="">
+                  <span>Gallery</span>
+                </a>
+              </div>
+            </div>
+            <li class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Learning</a
+              >
+              <div class="dropdown-menu">
+                <a href="learning.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-graduation-cap"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                  <span>Learning Overview</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">School Divisions</h6>
+                <a href="elementary.html" class="dropdown-item">
+                  <!-- <i class="fas fa-baby" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-numbers-96.png" width="50" height="50" alt="">
+                  <span>KG & Elementary (G1-G6)</span>
+                </a>
+                <a href="middle.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ff9800"
+                  ></i> -->
+                  <img src="/img/icons/icons8-school-100.png" width="50" height="50" alt="">
+                  <span>Middle School (G7-G9)</span>
+                </a>
+                <a href="high.html" class="dropdown-item">
+                  <!-- <i class="fas fa-university" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                  <span>High School (G10-G12)</span>
+                </a>
+              </div>
+            </li>
+            <!-- <a href="classes.html" class="nav-item nav-link">Classes</a> -->
+            <a href="students-wellbeing.html" class="nav-item nav-link"
+              >Students Wellbeing</a
+            >
+
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <div class="dropdown-menu">
+                <a href="admissions.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-clipboard-list"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-process-100.png" width="50" height="50" alt="">
+                  <span>Admissions Process</span>
+                </a>
+                <a href="transportation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-transportation-100.png" width="50" height="50" alt="">
+                  <span>School Transportation</span>
+                </a>
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-file-signature"
+                    style="background: #4caf50"
+                  ></i> -->
+                  <img src="/img/icons/icons8-cv-100.png" width="50" height="50" alt="">
+                  <span>Apply Now</span>
+                </a>
+              </div>
+            </div>
+            <a href="staff.html" class="nav-item nav-link">Staff</a>
+            <a href="events.html" class="nav-item nav-link">Events</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+          </div>
+          <!-- <a href="" class="btn btn-primary rounded-pill px-3 d-none d-lg-block"
+            >Join Us<i class="fa fa-arrow-right ms-3"></i
+          ></a> -->
+        </div>
+      </nav>
+      <!-- Navbar End -->
+      <!-- Hero Header Start -->
+      <!-- <div class="container-fluid p-0 position-relative" style="height: calc(100vh - 135.71px); min-height: 400px;">
+        <div class="position-absolute w-100 h-100" style="background: url('img/header/6.jpg') no-repeat center center; background-position: center; image-rendering: -webkit-optimize-contrast; backface-visibility: hidden; transform: translateZ(0);"></div>
+        <div class="position-absolute w-100 h-100 d-flex align-items-center">
+          <div class="container">
+            <div class="row justify-content-center">
+              <div class="col-12 col-lg-8 text-center">
+                <h2 class="mb-4" style="font-size: 2.2rem; background: linear-gradient(to right, var(--primary), var(--primary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; display: inline-block;">
+                  The Best Kindergarten School For Your Child
+                </h2>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                  <a
+                    href="vision-mission-values.html"
+                    class="btn btn-light btn-lg rounded-pill px-4"
+                    style="font-size: 0.9rem;"
+                  >
+                    Learn More
+                  </a>
+                  <a
+                    href="https://momento360.com/e/uc/88ab600f9c2340b5956fa4c3057e1da6?utm_campaign=embed&utm_source=other&size=medium&display-plan=true"
+                    class="btn btn-primary btn-lg rounded-pill px-4"
+                    style="font-size: 0.9rem;"
+                  >
+                    Virtual Tour
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <!-- Hero Header End -->
+      <!-- Carousel Start -->
+      <div class="container-fluid p-0 mb-5">
+        <div class="owl-carousel header-carousel position-relative">
+          <div class="owl-carousel-item position-relative">
+            <img
+              class=""
+              src="img/header/4.jpg"
+              alt="School Building"
+            />
+            <div
+              class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center"
+              style="background: rgba(0, 0, 0, 0)"
+            >
+              <div class="container">
+                <div class="row justify-content-center">
+                  <div class="col-10 col-lg-8 text-center">
+                    <!-- <h1 class="display-4 text-dark animated slideInDown mb-4" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.5);">
+                      Unlock Your Child's Full Potential at RCS
+                    </h1> -->
+                  </div>
+                </div>
+              </div>
+              <div class="position-absolute start-0 w-100 pb-4 apply-now-button">
+                <div class="container">
+                  <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                      <a
+                        href="https://winix.rcs.edu.eg//wx/admission/online_form/"
+                        class="btn btn-primary rounded-pill py-sm-3 px-sm-5 animated slideInUp"
+                        target="_blank"
+                        >Apply Now</a
+                      >
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="owl-carousel-item position-relative">
+            <img
+              class=""
+              src="img/header/2.jpg"
+              alt="School Building"
+            />
+            <div
+              class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center"
+              style="background: rgba(0, 0, 0, 0)"
+            >
+              <div class="container">
+                <div class="row justify-content-center">
+                  <div class="col-10 col-lg-8 text-center">
+                    <h1 class="display-6 animated slideInDown mb-4" style="padding: 20px 30px; display: inline-block; background-color: rgba(255, 255, 255, 0.10); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1); font-weight: 700;">
+                      <span style="background: linear-gradient(135deg, #ad1d37, #213467); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;">
+                        Top 5 Prince Edward Island Schools Worldwide
+                      </span>
+                    </h1>
+                  </div>
+                </div>
+              </div>
+              <div class="container mt-3">
+                  <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                      <a
+                        href="https://winix.rcs.edu.eg//wx/admission/online_form/"
+                        class="btn btn-primary rounded-pill py-sm-3 px-sm-5 animated slideInUp"
+                        target="_blank"
+                        >Apply Now</a
+                      >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="owl-carousel-item position-relative">
+            <img
+              class=""
+              src="img/header/3.jpg"
+              alt="School Building"
+            />
+            <div
+              class="position-absolute top-0 start-0 w-100 h-100 d-flex flex-column justify-content-center"
+              style="background: rgba(0, 0, 0, 0)"
+            >
+              <div class="container">
+                <div class="row justify-content-center">
+                  <div class="col-10 col-lg-8 text-center">
+                    <h1 class="display-6 animated slideInDown mb-4" style="padding: 20px 30px; display: inline-block; background-color: rgba(255, 255, 255, 0.10); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 15px; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.1); font-weight: 700;">
+                      <span style="background: linear-gradient(135deg, #ad1d37, #213467); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; display: inline-block;">
+                        Delivering the Best in Canadian Education.
+                      </span>
+                    </h1>
+                  </div>
+                </div>
+              </div>
+              <div class="container mt-3">
+                  <div class="row justify-content-center">
+                    <div class="col-12 text-center">
+                      <a
+                        href="https://winix.rcs.edu.eg//wx/admission/online_form/"
+                        class="btn btn-primary rounded-pill py-sm-3 px-sm-5 animated slideInUp"
+                        target="_blank"
+                        >Apply Now</a
+                      >
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Carousel End -->
+
+      <!-- Programs Carousel Start -->
+      <div class="container-xxl py-2">
+        <div class="container">
+            <div class="programs-section">
+                <div class="programs-header">
+                    <div class="programs-text">
+                        <h2>Learning Programs at RCS</h2>
+                    </div>
+                    <div class="programs-nav">
+                        <button class="nav-btn" id="prevBtn" disabled>&#10094;</button>
+                        <button class="nav-btn" id="nextBtn">&#10095;</button>
+                    </div>
+                </div>
+                
+                <div class="programs-container">
+                    <div class="programs-cards" id="cardsContainer">
+                        <div class="program-card dark-blue">
+                            <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" alt="Early Child Education" />
+                            <h3>Early Child<br>Education</h3>
+                        </div>
+
+                        <div class="program-card yellow">
+                            <img src="https://cdn-icons-png.flaticon.com/512/201/201618.png" alt="Elementary" />
+                            <h3>Elementary<br>Program</h3>
+                        </div>
+
+                        <div class="program-card red">
+                            <img src="https://cdn-icons-png.flaticon.com/512/2990/2990569.png" alt="Secondary" />
+                            <h3>middle School<br>Program</h3>
+                        </div>
+
+                        <div class="program-card green">
+                            <img src="https://cdn-icons-png.flaticon.com/512/4472/4472583.png" alt="Arabic" />
+                            <h3>High School<br>Program</h3>
+                        </div>
+                        
+                        <!-- <div class="program-card dark-blue">
+                            <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" alt="Extracurricular" />
+                            <h3>Extracurricular<br>Activities</h3>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+      </div>
+      <!-- Programs Carousel End -->
+
+      <!-- Welcome Start -->
+<!-- Welcome Start -->
+<div class="container-xxl py-5">
+  <div class="container">
+    <div class="row gy-5 align-items-center">
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+        <h1 class="display-5 mb-4 fw-bold">Welcome To Royal Canadian School</h1>
+        <p class="lead fs-5 mb-4">Thank you for your interest in our school. We are looking forward to providing your child with an outstanding educational experience in a truly vibrant and exciting international environment.</p>
+        
+        <div class="bg-light rounded p-4 mb-4 border-start border-primary border-5">
+          <h2 class="display-6 mb-3 fw-bold text-primary">Accredited Canadian Diploma</h2>
+          <p class="fs-5 mb-3">Students at Royal Canadian School graduate with an accredited Canadian diploma, recognized by universities in Egypt and internationally for admission into higher education programs.</p>
+          <p class="fs-5 mb-0">This globally recognized credential opens doors to prestigious universities worldwide, ensuring our graduates are well-prepared for their future academic and professional endeavors.</p>
+        </div>
+        
+        <p class="fs-5 mb-4">We are proud of our rigorous academic programs, modern facilities, and the individual care we provide to each student.</p>
+        
+        <ul class="list-unstyled">
+          <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Only school worldwide officially affiliated with PEI from K-12</li>
+          <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Canadian curriculum with students registered in Canada</li>
+          <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Canadian certificate recognized by top international universities</li>
+          <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Certified Canadian teachers plus qualified Arabic and French instructors</li>
+          <li class="mb-2"><i class="fa fa-check text-primary me-2"></i> Holistic education balancing global knowledge with Egyptian identity</li>
+        </ul>
+
+        <!-- New Images Grid Below Text -->
+        <!-- <div class="row g-3 mt-4">
+          <div class="col-12">
+            <img src="img/welcome-lion-section-1.jpg" class="img-fluid rounded mx-4 my-2" alt="School activity 1" style="height: 50px; width: 50px; object-fit: cover;">
+            <img src="img/welcome-lion-section-2.jpg" class="img-fluid rounded mx-4 my-2" alt="School activity 2" style="height: 50px; width: 50px; object-fit: cover;">
+            <img src="img/welcome-lion-section-3.jpg" class="img-fluid rounded mx-4 my-2" alt="School activity 3" style="height: 50px; width: 50px; object-fit: cover;">
+            <img src="img/welcome-lion-section-4.jpg" class="img-fluid rounded mx-4 my-2" alt="School activity 4" style="height: 50px; width: 50px; object-fit: cover;">
+          </div>
+        </div> -->
+      </div>
+      
+      <!-- Lion Image (Kept as is) -->
+      <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+        <div class="position-relative rounded overflow-hidden h-100">
+          <img
+            class="img-fluid w-90 h-90"
+            src="img/lion.png"
+            alt="Lion"
+            style="object-fit: cover"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Welcome End -->
+
+<!-- Why RCS Promotion Section Start -->
+<div class="container-xxl py-5 bg-light position-relative overflow-hidden">
+  <div class="container">
+
+    <!-- Main Content -->
+    <div class="row gy-5 align-items-center">
+      <div class="col-lg-6 wow fadeInLeft" data-wow-delay="0.2s">
+        <div class="mb-4">
+          <span class="badge bg-primary bg-opacity-10 text-white px-3 py-2 mb-3">Why Choose Us</span>
+          <h1 class="display-5 mb-4 fw-bold">Why Royal Canadian School?</h1>
+          <p class="lead mb-4">
+            RCS is a distinguished Canadian school located in Egypt and proudly stands as the <strong>only school in the world</strong> 
+            officially affiliated with Prince Edward Island's Department of Education and Early Years from kindergarten through to graduation.
+          </p>
+          <p class="mb-4">
+            Our students are registered in Canada throughout their entire academic journey, earning a Canadian certificate that opens doors 
+            to top international universities both in Egypt and abroad.
+          </p>
+        </div>
+
+        <!-- Key Points -->
+        <div class="row g-4">
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-certificate fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">Official PEI Affiliation</h5>
+                <p class="mb-0 text-muted small">Only school worldwide officially affiliated with PEI from K-12</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.4s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-graduation-cap fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">Canadian Registration</h5>
+                <p class="mb-0 text-muted small">Students registered in Canada throughout their academic journey</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-users fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">Expert Faculty Team</h5>
+                <p class="mb-0 text-muted small">Certified Canadian teachers plus qualified Arabic and French instructors</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.6s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-building fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">Canadian-Designed Campus</h5>
+                <p class="mb-0 text-muted small">Canadian-designed campus approved by PEI</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-flask fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">State-of-the-Art Facilities</h5>
+                <p class="mb-0 text-muted small">Modern facilities with smart boards, labs, and sports areas</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.8s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-user-friends fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">Limited Class Sizes</h5>
+                <p class="mb-0 text-muted small">Small classes for individual attention and support</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="0.9s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-balance-scale fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">Holistic Education</h5>
+                <p class="mb-0 text-muted small">Balancing global knowledge with Egyptian identity</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 wow fadeInUp" data-wow-delay="1.0s">
+            <div class="d-flex align-items-start">
+              <div class="flex-shrink-0">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-circle d-flex align-items-center justify-content-center" 
+                     style="width: 60px; height: 60px;">
+                  <i class="fas fa-star fa-2x text-white"></i>
+                </div>
+              </div>
+              <div class="flex-grow-1 ms-3">
+                <h5 class="mb-2">Future Leaders</h5>
+                <p class="mb-0 text-muted small">Shaping confident, compassionate, and globally-minded leaders</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-6 wow fadeInRight" data-wow-delay="0.3s">
+        <!-- School Activities Images Gallery -->
+        <div class="welcome-images-gallery">
+           <a href="https://www.princeedwardisland.ca/en/information/education-and-early-years/prince-edward-island-affiliated-schools" class="welcome-image-card wow fadeInUp" data-wow-delay="0.6s" target="_blank" style="background-color: #007960;">
+            <div class="image-overlay-wrapper">
+              <img src="img/pei-logo.svg" class="img-fluid" alt="PEI Logo" style="padding: 20px; object-fit: contain;" />
+              <div class="image-hover-overlay">
+                <div class="overlay-content">
+                  <i class="fas fa-external-link-alt fa-2x mb-2"></i>
+                  <span class="overlay-text">View</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://www.princeedwardisland.ca/en/information/education-and-early-years/prince-edward-island-affiliated-schools" class="welcome-image-card wow fadeInUp" data-wow-delay="0.7s" target="_blank">
+            <div class="image-overlay-wrapper">
+              <img src="img/welcome-lion-section-4.jpg" class="img-fluid" alt="School activity 4" />
+              <div class="image-hover-overlay">
+                <div class="overlay-content">
+                  <i class="fas fa-external-link-alt fa-2x mb-2"></i>
+                  <span class="overlay-text">View</span>
+                </div>
+              </div>
+            </div>
+          <a href="https://moe.gov.eg/" class="welcome-image-card wow fadeInUp" data-wow-delay="0.4s" target="_blank">
+            <div class="image-overlay-wrapper">
+              <img src="img/welcome-lion-section-1.jpg" class="img-fluid" alt="School activity 1" />
+              <div class="image-hover-overlay">
+                <div class="overlay-content">
+                  <i class="fas fa-external-link-alt fa-2x mb-2"></i>
+                  <span class="overlay-text">View</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+          <a href="https://www.ibo.org" class="welcome-image-card wow fadeInUp" data-wow-delay="0.5s" target="_blank">
+            <div class="image-overlay-wrapper">
+              <img src="img/welcome-lion-section-2.jpg" class="img-fluid" alt="School activity 2" />
+              <div class="image-hover-overlay">
+                <div class="overlay-content">
+                  <i class="fas fa-external-link-alt fa-2x mb-2"></i>
+                  <span class="overlay-text">View</span>
+                </div>
+              </div>
+            </div>
+          </a>
+
+         
+          </a>
+        </div>
+      </div>
+    </div>
+
+
+              <!-- PEI Badge -->
+    <div class="row mt-5 mb-2">
+      <div class="col-12 text-center">
+        <div class="d-flex flex-column flex-lg-row align-items-center gap-3 p-4 bg-white rounded-4 shadow-sm wow fadeInDown" data-wow-delay="0.1s" style="position: relative;">
+          <img src="img/princeedwardisland.png" alt="Prince Edward Island" class="img-fluid" style="max-height: 80px;" />
+          <div class="text-start flex-grow-1">
+            <h4 class="mb-1 text-primary">Prince Edward Island Affiliated School</h4>
+            <p class="mb-0 text-muted small">Royal Canadian School is one of only five PEI-certified schools in the world.</p>
+            <a href="https://www.princeedwardisland.ca/en/information/education-and-early-years/prince-edward-island-affiliated-schools" 
+               target="_blank" 
+               class="btn btn-sm btn-outline-primary mt-2">
+              <i class="fas fa-external-link-alt me-1"></i>View on PEI Website
+            </a>
+          </div>
+          <div class="position-absolute" style="bottom: 10px; right: 15px;">
+            <div style="width: 60px; height: 60px; border-radius: 50%; background-color: #007960; display: flex; align-items: center; justify-content: center; padding: 10px; box-shadow: 0 4px 12px rgba(0, 121, 96, 0.3);">
+              <img src="img/pei-logo.svg" alt="PEI Logo" style="max-height: 100%; width: auto; object-fit: contain;" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Additional Information Section -->
+    <div class="row mt-5 pt-2">
+      <div class="col-12">
+        <div class="bg-white rounded-4 p-4 p-md-5 shadow-sm wow fadeInUp" data-wow-delay="0.3s">
+          <div class="row g-4">
+            <div class="col-md-6">
+              <h4 class="mb-3 text-primary">
+                <i class="fas fa-chalkboard-teacher me-2"></i>Our Exceptional Team
+              </h4>
+              <p class="mb-0 text-muted">
+                Our team includes certified Canadian teachers accredited by PEI, along with qualified Arabic and French instructors. This blend ensures a holistic education for every student.
+              </p>
+            </div>
+            <div class="col-md-6">
+              <h4 class="mb-3 text-primary">
+                <i class="fas fa-university me-2"></i>World-Class Campus
+              </h4>
+              <p class="mb-0 text-muted">
+                Our Canadian-designed campus features modern buildings, smart classrooms, state-of-the-art laboratories, and sports facilities, with limited class sizes for individual attention.
+              </p>
+            </div>
+          </div>
+          <div class="row mt-4 pt-4 border-top">
+            <div class="col-12 text-center">
+              <p class="lead mb-0 text-muted">
+                <i class="fas fa-quote-left text-primary me-2"></i>
+                At RCS, we shape confident, compassionate, and globally-minded leaders, nurturing every child's potential for success.
+                <i class="fas fa-quote-right text-primary ms-2"></i>
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+<div class="container">
+
+</div>
+<!-- Why RCS Promotion Section End -->
+
+  <div class="programs-showcase-wrapper">
+    <div class="container">
+        <!-- Programs Showcase Section -->
+        <div class="row py-5">
+          <div class="col-12">
+            <div class="text-center mb-5 wow fadeInUp" data-wow-delay="0.2s">
+              <h2 class="display-6 fw-bold mb-3 text-white">Our Programs</h2>
+              <p class="lead text-white">Explore our comprehensive educational programs designed to nurture excellence</p>
+            </div>
+            
+            <div class="programs-showcase-grid">
+              <a href="elementary.html" class="program-card-showcase dark-blue wow fadeInUp" data-wow-delay="0.3s">
+                <div class="card-icon-large">
+                  <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" alt="Early Child Education" />
+                </div>
+                <h3>Early Child<br>Education</h3>
+                <span class="card-link-btn">Explore <i class="fas fa-arrow-right ms-2"></i></span>
+              </a>
+
+              <a href="elementary.html" class="program-card-showcase yellow wow fadeInUp" data-wow-delay="0.4s">
+                <div class="card-icon-large">
+                  <img src="https://cdn-icons-png.flaticon.com/512/201/201618.png" alt="Elementary" />
+                </div>
+                <h3>Elementary<br>Program</h3>
+                <span class="card-link-btn">Explore <i class="fas fa-arrow-right ms-2"></i></span>
+              </a>
+
+              <a href="middle.html" class="program-card-showcase red wow fadeInUp" data-wow-delay="0.5s">
+                <div class="card-icon-large">
+                  <img src="https://cdn-icons-png.flaticon.com/512/2990/2990569.png" alt="Secondary" />
+                </div>
+                <h3>Middle School<br>Program</h3>
+                <span class="card-link-btn">Explore <i class="fas fa-arrow-right ms-2"></i></span>
+              </a>
+
+              <a href="high.html" class="program-card-showcase green wow fadeInUp" data-wow-delay="0.6s">
+                <div class="card-icon-large">
+                  <img src="https://cdn-icons-png.flaticon.com/512/4472/4472583.png" alt="Arabic" />
+                </div>
+                <h3>High School<br>Program</h3>
+                <span class="card-link-btn">Explore <i class="fas fa-arrow-right ms-2"></i></span>
+              </a>
+
+              <!-- <a href="students-wellbeing.html" class="program-card-showcase dark-blue wow fadeInUp" data-wow-delay="0.7s">
+                <div class="card-icon-large">
+                  <img src="https://cdn-icons-png.flaticon.com/512/201/201623.png" alt="Extracurricular" />
+                </div>
+                <h3>Extracurricular<br>Activities</h3>
+                <span class="card-link-btn">Explore <i class="fas fa-arrow-right ms-2"></i></span>
+              </a> -->
+            </div>
+          </div>
+        </div>
+    </div>
+  </div>
+<!-- hero section -->
+
+      <!-- About Section -->
+      <div class="test-test py-5">
+        <div class="container">
+          <div class="row gy-5 align-items-center">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <h1 class="mb-4">Learn More About Our Work And Our Cultural Activities</h1>
+              <p class="mb-4">At Royal Canadian School, we believe in nurturing well-rounded individuals through a rich blend of academic excellence and cultural enrichment. Our comprehensive programs are designed to inspire creativity, foster global awareness, and celebrate diversity.</p>
+              <p class="mb-4">From international festivals to art exhibitions, music performances to cultural exchange programs, we provide endless opportunities for students to explore, express, and excel. Our dedicated educators create an inclusive environment where every child can discover their unique talents and develop a deep appreciation for different cultures and perspectives.</p>
+              <div class="row g-4 align-items-center">
+                <div class="col-sm-6">
+                  <a class="btn btn-primary rounded-pill py-3 px-5" 
+                    href="vision-mission-values.html">
+                    Read More
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 about-img wow fadeInUp" data-wow-delay="0.5s">
+              <div class="row">
+                <div class="col-12 text-center">
+                  <img class="img-fluid w-75 rounded-circle bg-light p-3" 
+                       src="img/about-1.jpg" 
+                       alt="Students at Royal Canadian School" />
+                </div>
+                <div class="col-6 text-start" style="margin-top: -150px">
+                  <img class="img-fluid w-100 rounded-circle bg-light p-3" 
+                       src="img/about-2.jpg" 
+                       alt="Children engaging in outdoor learning" />
+                </div>
+                <div class="col-6 text-end" style="margin-top: -150px">
+                  <img class="img-fluid w-100 rounded-circle bg-light p-3" 
+                       src="img/about-3.jpg" 
+                       alt="Group of students working on a project" />
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- About End -->
+
+      <!-- Facilities Section -->
+      <div class="test-test py-5" id="facilities-section">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px">
+            <h1 class="mb-3">School Facilities</h1>
+            <p>Our state-of-the-art facilities are designed to inspire young minds and provide a safe, nurturing environment for learning and growth. From modern classrooms to specialized learning areas, we ensure every space supports your child's educational journey.</p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="facility-item">
+                <div class="facility-icon bg-primary">
+                  <span class="bg-primary"></span>
+                  <i class="fa fa-bus-alt fa-3x text-primary"></i>
+                  <span class="bg-primary"></span>
+                </div>
+                <div class="facility-text bg-primary">
+                  <h3 class="text-primary mb-3">School Bus</h3>
+                  <p class="mb-0">Safe and reliable transportation with trained staff and GPS-enabled buses.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="facility-item">
+                <div class="facility-icon bg-success">
+                  <span class="bg-success"></span>
+                  <i class="fa fa-futbol fa-3x text-success"></i>
+                  <span class="bg-success"></span>
+                </div>
+                <div class="facility-text bg-success">
+                  <h3 class="text-success mb-3">Playground</h3>
+                  <p class="mb-0">A vibrant, safe play area designed to encourage physical activity, creativity, and social interaction among children.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="facility-item">
+                <div class="facility-icon bg-warning">
+                  <span class="bg-warning"></span>
+                  <i class="fa fa-home fa-3x text-warning"></i>
+                  <span class="bg-warning"></span>
+                </div>
+                <div class="facility-text bg-warning">
+                  <h3 class="text-warning mb-3">Healthy Canteen</h3>
+                  <p class="mb-0">Nutritious, balanced meals prepared daily with fresh, high-quality ingredients to fuel young minds and bodies.</p>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-sm-6 wow fadeInUp" data-wow-delay="0.7s">
+              <div class="facility-item">
+                <div class="facility-icon bg-info">
+                  <span class="bg-info"></span>
+                  <i class="fa fa-chalkboard-teacher fa-3x text-info"></i>
+                  <span class="bg-info"></span>
+                </div>
+                <div class="facility-text bg-info">
+                  <h3 class="text-info mb-3">Positive Learning</h3>
+                  <p class="mb-0">Our nurturing environment and experienced educators foster curiosity, confidence, and a lifelong love for learning in every child.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.9s">
+            <a href="gallery.html" class="btn btn-primary btn-lg px-5 py-3">
+              <i class="fas fa-images me-2"></i>View Our Gallery
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Facilities End -->
+
+      <!-- School Video Section -->
+      <div class="test-test py-5 bg-light" id="video-section">
+        <div class="container">
+          <div class="row g-5 align-items-center">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <h1 class="display-5 mb-4">Experience Our Vibrant Learning Environment</h1>
+              <p class="mb-4">Discover our vibrant campus where young minds flourish and dreams take flight.</p>
+              <ul class="list-unstyled">
+                <li class="mb-3">
+                  <i class="fa fa-check-circle text-primary me-2"></i>
+                  State-of-the-art learning facilities
+                </li>
+                <li class="mb-3">
+                  <i class="fa fa-check-circle text-primary me-2"></i>
+                  Dedicated and passionate educators
+                </li>
+                <li class="mb-3">
+                  <i class="fa fa-check-circle text-primary me-2"></i>
+                  Engaging and innovative teaching methods
+                </li>
+                <li class="mb-3">
+                  <i class="fa fa-check-circle text-primary me-2"></i>
+                  Safe and nurturing environment for all students
+                </li>
+              </ul>
+              <a href="why-rcs.html" class="btn btn-primary py-3 px-5 mt-3 wow fadeInUp hover-bg-dark" data-wow-delay="0.3s">
+                Learn More About Us
+                <i class="fa fa-arrow-right ms-2"></i>
+              </a>
+            </div>
+            <div class="col-lg-6 wow fadeIn" data-wow-delay="0.5s">
+              <div class="position-relative rounded overflow-hidden shadow-lg custom-video-container h-100" style="border-radius: 18px !important;">
+                <div class="video-wrapper w-100 h-100" style="background: #000;">
+                  <video 
+                    id="rcsVideo"
+                    class="w-100 h-100 custom-video-player" 
+                    preload="metadata"
+                    style="object-fit: cover;"
+                    poster="/videos/rcs-poster.jpg"
+                  >
+                    <source src="/videos/rcs.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                  </video>
+                  
+                  <!-- Custom Video Controls -->
+                  <div class="custom-video-controls">
+                    <!-- Progress Bar -->
+                    <div class="video-progress-container">
+                      <div class="video-progress-bar">
+                        <div class="video-progress-filled"></div>
+                        <input type="range" class="video-progress-slider" min="0" max="100" value="0" step="0.1">
+                      </div>
+                    </div>
+                    
+                    <!-- Control Buttons -->
+                    <div class="video-controls-bottom">
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn rcs-playPauseBtn" aria-label="Play/Pause">
+                          <i class="fas fa-play"></i>
+                        </button>
+                        <div class="video-time-display ms-3">
+                          <span class="rcs-currentTime">0:00</span> / <span class="rcs-duration">0:00</span>
+                        </div>
+                        <div class="video-volume-control ms-3">
+                          <button class="video-control-btn rcs-volumeBtn" aria-label="Volume">
+                            <i class="fas fa-volume-up"></i>
+                          </button>
+                          <div class="volume-slider-container">
+                            <input type="range" class="volume-slider rcs-volumeSlider" min="0" max="100" value="100" step="1">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn rcs-fullscreenBtn" aria-label="Fullscreen">
+                          <i class="fas fa-expand"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Play Button Overlay -->
+                  <div class="video-play-overlay rcs-playOverlay">
+                    <button class="video-play-button rcs-playButton" aria-label="Play">
+                      <i class="fas fa-play"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- School Video Section End -->
+
+      
+      <!-- Features Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div
+            class="text-center mx-auto mb-5 wow fadeInUp"
+            data-wow-delay="0.1s"
+            style="max-width: 600px"
+          >
+            <h1 class="display-5 fw-bold text-primary mb-3">Features</h1>
+            <p class="lead text-muted">
+              Discover what makes Royal Canadian School the ideal choice for your child's education
+            </p>
+          </div>
+          <div class="row g-4">
+            <!-- First Feature -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="feature-item bg-light text-center p-4">
+                <div class="icon-square mx-auto mb-4">
+                  <!-- <i class="fas fa-3x fa-graduation-cap text-primary"></i> -->
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                </div>
+                <h5 class="mb-3">Professional Teachers</h5>
+                <p class="m-0">
+                  Dedicated teachers are committed to providing the best
+                  education for your child.
+                </p>
+              </div>
+            </div>
+            <!-- Second Feature -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="feature-item bg-light text-center p-4">
+                <div class="icon-square mx-auto mb-4">
+                  <!-- <i class="fas fa-3x fa-book text-primary"></i> -->
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                </div>
+                <h5 class="mb-3">Quality Education</h5>
+                <p class="m-0">
+                  We offer a comprehensive curriculum designed to nurture young
+                  minds and foster a love for learning.
+                </p>
+              </div>
+            </div>
+            <!-- Third Feature -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="feature-item bg-light text-center p-4">
+                <div class="icon-square mx-auto mb-4">
+                  <!-- <i class="fas fa-3x fa-school text-primary"></i> -->
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                </div>
+                <h5 class="mb-3">Modern Facilities</h5>
+                <p class="m-0">
+                  Our state-of-the-art facilities provide a safe and stimulating
+                  environment for your child's growth.
+                </p>
+              </div>
+            </div>
+            <!-- Fourth Feature -->
+            <div class="col-lg-3 col-md-6 wow fadeInUp" data-wow-delay="0.7s">
+              <div class="feature-item bg-light text-center p-4">
+                <div class="icon-square mx-auto mb-4">
+                  <!-- <i class="fas fa-3x fa-award text-primary"></i> -->
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                </div>
+                <h5 class="mb-3">Certified Programs</h5>
+                <p class="m-0">
+                  Our programs are certified and designed to meet the highest
+                  educational standards.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Features End -->
+
+      <!-- Parent Testimonials Start -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="row gy-5 align-items-stretch">
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="h-100">
+                <h2 class="display-5 fw-bold text-primary mb-4">Parent Testimonials & Experiences</h2>
+                <p class="lead mb-4">
+                  At Royal Canadian School, we take pride in the trust and confidence our parents place in us. Hear directly from families who have experienced the transformative power of our Canadian curriculum and nurturing learning environment.
+                </p>
+                <p class="mb-4">
+                  Our parents consistently share stories of academic excellence, personal growth, and genuine care at RCS. Through dedicated teachers and comprehensive support systems that nurture each child's unique talents, families discover why Royal Canadian School is the ideal partner in education.
+                </p>
+                <div class="d-flex align-items-center flex-wrap gap-3">
+                  <!-- <a href="events.html" class="btn btn-primary py-3 px-5 wow fadeInUp" data-wow-delay="0.3s">
+                    <i class="fas fa-video me-2"></i>Watch More Videos
+                    <i class="fa fa-arrow-right ms-2"></i>
+                  </a> -->
+                  <a href="experiences.html" class="btn btn-outline-primary py-3 px-5 wow fadeInUp" data-wow-delay="0.4s">
+                    <i class="fas fa-comments me-2"></i>Read More Experiences
+                    <i class="fa fa-arrow-right ms-2"></i>
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="position-relative rounded overflow-hidden shadow-lg custom-video-container h-100" style="border-radius: 18px !important;">
+                <div class="video-wrapper w-100 h-100" style="background: #000;">
+                  <video 
+                    id="parentTestimonialVideo"
+                    class="w-100 h-100 custom-video-player" 
+                    preload="metadata"
+                    style="object-fit: contain;"
+                    poster="videos/parent1-poster.png"
+                    playsinline
+                    webkit-playsinline
+                  >
+                    <source src="videos/parent1.mp4" type="video/mp4">
+                    <source src="videos/parent1.webm" type="video/webm">
+                    Your browser does not support the video tag.
+                  </video>
+                  
+                  <!-- Custom Video Controls -->
+                  <div class="custom-video-controls">
+                    <!-- Progress Bar -->
+                    <div class="video-progress-container">
+                      <div class="video-progress-bar">
+                        <div class="video-progress-filled"></div>
+                        <input type="range" class="video-progress-slider" min="0" max="100" value="0" step="0.1">
+                      </div>
+                    </div>
+                    
+                    <!-- Control Buttons -->
+                    <div class="video-controls-bottom">
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn" id="playPauseBtn" aria-label="Play/Pause">
+                          <i class="fas fa-play"></i>
+                        </button>
+                        <div class="video-time-display ms-3">
+                          <span id="currentTime">0:00</span> / <span id="duration">0:00</span>
+                        </div>
+                        <div class="video-volume-control ms-3">
+                          <button class="video-control-btn" id="volumeBtn" aria-label="Volume">
+                            <i class="fas fa-volume-up"></i>
+                          </button>
+                          <div class="volume-slider-container">
+                            <input type="range" class="volume-slider" min="0" max="100" value="100" step="1">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn" id="fullscreenBtn" aria-label="Fullscreen">
+                          <i class="fas fa-expand"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Play Button Overlay -->
+                  <div class="video-play-overlay" id="playOverlay">
+                    <button class="video-play-button" aria-label="Play">
+                      <i class="fas fa-play"></i>
+                    </button>
+                  </div>
+                </div>
+                <div class="position-absolute top-0 end-0 m-3" style="z-index: 10;">
+                  <span class="badge bg-primary fs-6 px-3 py-2">
+                    <i class="fas fa-heart me-2"></i>Parent Testimonial
+                  </span>
+                </div>
+              </div>
+              <div class="text-center mt-4">
+                <p class="text-muted mb-0">
+                  <i class="fas fa-quote-left text-primary me-2"></i>
+                  Real stories from real families about their RCS experience
+                  <i class="fas fa-quote-right text-primary ms-2"></i>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Parent Testimonials End -->
+
+      <!-- Blog Section -->
+      <div class="container-xxl py-5" id="blog-section">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px">
+            <h1 class="mb-3">Latest News & Updates</h1>
+            <p>Stay updated with our latest news, events, and educational tips.</p>
+          </div>
+          <div class="row g-4">
+            <!-- Blog Post 1 -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="blog-item bg-light rounded overflow-hidden">
+                <div class="blog-img position-relative overflow-hidden">
+                  <img class="img-fluid" src="blogs/blog-1.jpg" alt="How Royal Canadian school fosters career abroad opportunities?" />
+                  <!-- <div class="blog-overlay">
+                    <a class="btn btn-sm btn-primary" href="#">Read More</a>
+                  </div> -->
+                </div>
+                <div class="p-4" style="min-height: 300px">
+                  <h4 class="mb-3">How Royal Canadian school fosters career abroad opportunities?</h4>
+                  <p>How Royal Canadian school fosters career abroad opportunities? 1. RCS Encourages Global Recognition of the Canadian Curriculum.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 2 -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="blog-item bg-light rounded overflow-hidden">
+                <div class="blog-img position-relative overflow-hidden">
+                  <img class="img-fluid" src="blogs/blog-2.jpg" alt="Comparing International Curriculum: What to Know About Different School Systems" />
+                  <!-- <div class="blog-overlay">
+                    <a class="btn btn-sm btn-primary" href="#">Read More</a>
+                  </div> -->
+                </div>
+                <div class="p-4" style="min-height: 300px">
+                  <h4 class="mb-3">Comparing International Curriculum: What to Know About Different School Systems</h4>
+                  <p>Choosing the right educational system for your child is one of the most significant decisions parents face.</p>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Blog Post 3 -->
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="blog-item bg-light rounded overflow-hidden">
+                <div class="blog-img position-relative overflow-hidden">
+                  <img class="img-fluid" src="blogs/blog-3.jpg" alt="The Importance of Early Childhood Education" />
+                  <!-- <div class="blog-overlay">
+                    <a class="btn btn-sm btn-primary" href="#">Read More</a>
+                  </div> -->
+                </div>
+                <div class="p-4" style="min-height: 300px">
+                  <h4 class="mb-3">The Importance of Early Childhood Education</h4>
+                  <p>Early childhood education sets the foundation for lifelong learning and development in children.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.7s">
+            <a href="events.html" class="btn btn-primary btn-lg px-5 py-3 me-3 mb-3 mb-md-0">
+              <i class="fas fa-calendar-alt me-2"></i>View All Events
+            </a>
+            <a href="blog.html" class="btn btn-outline-primary btn-lg px-5 py-3">
+              <i class="fas fa-newspaper me-2"></i>View All Blogs
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <!-- CTA Section -->
+      <div class="container-xxl py-5 bg-primary">
+        <div class="container">
+          <div class="row gy-5 align-items-center">
+            <div class="col-lg-8 wow fadeInUp" data-wow-delay="0.1s">
+              <h1 class="text-white mb-4">
+                Ready to give your child the best start in life?
+              </h1>
+              <p class="text-white mb-0">
+                Join our community of happy parents and students today. Limited
+                spots available for the upcoming academic year.
+              </p>
+            </div>
+            <div
+              class="col-lg-4 text-lg-end wow fadeInUp"
+              data-wow-delay="0.3s"
+            >
+              <a class="btn btn-light rounded-pill py-3 px-5" href="https://winix.rcs.edu.eg//wx/admission/online_form/" target="_blank"
+                >Apply Now</a
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- End CTA Section -->
+      <!-- Testimonial Start -->
+      <!-- <div class="test-test py-5">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 600px">
+            <h1 class="mb-2">What Parents Say</h1>
+            <p class="mb-4" style="display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; min-height: 3em; text-overflow: ellipsis;">
+              Hear from parents who have entrusted us with their children's education and development.
+            </p>
+          </div>
+          <div class="owl-carousel testimonial-carousel wow fadeInUp" data-wow-delay="0.1s" style="display: flex; align-items: stretch;">
+            <div class="testimonial-item bg-light rounded p-5 d-flex flex-column h-100">
+              <p class="fs-5">
+                "The teachers at this school have been amazing with our daughter. She's developed 
+                so much confidence and comes home excited to share what she's learned. The nurturing 
+                environment has truly helped her blossom both academically and socially."
+              </p>
+              <div
+                class="d-flex align-items-center bg-white me-n5"
+                style="border-radius: 50px 0 0 50px"
+              >
+                <img
+                  class="img-fluid flex-shrink-0 rounded-circle"
+                  src="img/testimonial-1.jpg"
+                  style="width: 90px; height: 90px"
+                  alt="Sarah Johnson"
+                />
+                <div class="ps-3">
+                  <h3 class="mb-1">Sarah Johnson</h3>
+                  <span>Mother of Emily, Age 5</span>
+                </div>
+                <i
+                  class="fa fa-quote-right fa-3x text-primary ms-auto d-none d-sm-flex"
+                ></i>
+              </div>
+            </div>
+            <div class="testimonial-item bg-light rounded p-5 d-flex flex-column h-100">
+              <p class="fs-5 flex-grow-1">
+                "As a working parent, I appreciate the school's flexible hours and the genuine care 
+                the staff shows for each child. My son has made incredible progress in reading and 
+                math, but more importantly, he's developed a love for learning that I know will last a lifetime."
+              </p>
+              <div
+                class="d-flex align-items-center bg-white me-n5 mt-auto"
+                style="border-radius: 50px 0 0 50px"
+              >
+                <img
+                  class="img-fluid flex-shrink-0 rounded-circle"
+                  src="img/testimonial-2.jpg"
+                  style="width: 90px; height: 90px"
+                  alt="Michael Chen"
+                />
+                <div class="ps-3">
+                  <h3 class="mb-1">Michael Chen</h3>
+                  <span>Father of Ethan, Age 6</span>
+                </div>
+                <i
+                  class="fa fa-quote-right fa-3x text-primary ms-auto d-none d-sm-flex"
+                ></i>
+              </div>
+            </div>
+            <div class="testimonial-item bg-light rounded p-5 d-flex flex-column h-100">
+              <p class="fs-5 flex-grow-1">
+                "The school's focus on both education and character development is outstanding. 
+                Our daughter has not only excelled academically but has also learned important 
+                values like kindness and responsibility. The teachers communicate regularly and 
+                make us feel like part of the school family."
+              </p>
+              <div
+                class="d-flex align-items-center bg-white me-n5 mt-auto"
+                style="border-radius: 50px 0 0 50px"
+              >
+                <img
+                  class="img-fluid flex-shrink-0 rounded-circle"
+                  src="img/testimonial-3.jpg"
+                  style="width: 90px; height: 90px"
+                  alt="Priya Patel"
+                />
+                <div class="ps-3">
+                  <h3 class="mb-1">Priya Patel</h3>
+                  <span>Mother of Maya, Age 4</span>
+                </div>
+                <i
+                  class="fa fa-quote-right fa-3x text-primary ms-auto d-none d-sm-flex"
+                ></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div> -->
+      <!-- Testimonial End -->
+
+      <!-- Parent Testimonial Video Start -->
+      <div class="container-xxl py-5 wow fadeInUp" data-wow-delay="0.1s">
+        <div class="container">
+          <div class="text-center mx-auto mb-5" style="max-width: 800px">
+            <h1 class="mb-3">Hear From Our Parents</h1>
+            <p class="mb-4">
+              Watch what our parents have to say about their experience with our school. 
+              These heartfelt testimonials showcase the impact of our educational approach on families.
+            </p>
+          </div>
+          <div class="row justify-content-center">
+            <div class="col-lg-10">
+              <div class="position-relative rounded overflow-hidden shadow-lg custom-video-container" style="border-radius: 18px !important; padding-top: 56.25%; min-height: 400px;">
+                <div class="video-wrapper w-100 h-100 position-absolute top-0 start-0" style="background: #000;">
+                <video 
+                    id="ourParentRcsVideo"
+                    class="w-100 h-100 custom-video-player" 
+                    preload="metadata"
+                  style="object-fit: cover;"
+                    poster="videos/our-parent-rcs-poster.png"
+                    playsinline
+                    webkit-playsinline
+                >
+                  <source src="videos/our-parent-rcs.mp4" type="video/mp4">
+                  Your browser does not support the video tag.
+                </video>
+                  
+                  <!-- Custom Video Controls -->
+                  <div class="custom-video-controls">
+                    <!-- Progress Bar -->
+                    <div class="video-progress-container">
+                      <div class="video-progress-bar">
+                        <div class="video-progress-filled"></div>
+                        <input type="range" class="video-progress-slider" min="0" max="100" value="0" step="0.1">
+                  </div>
+              </div>
+                    
+                    <!-- Control Buttons -->
+                    <div class="video-controls-bottom">
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn" id="playPauseBtnRcs" aria-label="Play/Pause">
+                          <i class="fas fa-play"></i>
+                        </button>
+                        <div class="video-time-display ms-3">
+                          <span id="currentTimeRcs">0:00</span> / <span id="durationRcs">0:00</span>
+                        </div>
+                        <div class="video-volume-control ms-3">
+                          <button class="video-control-btn" id="volumeBtnRcs" aria-label="Volume">
+                            <i class="fas fa-volume-up"></i>
+                          </button>
+                          <div class="volume-slider-container">
+                            <input type="range" class="volume-slider" min="0" max="100" value="100" step="1">
+                          </div>
+                        </div>
+                      </div>
+                      <div class="d-flex align-items-center">
+                        <button class="video-control-btn" id="fullscreenBtnRcs" aria-label="Fullscreen">
+                          <i class="fas fa-expand"></i>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <!-- Play Button Overlay -->
+                  <div class="video-play-overlay" id="playOverlayRcs">
+                    <button class="video-play-button" aria-label="Play">
+                      <i class="fas fa-play"></i>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-5">
+            <a href="experiences.html" class="btn btn-primary py-3 px-5 wow fadeInUp" data-wow-delay="0.3s">
+              <i class="fas fa-video me-2"></i>Watch More Videos
+              <i class="fa fa-arrow-right ms-2"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      <!-- Parent Testimonial Video End -->
+      
+      <!-- Song Section - Visual Experience -->
+      <div class="container-xxl py-4 py-md-5 position-relative overflow-hidden">
+        <!-- Decorative Elements -->
+        <div class="position-absolute top-0 end-0 w-50 h-100 bg-gradient-primary opacity-10" style="z-index: -1; border-bottom-left-radius: 50%;"></div>
+        <div class="position-absolute bottom-0 start-0 w-50 h-50 bg-gradient-primary opacity-5" style="z-index: -1; border-top-right-radius: 50%;"></div>
+        
+        <div class="container position-relative">
+          <div class="text-center mb-4 mb-md-5">
+            <span class="badge bg-primary bg-opacity-10 text-primary fs-6 fw-normal mb-2 mb-md-3 px-3 px-md-4 py-1 py-md-2 rounded-pill">
+              <i class="fas fa-music me-1 me-md-2"></i> <span class="text-white m-0">School Anthem</span>
+            </span>
+            <h2 class="display-6 display-md-5 fw-bold mb-2 mb-md-3">Experience Our <span class="text-gradient-2">School Spirit</span></h2>
+            <p class="lead text-muted mb-0 d-none d-md-block">A musical journey through our school's heritage and values</p>
+            <p class="text-muted mb-0 d-md-none">A musical journey through our school's heritage</p>
+          </div>
+          
+          <div class="row align-items-center g-4">
+            <!-- Left Column - Visual Elements -->
+            <div class="col-12 col-lg-5 mb-4 mb-lg-0">
+              <div class="position-relative" style="min-height: 200px;">
+                <div class="d-flex align-items-center justify-content-center h-100">
+                  <div class="position-relative">
+                    <!-- Vinyl Record -->
+                    <div class="record-spinner position-relative" style="width: 150px; height: 150px; margin: 0 auto;" id="vinylRecord">
+                      <div class="record-outer-circle">
+                        <div class="record-inner-circle">
+                          <i class="fas fa-play text-white"></i>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Floating Icons (Hidden on mobile) -->
+                    <div class="d-none d-md-block">
+                      <div class="position-absolute floating-icon" style="top: 20px; right: 30px;">
+                        <i class="fas fa-music text-primary fa-2x"></i>
+                      </div>
+                      <div class="position-absolute floating-icon" style="bottom: 40px; left: 20px; animation-delay: 0.5s;">
+                        <i class="fas fa-headphones text-warning fa-2x"></i>
+                      </div>
+                      <div class="position-absolute floating-icon" style="top: 30%; right: 10px; animation-delay: 1s;">
+                        <i class="fas fa-volume-up text-success fa-2x"></i>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+            <!-- Right Column - Content -->
+            <div class="col-lg-7">
+              <div class="card border-0 shadow-lg overflow-hidden h-100">
+                <div class="card-body p-0">
+                  <div class="row g-0 h-100">
+                    <!-- Album Art -->
+                    <div class="col-12 col-md-5 d-none d-md-block">
+                      <div class="h-100" style="background: linear-gradient(135deg, #e63946, #1d3557);">
+                        <div class="h-100 d-flex flex-column justify-content-center align-items-center p-4 text-white text-center">
+                          <i class="fas fa-school fa-4x mb-3"></i>
+                          <h3 class="h4 mb-3">Royal Canadian</h3>
+                          <p class="small mb-0">School Anthem</p>
+                          <div class="mt-auto">
+                            <span class="badge bg-white text-primary rounded-pill px-3 py-2">
+                              <i class="fas fa-compact-disc me-2"></i>Now Playing
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
+                    <!-- Lyrics and Controls -->
+                    <div class="col-12 col-md-7">
+                      <div class="p-4 p-lg-5 h-100 d-flex flex-column">
+                        <div class="lyrics-scroll" style="max-height: 200px; overflow-y: auto; padding-right: 10px; -webkit-overflow-scrolling: touch;">
+                          <div class="lyric-item mb-4" data-time="0">
+                            <h6 class="text-uppercase text-primary mb-3">Verse 1</h6>
+                            <p class="lyric-line mb-2">We gather here with hearts so bright,</p>
+                            <p class="lyric-line mb-2">Beneath the red and maple light.</p>
+                            <p class="lyric-line mb-2">Royal Canadian proud and free,</p>
+                            <p class="lyric-line">A place of hope for you and me.</p>
+                          </div>
+                          
+                          <div class="lyric-item mb-4" data-time="15">
+                            <h6 class="text-uppercase text-primary mb-3">Chorus</h6>
+                            <p class="lyric-line fw-bold mb-2">R-C-S we stand as one,</p>
+                            <p class="lyric-line fw-bold mb-2">Learning, growing, reaching sun.</p>
+                            <p class="lyric-line fw-bold mb-2">With courage, kindness, dreams in view,</p>
+                            <p class="lyric-line fw-bold">We are royal; we are true.</p>
+                            <p class="lyric-line fw-bold mb-2">R-C-S our guiding flame,</p>
+                            <p class="lyric-line fw-bold">We wear with pride your noble name.</p>
+                          </div>
+                          
+                          <div class="lyric-item mb-4" data-time="30">
+                            <h6 class="text-uppercase text-primary mb-3">Verse 2</h6>
+                            <p class="lyric-line mb-2">From every class, from every land,</p>
+                            <p class="lyric-line mb-2">Together strong we take a stand.</p>
+                            <p class="lyric-line mb-2">With every book, with every test,</p>
+                            <p class="lyric-line">We rise to always give our best.</p>
+                          </div>
+                        </div>
+                        
+                        <div class="mt-auto pt-4">
+                          <!-- Progress Bar -->
+                          <div class="progress mb-3" style="height: 6px;">
+                            <div class="progress-bar bg-primary" role="progressbar" style="width: 0%" id="songProgress"></div>
+                          </div>
+                          
+                          <!-- Time and Controls -->
+                          <div class="d-flex justify-content-between align-items-center mb-3">
+                            <small class="text-muted" id="currentTime">0:00</small>
+                            <div class="d-flex gap-2 gap-md-3 align-items-center">
+                              <button class="btn btn-link text-muted p-0" id="prevBtn" aria-label="Previous">
+                                <i class="fas fa-step-backward"></i>
+                              </button>
+                              <button class="btn btn-primary rounded-circle p-3" style="min-width: 50px; min-height: 50px; width: 50px; height: 50px;" id="playPauseBtn3" aria-label="Play/Pause">
+                                <i class="fas fa-play"></i>
+                              </button>
+                              <button class="btn btn-link text-muted p-0" id="nextBtn" aria-label="Next">
+                                <i class="fas fa-step-forward"></i>
+                              </button>
+                            </div>
+                            <small class="text-muted" id="duration">1:34</small>
+                          </div>
+                          
+                          <!-- Additional Actions -->
+                          <div class="d-flex justify-content-between align-items-center mt-3">
+                            <div class="d-flex gap-2 flex-wrap">
+                              <!-- <button class="btn btn-sm btn-outline-secondary rounded-pill mb-2 mb-md-0">
+                                <i class="fas fa-heart me-1"></i> <span class="d-none d-md-inline">Like</span>
+                              </button> -->
+                              <!-- <button class="btn btn-sm btn-outline-secondary rounded-pill mb-2 mb-md-0">
+                                <i class="fas fa-share-alt me-1"></i> <span class="d-none d-md-inline">Share</span>
+                              </button> -->
+                            </div>
+                            <!-- <a href="files/school-song.mp3" class="btn btn-sm btn-outline-primary" download>
+                              <i class="fas fa-download me-1"></i> <span class="d-none d-md-inline">Download</span>
+                            </a> -->
+                          </div>
+                          <!-- Designer Signature -->
+                          <div class="mt-4 pt-3 border-top">
+                            <div class="d-flex align-items-center justify-content-end gap-3">
+                              <div class="text-end">
+                                <div class="text-muted small text-uppercase fw-bold mb-1" style="font-size: 0.75rem; letter-spacing: 1px; opacity: 0.9;">Crafted with Excellence</div>
+                                <div class="signature d-inline-block position-relative">
+                                  <span class="fw-bold text-dark" style="font-size: 1.5rem;">Ayyat Ali</span>
+                                  <span class="text-primary mx-2">•</span>
+                                  <span class="text-muted" style="font-size: 1.05rem;">Lead Designer</span>
+                                </div>
+                              </div>
+                              <div class="signature-icon d-flex align-items-center justify-content-center rounded-circle bg-primary text-white" style="width: 44px; height: 44px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                                <i class="fas fa-pen-nib" style="font-size: 1.1rem;"></i>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Audio player (hidden but functional) -->
+        <audio id="schoolAnthem3">
+          <source src="files/school-song.mp3" type="audio/mpeg">
+          Your browser does not support the audio element.
+        </audio>
+      </div>
+      
+      <style>
+        /* Signature Styles */
+        .signature {
+          font-family: 'Poppins', 'Brush Script MT', cursive, sans-serif;
+          letter-spacing: 0.5px;
+        }
+        .signature-icon {
+          transition: all 0.3s ease;
+          box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .signature-icon:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 4px 12px rgba(0,0,0,0.15) !important;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+        }
+        
+        .letter-spacing-1 {
+          letter-spacing: 1px;
+        }
+        
+        /* Responsive Vinyl Record */
+        @media (min-width: 576px) {
+          .record-spinner {
+            width: 180px !important;
+            height: 180px !important;
+          }
+        }
+        
+        @media (min-width: 768px) {
+          .record-spinner {
+            width: 220px !important;
+            height: 220px !important;
+          }
+        }
+        
+        @media (min-width: 992px) {
+          .record-spinner {
+            width: 250px !important;
+            height: 250px !important;
+          }
+        }
+        
+        @media (min-width: 1200px) {
+          .record-spinner {
+            width: 280px !important;
+            height: 280px !important;
+          }
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 767.98px) {
+          .record-spinner {
+            width: 200px !important;
+            height: 200px !important;
+            margin: 0 auto 2rem !important;
+          }
+          
+          .lyrics-scroll {
+            max-height: 180px !important;
+            padding-right: 8px !important;
+          }
+          
+          .lyric-line {
+            font-size: 0.95rem;
+            padding-left: 15px;
+          }
+          
+          .lyric-line:before {
+            width: 6px;
+            height: 6px;
+          }
+        }
+        
+        /* Custom Animations */
+        @keyframes float {
+          0% { transform: translateY(0px); }
+          50% { transform: translateY(-10px); }
+          100% { transform: translateY(0px); }
+        }
+        
+        @keyframes spin {
+          from { transform: rotate(0deg); }
+          to { transform: rotate(360deg); }
+        }
+        
+        /* Custom Styles */
+        .text-gradient-2 {
+          background: linear-gradient(90deg, #1d3557, #e63946);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        
+        .floating-icon {
+          animation: float 4s ease-in-out infinite;
+        }
+        
+        .record-spinner {
+          position: relative;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        
+        .record-outer-circle {
+          width: 100%;
+          height: 100%;
+          border-radius: 50%;
+          background: conic-gradient(
+            #1a1a2e 0%, #16213e 25%, 
+            #0f3460 50%, #1a1a2e 75%,
+            #16213e 100%
+          );
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+          animation: spin 20s linear infinite;
+          animation-play-state: paused;
+        }
+        
+        .record-inner-circle {
+          width: 60px;
+          height: 60px;
+          background: #1a1a2e;
+          border-radius: 50%;
+          border: 2px dashed rgba(255,255,255,0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: white;
+          font-size: 1.2rem;
+        }
+        
+        .lyric-line {
+          position: relative;
+          padding-left: 20px;
+          transition: all 0.3s ease;
+          opacity: 0.7;
+        }
+        
+        .lyric-line.active {
+          color: #1d3557;
+          font-weight: 600;
+          opacity: 1;
+          transform: translateX(5px);
+        }
+        
+        .lyric-line:before {
+          content: '';
+          position: absolute;
+          left: 0;
+          top: 50%;
+          transform: translateY(-50%);
+          width: 8px;
+          height: 8px;
+          background: #e63946;
+          border-radius: 50%;
+          opacity: 0;
+          transition: all 0.3s ease;
+        }
+        
+        .lyric-line.active:before {
+          opacity: 1;
+        }
+      </style>
+      
+      <script>
+        // Audio player functionality for the visual design
+        document.addEventListener('DOMContentLoaded', function() {
+          const audio = document.getElementById('schoolAnthem3');
+          const playPauseBtn = document.getElementById('playPauseBtn3');
+          const progressBar = document.getElementById('songProgress');
+          const currentTimeEl = document.getElementById('currentTime');
+          const durationEl = document.getElementById('duration');
+          const record = document.querySelector('.record-outer-circle');
+          const recordInner = document.querySelector('.record-inner-circle');
+          const lyricItems = document.querySelectorAll('.lyric-item');
+          
+          // Format time in seconds to MM:SS
+          function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+          }
+          
+          // Update progress bar and time
+          function updateProgress() {
+            const { currentTime, duration } = audio;
+            const progressPercent = (currentTime / duration) * 100;
+            progressBar.style.width = `${progressPercent}%`;
+            currentTimeEl.textContent = formatTime(currentTime);
+            
+            // Update active lyric
+            lyricItems.forEach(item => {
+              const startTime = parseFloat(item.dataset.time);
+              const nextItem = item.nextElementSibling;
+              const endTime = nextItem ? parseFloat(nextItem.dataset.time) : duration;
+              
+              if (currentTime >= startTime && (!nextItem || currentTime < endTime)) {
+                item.querySelectorAll('.lyric-line').forEach(line => line.classList.add('active'));
+                item.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              } else {
+                item.querySelectorAll('.lyric-line').forEach(line => line.classList.remove('active'));
+              }
+            });
+          }
+          
+          // Set initial duration
+          audio.addEventListener('loadedmetadata', () => {
+            durationEl.textContent = formatTime(audio.duration);
+          });
+          
+          // Toggle play/pause function
+          function togglePlayPause() {
+            const playIcon = '<i class="fas fa-play text-white"></i>';
+            const pauseIcon = '<i class="fas fa-pause text-white"></i>';
+            
+            if (audio.paused) {
+              audio.play();
+              record.style.animationPlayState = 'running';
+              playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+              if (recordInner) {
+                recordInner.querySelector('i').className = 'fas fa-pause text-white';
+              }
+            } else {
+              audio.pause();
+              record.style.animationPlayState = 'paused';
+              playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+              if (recordInner) {
+                recordInner.querySelector('i').className = 'fas fa-play text-white';
+              }
+            }
+          }
+          
+          // Play/Pause functionality
+          if (playPauseBtn) {
+            playPauseBtn.addEventListener('click', togglePlayPause);
+            
+            // Add click event to the record circle
+            if (recordInner) {
+              recordInner.addEventListener('click', function(e) {
+                e.stopPropagation(); // Prevent event bubbling to parent elements
+                togglePlayPause();
+              });
+            }
+            
+            audio.addEventListener('ended', function() {
+              playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+              if (recordInner) {
+                recordInner.querySelector('i').className = 'fas fa-play text-white';
+              }
+              record.style.animationPlayState = 'paused';
+              progressBar.style.width = '0%';
+              currentTimeEl.textContent = '0:00';
+            });
+          }
+          
+          // Update progress
+          audio.addEventListener('timeupdate', updateProgress);
+          
+          // Click on progress bar to seek
+          const progressContainer = document.querySelector('.progress');
+          if (progressContainer) {
+            progressContainer.addEventListener('click', function(e) {
+              const width = this.clientWidth;
+              const clickX = e.offsetX;
+              const duration = audio.duration;
+              audio.currentTime = (clickX / width) * duration;
+            });
+          }
+        });
+      </script>
+
+      <!-- Footer Start -->
+      <div
+        class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn"
+        data-wow-delay="0.1s"
+      >
+        <div class="container pb-5">
+          <div class="bg-dark text-start pb-4">
+            <img
+              src="img/logo-red-2.png"
+              alt="School Logo"
+              class="img-fluid"
+              style="max-height: 70px; margin: 0 auto"
+            />
+          </div>
+          <div class="row gy-5">
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get In Touch</h3>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-3"></i>DC-SC-3, LAND R2, THE RESIDENTIAL NEIGHBOURHOOD,
+                              NEW CAIRO (THE NEW ADMINISTRATION CAPITAL)
+                              EGYPT
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-phone-alt me-3"></i>+201289955185
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>info@rcs.edu.eg
+              </p>
+<p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>admissions@rcs.edu.eg
+              </p>
+              <div class="d-flex pt-2">
+                <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/royalcanadianschool/"  target="_blank"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/royalcanadianschool"  target="_blank"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@royalcanadianschool" target="_blank"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/company/rcsinegypt/" target="_blank"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Quick Links</h3>
+              <a class="btn btn-link text-white-50" href="vision-mission-values.html">About Us</a>
+              <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+              <a class="btn btn-link text-white-50" href="why-rcs.html">Our Services</a>
+              <a class="btn btn-link text-white-50" href="privacy-policy.html">Privacy Policy</a>
+              <!-- <a class="btn btn-link text-white-50" href=""
+                >Terms & Condition</a
+              > -->
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Photo Gallery</h3>
+              <div class="row g-2 pt-2">
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-1.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-2.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-3.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-4.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-5.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-6.jpg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get in Touch</h3>
+              <p>Reach out to our team with your questions or inquiries. We’ll get back to you as soon as possible.</p>
+
+              <form
+                class="position-relative mx-auto"
+                style="max-width: 400px"
+                onsubmit="sendEmail(event)"
+              >
+                <input
+                  id="userEmail"
+                  class="form-control bg-transparent w-100 py-3 ps-4 pe-5"
+                  type="text"
+                  placeholder="Your email"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="copyright">
+            <div class="row">
+              <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" href="/">Royal Canadian School</a>, All
+                Right Reserved.
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                <div class="footer-menu">
+                  <!-- <a href="">Home</a>
+                  <a href="">Cookies</a> -->
+                  <a href="mailto:info@rcs.edu.eg">Help</a>
+                  <!-- <a href="">FQAs</a> -->
+                </div>
+                <!-- <div class="mt-2" style="font-size: 0.8em; opacity: 0.8;">
+                  Website developed by RCS Development IT Team
+                </div> -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer End -->
+
+      <!-- whatsapp -->
+      <a
+        href="https://wa.me/1234567890"
+        class="btn btn-lg btn-primary btn-lg-square whatsapp-link"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+
+      <!-- Back to Top -->
+      <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </div>
+
+    <script>
+      function sendEmail(event) {
+        event.preventDefault();
+        const email = document.getElementById("userEmail").value;
+        const subject = "Inquiry from Website";
+        const mailtoLink = `mailto:info@example.com?subject=${encodeURIComponent(
+          subject
+        )}&body=From:%20${encodeURIComponent(email)}%0A%0AMessage:%0A`;
+        window.location.href = mailtoLink;
+      }
+
+      // Custom Video Controls
+      document.addEventListener('DOMContentLoaded', function() {
+        const video = document.getElementById('parentTestimonialVideo');
+        if (!video) return;
+
+        const container = video.closest('.custom-video-container');
+        // Scope all selectors to this container to avoid conflicts with other videos
+        const playPauseBtn = container.querySelector('#playPauseBtn');
+        const playOverlay = container.querySelector('#playOverlay');
+        const playButton = playOverlay ? playOverlay.querySelector('.video-play-button') : null;
+        const volumeBtn = container.querySelector('#volumeBtn');
+        const volumeSlider = container.querySelector('.volume-slider');
+        const progressSlider = container.querySelector('.video-progress-slider');
+        const progressFilled = container.querySelector('.video-progress-filled');
+        const progressBar = container.querySelector('.video-progress-bar');
+        const currentTimeDisplay = container.querySelector('#currentTime');
+        const durationDisplay = container.querySelector('#duration');
+        const fullscreenBtn = container.querySelector('#fullscreenBtn');
+        
+        // Safety check - make sure all elements exist
+        if (!container || !playPauseBtn || !progressSlider || !progressFilled || !progressBar) {
+          console.warn('Some video control elements not found for parentTestimonialVideo');
+          return;
+        }
+
+        // Format time helper
+        function formatTime(seconds) {
+          const mins = Math.floor(seconds / 60);
+          const secs = Math.floor(seconds % 60);
+          return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const percent = Math.max(0, Math.min(100, (video.currentTime / video.duration) * 100));
+            progressFilled.style.width = percent + '%';
+            progressSlider.value = percent;
+            currentTimeDisplay.textContent = formatTime(video.currentTime);
+          }
+        }
+        
+        // Initialize progress bar
+        function initializeProgressBar() {
+          if (progressFilled) {
+            progressFilled.style.width = '0%';
+          }
+          if (progressSlider) {
+            progressSlider.value = 0;
+            progressSlider.max = 100;
+          }
+        }
+        
+        // Initialize on load
+        initializeProgressBar();
+
+        // Fix video container height
+        function fixVideoHeight() {
+          const wrapper = video.closest('.video-wrapper');
+          const container = video.closest('.custom-video-container');
+          if (wrapper && container) {
+            const currentHeight = container.offsetHeight;
+            if (currentHeight > 0) {
+              container.style.height = currentHeight + 'px';
+              wrapper.style.height = currentHeight + 'px';
+            }
+          }
+        }
+
+        // Update duration display and ensure slider is ready
+        video.addEventListener('loadedmetadata', function() {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            durationDisplay.textContent = formatTime(video.duration);
+            progressSlider.max = 100;
+            progressSlider.value = 0;
+            progressFilled.style.width = '0%';
+            // Force update to ensure visibility
+            updateProgress();
+          }
+          fixVideoHeight();
+        });
+        
+        // Also handle durationchange event for better compatibility
+        video.addEventListener('durationchange', function() {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            durationDisplay.textContent = formatTime(video.duration);
+            progressSlider.max = 100;
+            updateProgress();
+          }
+        });
+        
+        // Ensure progress updates even when paused (for scrubbing)
+        video.addEventListener('seeked', function() {
+          updateProgress();
+        });
+
+        // Ensure height doesn't change when playing
+        video.addEventListener('loadstart', fixVideoHeight);
+        video.addEventListener('canplay', fixVideoHeight);
+        video.addEventListener('playing', fixVideoHeight);
+
+        // Play/Pause functionality
+        function togglePlay() {
+          if (video.paused) {
+            fixVideoHeight(); // Fix height before playing
+            video.play();
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            playOverlay.classList.add('hidden');
+            container.classList.add('playing');
+          } else {
+            video.pause();
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            playOverlay.classList.remove('hidden');
+            container.classList.remove('playing');
+          }
+        }
+
+        // Fix height on initial load
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fixVideoHeight);
+        } else {
+          setTimeout(fixVideoHeight, 100);
+        }
+
+        // Fix height on window resize
+        window.addEventListener('resize', fixVideoHeight);
+
+        playPauseBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        if (playButton) {
+          playButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            togglePlay();
+          });
+        }
+        if (playOverlay) {
+          playOverlay.addEventListener('click', function(e) {
+            e.stopPropagation();
+            togglePlay();
+          });
+        }
+        video.addEventListener('click', function(e) {
+          // Only toggle if not clicking on controls
+          if (e.target === video || e.target.classList.contains('custom-video-player')) {
+            togglePlay();
+          }
+        });
+
+        video.addEventListener('play', function() {
+          playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+          playOverlay.classList.add('hidden');
+          container.classList.add('playing');
+        });
+
+        video.addEventListener('pause', function() {
+          playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          container.classList.remove('playing');
+        });
+
+        // Progress bar scrubbing - improved with duration check
+        function seekToPosition(percent) {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const newTime = Math.max(0, Math.min((percent / 100) * video.duration, video.duration));
+            video.currentTime = newTime;
+            progressFilled.style.width = percent + '%';
+            progressSlider.value = percent;
+            currentTimeDisplay.textContent = formatTime(newTime);
+          }
+        }
+
+        // Handle slider input (while dragging)
+        progressSlider.addEventListener('input', function(e) {
+          e.stopPropagation();
+          const percent = parseFloat(this.value);
+          seekToPosition(percent);
+        });
+
+        // Handle slider change (when released)
+        progressSlider.addEventListener('change', function(e) {
+          e.stopPropagation();
+          const percent = parseFloat(this.value);
+          seekToPosition(percent);
+        });
+        
+        // Also handle mousedown on slider to allow dragging
+        progressSlider.addEventListener('mousedown', function(e) {
+          e.stopPropagation();
+        });
+
+        // Handle clicking on progress bar - works anywhere on the bar
+        // This function handles clicks on the progress bar or any of its children (except slider)
+        function handleProgressBarClick(e) {
+          // Skip if clicking directly on the slider input
+          if (e.target === progressSlider || e.target.closest('.video-progress-slider') === progressSlider) {
+            return;
+          }
+          
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const percent = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+            seekToPosition(percent);
+          }
+        }
+        
+        // Handle clicks on progress bar
+        progressBar.addEventListener('click', handleProgressBarClick);
+        
+        // Also handle clicks on the filled progress bar
+        progressFilled.addEventListener('click', handleProgressBarClick);
+        
+        // Handle mousedown for dragging support
+        let isDraggingProgress = false;
+        progressBar.addEventListener('mousedown', function(e) {
+          if (e.target === progressSlider) return;
+          
+          isDraggingProgress = true;
+          handleProgressBarClick(e);
+          
+          const handleMouseMove = function(e) {
+            if (isDraggingProgress && video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+              const rect = progressBar.getBoundingClientRect();
+              const clickX = e.clientX - rect.left;
+              const percent = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+              seekToPosition(percent);
+            }
+          };
+          
+          const handleMouseUp = function() {
+            isDraggingProgress = false;
+            document.removeEventListener('mousemove', handleMouseMove);
+            document.removeEventListener('mouseup', handleMouseUp);
+          };
+          
+          document.addEventListener('mousemove', handleMouseMove);
+          document.addEventListener('mouseup', handleMouseUp);
+        });
+        
+        // Add hover preview on progress bar
+        let hoverPreview = null;
+        progressBar.addEventListener('mousemove', function(e) {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const rect = progressBar.getBoundingClientRect();
+            const hoverX = e.clientX - rect.left;
+            const hoverPercent = Math.max(0, Math.min(100, (hoverX / rect.width) * 100));
+            
+            // Update hover preview
+            if (!hoverPreview) {
+              hoverPreview = document.createElement('div');
+              hoverPreview.style.cssText = 'position: absolute; top: 50%; left: ' + hoverPercent + '%; width: 2px; height: 12px; background: var(--primary); transform: translate(-50%, -50%); pointer-events: none; z-index: 3; border-radius: 1px;';
+              progressBar.appendChild(hoverPreview);
+            } else {
+              hoverPreview.style.left = hoverPercent + '%';
+            }
+          }
+        });
+        
+        progressBar.addEventListener('mouseleave', function() {
+          if (hoverPreview) {
+            hoverPreview.remove();
+            hoverPreview = null;
+          }
+        });
+
+        // Update progress on time update
+        video.addEventListener('timeupdate', updateProgress);
+
+        // Volume control
+        if (volumeSlider) {
+          volumeSlider.addEventListener('input', function() {
+            video.volume = this.value / 100;
+            if (volumeBtn) updateVolumeIcon(this.value);
+          });
+        }
+
+        function updateVolumeIcon(volume) {
+          if (!volumeBtn) return;
+          if (volume == 0) {
+            volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          } else if (volume < 50) {
+            volumeBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+          } else {
+            volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+          }
+        }
+
+        if (volumeBtn && volumeSlider) {
+          volumeBtn.addEventListener('click', function() {
+            if (video.volume > 0) {
+              video.volume = 0;
+              volumeSlider.value = 0;
+              volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else {
+              video.volume = 1;
+              volumeSlider.value = 100;
+              volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+          });
+
+          // Initialize volume icon
+          updateVolumeIcon(volumeSlider.value);
+        }
+
+        // Fullscreen functionality
+        function enterFullscreen() {
+          if (container.requestFullscreen) {
+            container.requestFullscreen();
+          } else if (container.webkitRequestFullscreen) {
+            container.webkitRequestFullscreen();
+          } else if (container.mozRequestFullScreen) {
+            container.mozRequestFullScreen();
+          } else if (container.msRequestFullscreen) {
+            container.msRequestFullscreen();
+          }
+        }
+
+        function exitFullscreen() {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.mozCancelFullScreen) {
+            document.mozCancelFullScreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+        }
+
+        function updateFullscreenSize() {
+          const wrapper = container.querySelector('.video-wrapper');
+          if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+            // In fullscreen
+            container.style.width = '100vw';
+            container.style.height = '100vh';
+            if (wrapper) {
+              wrapper.style.width = '100vw';
+              wrapper.style.height = '100vh';
+              wrapper.style.minHeight = '100vh';
+              wrapper.style.maxHeight = '100vh';
+            }
+            video.style.width = '100vw';
+            video.style.height = '100vh';
+            video.style.maxWidth = '100vw';
+            video.style.maxHeight = '100vh';
+          } else {
+            // Exit fullscreen - restore original
+            container.style.width = '';
+            container.style.height = '';
+            if (wrapper) {
+              wrapper.style.width = '';
+              wrapper.style.height = '';
+              wrapper.style.minHeight = '';
+              wrapper.style.maxHeight = '';
+            }
+            video.style.width = '';
+            video.style.height = '';
+            video.style.maxWidth = '';
+            video.style.maxHeight = '';
+            fixVideoHeight();
+          }
+        }
+
+        if (fullscreenBtn) {
+          fullscreenBtn.addEventListener('click', function() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement) {
+              enterFullscreen();
+              fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            } else {
+              exitFullscreen();
+              fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+          });
+        }
+
+        document.addEventListener('fullscreenchange', function() {
+          if (!document.fullscreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        document.addEventListener('webkitfullscreenchange', function() {
+          if (!document.webkitFullscreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        document.addEventListener('mozfullscreenchange', function() {
+          if (!document.mozFullScreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        document.addEventListener('msfullscreenchange', function() {
+          if (!document.msFullscreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        // Hide controls when video ends
+        video.addEventListener('ended', function() {
+          playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          playOverlay.classList.remove('hidden');
+          container.classList.remove('playing');
+        });
+      });
+
+      // Custom Video Controls for Our Parent RCS Video
+      document.addEventListener('DOMContentLoaded', function() {
+        const video = document.getElementById('ourParentRcsVideo');
+        if (!video) return;
+
+        const container = video.closest('.custom-video-container');
+        // Scope all selectors to this container to avoid conflicts with other videos
+        const playPauseBtn = container.querySelector('#playPauseBtnRcs');
+        const playOverlay = container.querySelector('#playOverlayRcs');
+        const playButton = playOverlay ? playOverlay.querySelector('.video-play-button') : null;
+        const volumeBtn = container.querySelector('#volumeBtnRcs');
+        const volumeSlider = container.querySelector('.volume-slider');
+        const progressSlider = container.querySelector('.video-progress-slider');
+        const progressFilled = container.querySelector('.video-progress-filled');
+        const progressBar = container.querySelector('.video-progress-bar');
+        const currentTimeDisplay = container.querySelector('#currentTimeRcs');
+        const durationDisplay = container.querySelector('#durationRcs');
+        const fullscreenBtn = container.querySelector('#fullscreenBtnRcs');
+        
+        // Safety check - make sure all elements exist
+        if (!container || !playPauseBtn || !progressSlider || !progressFilled || !progressBar) {
+          console.warn('Some video control elements not found for ourParentRcsVideo');
+          return;
+        }
+
+        // Format time helper
+        function formatTime(seconds) {
+          const mins = Math.floor(seconds / 60);
+          const secs = Math.floor(seconds % 60);
+          return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const percent = Math.max(0, Math.min(100, (video.currentTime / video.duration) * 100));
+            progressFilled.style.width = percent + '%';
+            progressSlider.value = percent;
+            currentTimeDisplay.textContent = formatTime(video.currentTime);
+          }
+        }
+        
+        // Initialize progress bar
+        function initializeProgressBar() {
+          if (progressFilled) {
+            progressFilled.style.width = '0%';
+          }
+          if (progressSlider) {
+            progressSlider.value = 0;
+            progressSlider.max = 100;
+          }
+        }
+        
+        // Initialize on load
+        initializeProgressBar();
+
+        // Fix video container height
+        function fixVideoHeight() {
+          const wrapper = video.closest('.video-wrapper');
+          const container = video.closest('.custom-video-container');
+          if (wrapper && container) {
+            const currentHeight = container.offsetHeight;
+            if (currentHeight > 0) {
+              container.style.height = currentHeight + 'px';
+              wrapper.style.height = currentHeight + 'px';
+            }
+          }
+        }
+
+        // Update duration display and ensure slider is ready
+        video.addEventListener('loadedmetadata', function() {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            durationDisplay.textContent = formatTime(video.duration);
+            progressSlider.max = 100;
+            progressSlider.value = 0;
+            progressFilled.style.width = '0%';
+            // Force update to ensure visibility
+            updateProgress();
+          }
+          fixVideoHeight();
+        });
+        
+        // Also handle durationchange event for better compatibility
+        video.addEventListener('durationchange', function() {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            durationDisplay.textContent = formatTime(video.duration);
+            progressSlider.max = 100;
+            updateProgress();
+          }
+        });
+        
+        // Ensure progress updates even when paused (for scrubbing)
+        video.addEventListener('seeked', function() {
+          updateProgress();
+        });
+
+        // Ensure height doesn't change when playing
+        video.addEventListener('loadstart', fixVideoHeight);
+        video.addEventListener('canplay', fixVideoHeight);
+        video.addEventListener('playing', fixVideoHeight);
+
+        // Play/Pause functionality
+        function togglePlay() {
+          if (video.paused) {
+            fixVideoHeight(); // Fix height before playing
+            video.play();
+            playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            playOverlay.classList.add('hidden');
+            container.classList.add('playing');
+          } else {
+            video.pause();
+            playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            playOverlay.classList.remove('hidden');
+            container.classList.remove('playing');
+          }
+        }
+
+        // Fix height on initial load
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fixVideoHeight);
+        } else {
+          setTimeout(fixVideoHeight, 100);
+        }
+
+        // Fix height on window resize
+        window.addEventListener('resize', fixVideoHeight);
+
+        playPauseBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        if (playButton) {
+          playButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            togglePlay();
+          });
+        }
+        if (playOverlay) {
+          playOverlay.addEventListener('click', function(e) {
+            e.stopPropagation();
+            togglePlay();
+          });
+        }
+        video.addEventListener('click', function(e) {
+          // Only toggle if not clicking on controls
+          if (e.target === video || e.target.classList.contains('custom-video-player')) {
+            togglePlay();
+          }
+        });
+
+        video.addEventListener('play', function() {
+          playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+          playOverlay.classList.add('hidden');
+          container.classList.add('playing');
+        });
+
+        video.addEventListener('pause', function() {
+          playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          container.classList.remove('playing');
+        });
+
+        // Progress bar scrubbing - improved with duration check
+        function seekToPosition(percent) {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const newTime = Math.max(0, Math.min((percent / 100) * video.duration, video.duration));
+            video.currentTime = newTime;
+            progressFilled.style.width = percent + '%';
+            progressSlider.value = percent;
+            currentTimeDisplay.textContent = formatTime(newTime);
+          }
+        }
+
+        // Handle slider input (while dragging)
+        progressSlider.addEventListener('input', function(e) {
+          e.stopPropagation();
+          const percent = parseFloat(this.value);
+          seekToPosition(percent);
+        });
+
+        // Handle slider change (when released)
+        progressSlider.addEventListener('change', function(e) {
+          e.stopPropagation();
+          const percent = parseFloat(this.value);
+          seekToPosition(percent);
+        });
+        
+        // Also handle mousedown on slider to allow dragging
+        progressSlider.addEventListener('mousedown', function(e) {
+          e.stopPropagation();
+        });
+
+        // Handle clicking on progress bar - works anywhere on the bar
+        // This function handles clicks on the progress bar or any of its children (except slider)
+        function handleProgressBarClick(e) {
+          // Skip if clicking directly on the slider input
+          if (e.target === progressSlider || e.target.closest('.video-progress-slider') === progressSlider) {
+            return;
+          }
+          
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const rect = progressBar.getBoundingClientRect();
+            const clickX = e.clientX - rect.left;
+            const percent = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+            seekToPosition(percent);
+          }
+        }
+        
+        // Handle clicks on progress bar
+        progressBar.addEventListener('click', handleProgressBarClick);
+        
+        // Also handle clicks on the filled progress bar
+        progressFilled.addEventListener('click', handleProgressBarClick);
+        
+        // Handle mousedown for dragging support
+        let isDraggingProgress = false;
+        progressBar.addEventListener('mousedown', function(e) {
+          if (e.target === progressSlider) return;
+          
+          isDraggingProgress = true;
+          handleProgressBarClick(e);
+          
+          const handleMouseMove = function(e) {
+            if (isDraggingProgress && video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+              const rect = progressBar.getBoundingClientRect();
+              const clickX = e.clientX - rect.left;
+              const percent = Math.max(0, Math.min(100, (clickX / rect.width) * 100));
+              seekToPosition(percent);
+            }
+          };
+          
+          const handleMouseUp = function() {
+            isDraggingProgress = false;
+            document.removeEventListener('mousemove', handleMouseMove);
+            document.removeEventListener('mouseup', handleMouseUp);
+          };
+          
+          document.addEventListener('mousemove', handleMouseMove);
+          document.addEventListener('mouseup', handleMouseUp);
+        });
+        
+        // Add hover preview on progress bar
+        let hoverPreview = null;
+        progressBar.addEventListener('mousemove', function(e) {
+          if (video.duration && !isNaN(video.duration) && isFinite(video.duration)) {
+            const rect = progressBar.getBoundingClientRect();
+            const hoverX = e.clientX - rect.left;
+            const hoverPercent = Math.max(0, Math.min(100, (hoverX / rect.width) * 100));
+            
+            // Update hover preview
+            if (!hoverPreview) {
+              hoverPreview = document.createElement('div');
+              hoverPreview.style.cssText = 'position: absolute; top: 50%; left: ' + hoverPercent + '%; width: 2px; height: 12px; background: var(--primary); transform: translate(-50%, -50%); pointer-events: none; z-index: 3; border-radius: 1px;';
+              progressBar.appendChild(hoverPreview);
+            } else {
+              hoverPreview.style.left = hoverPercent + '%';
+            }
+          }
+        });
+        
+        progressBar.addEventListener('mouseleave', function() {
+          if (hoverPreview) {
+            hoverPreview.remove();
+            hoverPreview = null;
+          }
+        });
+
+        // Update progress on time update
+        video.addEventListener('timeupdate', updateProgress);
+
+        // Volume control
+        if (volumeSlider) {
+          volumeSlider.addEventListener('input', function() {
+            video.volume = this.value / 100;
+            if (volumeBtn) updateVolumeIcon(this.value);
+          });
+        }
+
+        function updateVolumeIcon(volume) {
+          if (!volumeBtn) return;
+          if (volume == 0) {
+            volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          } else if (volume < 50) {
+            volumeBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+          } else {
+            volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+          }
+        }
+
+        if (volumeBtn && volumeSlider) {
+          volumeBtn.addEventListener('click', function() {
+            if (video.volume > 0) {
+              video.volume = 0;
+              volumeSlider.value = 0;
+              volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else {
+              video.volume = 1;
+              volumeSlider.value = 100;
+              volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+          });
+
+          // Initialize volume icon
+          updateVolumeIcon(volumeSlider.value);
+        }
+
+        // Fullscreen functionality
+        function enterFullscreen() {
+          if (container.requestFullscreen) {
+            container.requestFullscreen();
+          } else if (container.webkitRequestFullscreen) {
+            container.webkitRequestFullscreen();
+          } else if (container.mozRequestFullScreen) {
+            container.mozRequestFullScreen();
+          } else if (container.msRequestFullscreen) {
+            container.msRequestFullscreen();
+          }
+        }
+
+        function exitFullscreen() {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.mozCancelFullScreen) {
+            document.mozCancelFullScreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+        }
+
+        function updateFullscreenSize() {
+          const wrapper = container.querySelector('.video-wrapper');
+          if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+            // In fullscreen
+            container.style.width = '100vw';
+            container.style.height = '100vh';
+            if (wrapper) {
+              wrapper.style.width = '100vw';
+              wrapper.style.height = '100vh';
+              wrapper.style.minHeight = '100vh';
+              wrapper.style.maxHeight = '100vh';
+            }
+            video.style.width = '100vw';
+            video.style.height = '100vh';
+            video.style.maxWidth = '100vw';
+            video.style.maxHeight = '100vh';
+          } else {
+            // Exit fullscreen - restore original
+            container.style.width = '';
+            container.style.height = '';
+            if (wrapper) {
+              wrapper.style.width = '';
+              wrapper.style.height = '';
+              wrapper.style.minHeight = '';
+              wrapper.style.maxHeight = '';
+            }
+            video.style.width = '';
+            video.style.height = '';
+            video.style.maxWidth = '';
+            video.style.maxHeight = '';
+            fixVideoHeight();
+          }
+        }
+
+        if (fullscreenBtn) {
+          fullscreenBtn.addEventListener('click', function() {
+            if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement) {
+              enterFullscreen();
+              fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            } else {
+              exitFullscreen();
+              fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            }
+          });
+        }
+
+        document.addEventListener('fullscreenchange', function() {
+          if (!document.fullscreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        document.addEventListener('webkitfullscreenchange', function() {
+          if (!document.webkitFullscreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        document.addEventListener('mozfullscreenchange', function() {
+          if (!document.mozFullScreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        document.addEventListener('msfullscreenchange', function() {
+          if (!document.msFullscreenElement) {
+            fullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          } else {
+            fullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          }
+          updateFullscreenSize();
+        });
+
+        // Hide controls when video ends
+        video.addEventListener('ended', function() {
+          playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          playOverlay.classList.remove('hidden');
+          container.classList.remove('playing');
+        });
+      });
+
+      // Custom Video Controls for RCS Video
+      document.addEventListener('DOMContentLoaded', function() {
+        const rcsVideo = document.getElementById('rcsVideo');
+        if (!rcsVideo) return;
+
+        const rcsContainer = rcsVideo.closest('.custom-video-container');
+        const rcsPlayPauseBtn = document.querySelector('.rcs-playPauseBtn');
+        const rcsPlayOverlay = document.querySelector('.rcs-playOverlay');
+        const rcsPlayButton = document.querySelector('.rcs-playButton');
+        const rcsVolumeBtn = document.querySelector('.rcs-volumeBtn');
+        const rcsVolumeSlider = document.querySelector('.rcs-volumeSlider');
+        const rcsProgressSlider = rcsContainer.querySelector('.video-progress-slider');
+        const rcsProgressFilled = rcsContainer.querySelector('.video-progress-filled');
+        const rcsProgressBar = rcsContainer.querySelector('.video-progress-bar');
+        const rcsCurrentTimeDisplay = document.querySelector('.rcs-currentTime');
+        const rcsDurationDisplay = document.querySelector('.rcs-duration');
+        const rcsFullscreenBtn = document.querySelector('.rcs-fullscreenBtn');
+
+        // Format time helper
+        function formatTime(seconds) {
+          const mins = Math.floor(seconds / 60);
+          const secs = Math.floor(seconds % 60);
+          return `${mins}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        // Update progress bar
+        function updateProgress() {
+          if (rcsVideo.duration) {
+            const percent = (rcsVideo.currentTime / rcsVideo.duration) * 100;
+            rcsProgressFilled.style.width = percent + '%';
+            rcsProgressSlider.value = percent;
+            rcsCurrentTimeDisplay.textContent = formatTime(rcsVideo.currentTime);
+          }
+        }
+
+        // Fix video container height
+        function fixVideoHeight() {
+          const wrapper = rcsVideo.closest('.video-wrapper');
+          if (wrapper && rcsContainer) {
+            const currentHeight = rcsContainer.offsetHeight;
+            if (currentHeight > 0) {
+              rcsContainer.style.height = currentHeight + 'px';
+              wrapper.style.height = currentHeight + 'px';
+            }
+          }
+        }
+
+        // Update duration display
+        rcsVideo.addEventListener('loadedmetadata', function() {
+          rcsDurationDisplay.textContent = formatTime(rcsVideo.duration);
+          fixVideoHeight();
+        });
+
+        // Ensure height doesn't change when playing
+        rcsVideo.addEventListener('loadstart', fixVideoHeight);
+        rcsVideo.addEventListener('canplay', fixVideoHeight);
+        rcsVideo.addEventListener('playing', fixVideoHeight);
+
+        // Play/Pause functionality
+        function togglePlay() {
+          if (rcsVideo.paused) {
+            fixVideoHeight();
+            rcsVideo.play();
+            rcsPlayPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+            rcsPlayOverlay.classList.add('hidden');
+            rcsContainer.classList.add('playing');
+          } else {
+            rcsVideo.pause();
+            rcsPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+            rcsPlayOverlay.classList.remove('hidden');
+            rcsContainer.classList.remove('playing');
+          }
+        }
+
+        // Fix height on initial load
+        if (document.readyState === 'loading') {
+          document.addEventListener('DOMContentLoaded', fixVideoHeight);
+        } else {
+          setTimeout(fixVideoHeight, 100);
+        }
+
+        // Fix height on window resize
+        window.addEventListener('resize', fixVideoHeight);
+
+        rcsPlayPauseBtn.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        rcsPlayButton.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        rcsPlayOverlay.addEventListener('click', function(e) {
+          e.stopPropagation();
+          togglePlay();
+        });
+        rcsVideo.addEventListener('click', function(e) {
+          if (e.target === rcsVideo || e.target.classList.contains('custom-video-player')) {
+            togglePlay();
+          }
+        });
+
+        rcsVideo.addEventListener('play', function() {
+          rcsPlayPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+          rcsPlayOverlay.classList.add('hidden');
+          rcsContainer.classList.add('playing');
+        });
+
+        rcsVideo.addEventListener('pause', function() {
+          rcsPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          rcsContainer.classList.remove('playing');
+        });
+
+        // Progress bar scrubbing
+        rcsProgressSlider.addEventListener('input', function() {
+          const percent = this.value;
+          rcsVideo.currentTime = (percent / 100) * rcsVideo.duration;
+          rcsProgressFilled.style.width = percent + '%';
+        });
+
+        rcsProgressBar.addEventListener('click', function(e) {
+          const rect = rcsProgressBar.getBoundingClientRect();
+          const percent = ((e.clientX - rect.left) / rect.width) * 100;
+          rcsVideo.currentTime = (percent / 100) * rcsVideo.duration;
+          rcsProgressFilled.style.width = percent + '%';
+          rcsProgressSlider.value = percent;
+        });
+
+        // Update progress on time update
+        rcsVideo.addEventListener('timeupdate', updateProgress);
+
+        // Volume control
+        rcsVolumeSlider.addEventListener('input', function() {
+          rcsVideo.volume = this.value / 100;
+          updateVolumeIcon(this.value);
+        });
+
+        function updateVolumeIcon(volume) {
+          if (volume == 0) {
+            rcsVolumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          } else if (volume < 50) {
+            rcsVolumeBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+          } else {
+            rcsVolumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+          }
+        }
+
+        rcsVolumeBtn.addEventListener('click', function() {
+          if (rcsVideo.volume > 0) {
+            rcsVideo.volume = 0;
+            rcsVolumeSlider.value = 0;
+            rcsVolumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+          } else {
+            rcsVideo.volume = 1;
+            rcsVolumeSlider.value = 100;
+            rcsVolumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+          }
+        });
+
+        // Initialize volume icon
+        updateVolumeIcon(rcsVolumeSlider.value);
+
+        // Fullscreen functionality
+        function enterFullscreen() {
+          if (rcsContainer.requestFullscreen) {
+            rcsContainer.requestFullscreen();
+          } else if (rcsContainer.webkitRequestFullscreen) {
+            rcsContainer.webkitRequestFullscreen();
+          } else if (rcsContainer.mozRequestFullScreen) {
+            rcsContainer.mozRequestFullScreen();
+          } else if (rcsContainer.msRequestFullscreen) {
+            rcsContainer.msRequestFullscreen();
+          }
+        }
+
+        function exitFullscreen() {
+          if (document.exitFullscreen) {
+            document.exitFullscreen();
+          } else if (document.webkitExitFullscreen) {
+            document.webkitExitFullscreen();
+          } else if (document.mozCancelFullScreen) {
+            document.mozCancelFullScreen();
+          } else if (document.msExitFullscreen) {
+            document.msExitFullscreen();
+          }
+        }
+
+        function updateFullscreenSize() {
+          const wrapper = rcsContainer.querySelector('.video-wrapper');
+          if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
+            // In fullscreen
+            rcsContainer.style.width = '100vw';
+            rcsContainer.style.height = '100vh';
+            if (wrapper) {
+              wrapper.style.width = '100vw';
+              wrapper.style.height = '100vh';
+              wrapper.style.minHeight = '100vh';
+              wrapper.style.maxHeight = '100vh';
+            }
+            rcsVideo.style.width = '100vw';
+            rcsVideo.style.height = '100vh';
+            rcsVideo.style.maxWidth = '100vw';
+            rcsVideo.style.maxHeight = '100vh';
+          } else {
+            // Exit fullscreen - restore original
+            rcsContainer.style.width = '';
+            rcsContainer.style.height = '';
+            if (wrapper) {
+              wrapper.style.width = '';
+              wrapper.style.height = '';
+              wrapper.style.minHeight = '';
+              wrapper.style.maxHeight = '';
+            }
+            rcsVideo.style.width = '';
+            rcsVideo.style.height = '';
+            rcsVideo.style.maxWidth = '';
+            rcsVideo.style.maxHeight = '';
+            fixVideoHeight();
+          }
+        }
+
+        rcsFullscreenBtn.addEventListener('click', function() {
+          if (!document.fullscreenElement && !document.webkitFullscreenElement && !document.mozFullScreenElement && !document.msFullscreenElement) {
+            enterFullscreen();
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+          } else {
+            exitFullscreen();
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+          }
+        });
+
+        document.addEventListener('fullscreenchange', function() {
+          if (document.fullscreenElement === rcsContainer) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.fullscreenElement) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        document.addEventListener('webkitfullscreenchange', function() {
+          if (document.webkitFullscreenElement === rcsContainer) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.webkitFullscreenElement) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        document.addEventListener('mozfullscreenchange', function() {
+          if (document.mozFullScreenElement === rcsContainer) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.mozFullScreenElement) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        document.addEventListener('msfullscreenchange', function() {
+          if (document.msFullscreenElement === rcsContainer) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-compress"></i>';
+            updateFullscreenSize();
+          } else if (!document.msFullscreenElement) {
+            rcsFullscreenBtn.innerHTML = '<i class="fas fa-expand"></i>';
+            updateFullscreenSize();
+          }
+        });
+
+        // Hide controls when video ends
+        rcsVideo.addEventListener('ended', function() {
+          rcsPlayPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+          rcsPlayOverlay.classList.remove('hidden');
+          rcsContainer.classList.remove('playing');
+        });
+      });
+    </script>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Welcome Section Script -->
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+    
+    <!-- Programs Carousel Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const container = document.querySelector('.programs-cards');
+            const cards = document.querySelectorAll('.program-card');
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            
+            let currentIndex = 0;
+            let cardsPerView = 3; // Default for desktop
+            let cardWidth = 0;
+            
+            // Initialize the carousel
+            function initCarousel() {
+                // Calculate cards per view based on screen width
+                if (window.innerWidth <= 600) {
+                    cardsPerView = 1;
+                } else if (window.innerWidth <= 900) {
+                    cardsPerView = 2;
+                } else {
+                    cardsPerView = 3;
+                }
+                
+                // Calculate card width including gap
+                const containerWidth = document.querySelector('.programs-container').offsetWidth;
+                const gap = 15; // Same as gap in CSS
+                cardWidth = (containerWidth - (gap * (cardsPerView - 1))) / cardsPerView;
+                
+                // Update card styles
+                cards.forEach(card => {
+                    card.style.flex = `0 0 ${cardWidth}px`;
+                });
+                
+                // Reset and update
+                currentIndex = 0;
+                updateCards();
+            }
+            
+            // Update cards position
+            function updateCards() {
+                const maxIndex = Math.max(0, cards.length - cardsPerView);
+                currentIndex = Math.max(0, Math.min(currentIndex, maxIndex));
+                
+                const offset = -currentIndex * (cardWidth + 15); // 15px gap
+                container.style.transform = `translateX(${offset}px)`;
+                
+                // Update button states
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = currentIndex >= maxIndex;
+            }
+            
+            // Navigation
+            prevBtn.addEventListener('click', () => {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateCards();
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                const maxIndex = Math.max(0, cards.length - cardsPerView);
+                if (currentIndex < maxIndex) {
+                    currentIndex++;
+                    updateCards();
+                }
+            });
+            
+            // Touch support
+            let touchStartX = 0;
+            let touchEndX = 0;
+            let isDragging = false;
+            let startPos = 0;
+            let currentTranslate = 0;
+            let prevTranslate = 0;
+            
+            // Touch events
+            container.addEventListener('touchstart', touchStart, { passive: true });
+            container.addEventListener('touchend', touchEnd);
+            container.addEventListener('touchmove', touchMove, { passive: false });
+            
+            // Mouse events for desktop testing
+            container.addEventListener('mousedown', touchStart);
+            window.addEventListener('mouseup', touchEnd);
+            window.addEventListener('mousemove', touchMove);
+            
+            function touchStart(e) {
+                if (e.type === 'mousedown') e.preventDefault();
+                isDragging = true;
+                startPos = getPositionX(e);
+                prevTranslate = currentTranslate;
+                container.style.transition = 'none';
+            }
+            
+            function touchMove(e) {
+                if (!isDragging) return;
+                if (e.type === 'mousemove') e.preventDefault();
+                
+                const currentPosition = getPositionX(e);
+                const diff = currentPosition - startPos;
+                currentTranslate = prevTranslate + diff;
+                
+                // Prevent dragging beyond boundaries
+                const maxTranslate = 0;
+                const minTranslate = -((cards.length - cardsPerView) * (cardWidth + 15));
+                currentTranslate = Math.max(minTranslate, Math.min(maxTranslate, currentTranslate));
+                
+                container.style.transform = `translateX(${currentTranslate}px)`;
+            }
+            
+            function touchEnd() {
+                if (!isDragging) return;
+                isDragging = false;
+                
+                // Calculate if we should move to next/previous card
+                const movedBy = currentTranslate - prevTranslate;
+                const swipeThreshold = 50;
+                
+                if (Math.abs(movedBy) > swipeThreshold) {
+                    if (movedBy > 0 && currentIndex > 0) {
+                        // Swipe right
+                        currentIndex--;
+                    } else if (movedBy < 0 && currentIndex < cards.length - cardsPerView) {
+                        // Swipe left
+                        currentIndex++;
+                    }
+                }
+                
+                updateCards();
+                container.style.transition = 'transform 0.3s ease-in-out';
+            }
+            
+            function getPositionX(event) {
+                return event.type.includes('mouse') 
+                    ? event.pageX 
+                    : event.touches[0].clientX;
+            }
+            
+            // Handle window resize
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    initCarousel();
+                }, 250);
+            });
+            
+            // Initialize the carousel
+            initCarousel();
+        });
+    </script>
+    
+    <!-- <script src="data/home-data.js"></script> -->
+    <script src="js/home.js"></script>
+    <!-- <script src="js/translations.js"></script> -->
+  </body>
+</html>

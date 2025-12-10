@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Admissions - Royal Canadian School</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <meta content="" name="keywords" />
+    <meta content="" name="description" />
+
+    <!-- Favicon -->
+    <link href="img/favicon2.png" rel="icon" />
+
+    <!-- Google Web Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Inter:wght@600&family=Lobster+Two:wght@700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Icon Font Stylesheet -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css"
+      rel="stylesheet"
+    />
+    <!-- Material Icons -->
+    <link
+      href="https://fonts.googleapis.com/icon?family=Material+Icons+Round"
+      rel="stylesheet"
+    />
+
+    <!-- Libraries Stylesheet -->
+    <link href="lib/animate/animate.min.css" rel="stylesheet" />
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet" />
+
+    <!-- Customized Bootstrap Stylesheet -->
+    <link href="css/bootstrap.min.css" rel="stylesheet" />
+
+    <!-- Template Stylesheet -->
+    <link href="css/style.css" rel="stylesheet" />
+
+    <style>
+      /* Custom carousel height */
+      .header-carousel {
+        max-height: calc(
+          100vh - 80px
+        ); /* 80px is an estimate of the header height */
+      }
+      .header-carousel .owl-carousel-item {
+        height: calc(100vh - 130px);
+        min-height: 500px; /* Minimum height to ensure content is visible */
+      }
+      .header-carousel .owl-carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+      }
+
+      /* Top Bar */
+
+      .top-bar {
+        background-color: var(--primary);
+        padding: 8px 0;
+        font-size: 0.85rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .top-bar a {
+        text-decoration: none;
+        transition: all 0.3s ease;
+      }
+      .top-bar .contact-info {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .top-bar .contact-item {
+        display: flex;
+        align-items: center;
+        color: white;
+        white-space: nowrap;
+      }
+      .top-bar .contact-item i {
+        margin-right: 5px;
+        font-size: 0.9em;
+      }
+      .top-bar .social-icons a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        color: white;
+        margin: 0 3px;
+        transition: all 0.3s ease;
+      }
+      .top-bar .social-icons a:hover {
+        background: white;
+        color: var(--primary);
+        transform: translateY(-2px);
+      }
+      .top-bar .btn-apply {
+        background: white;
+        color: var(--primary) !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-apply:hover {
+        background: #f8f9fa !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      .top-bar .btn-parents {
+        border-color: white;
+        color: white !important;
+        font-weight: 500;
+        padding: 0.25rem 1rem !important;
+      }
+      .top-bar .btn-parents:hover {
+        background: rgba(255, 255, 255, 0.1) !important;
+        transform: translateY(-2px);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      @media (max-width: 1199.98px) {
+        .top-bar .container > div {
+          justify-content: center !important;
+          text-align: center;
+        }
+        .top-bar .contact-info {
+          justify-content: center;
+          margin-bottom: 8px;
+        }
+        .top-bar .btn-group {
+          margin-top: 8px;
+        }
+      }
+    </style>
+
+    <style>
+      /* Transportation Features Styles */
+      .transportation-features {
+        padding: 100px 0;
+
+      }
+      
+      .feature-card {
+        background: white;
+        border-radius: 10px;
+        padding: 40px 30px;
+        height: 100%;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        transition: all 0.3s ease;
+        text-align: center;
+      }
+      
+      .feature-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+      }
+      
+      .feature-icon {
+        width: 80px;
+        height: 80px;
+        margin: 0 auto 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--primary);
+        border-radius: 50%;
+        color: white;
+        font-size: 32px;
+      }
+      
+      .feature-card h3 {
+        color: var(--dark);
+        margin-bottom: 15px;
+      }
+      
+      @media (max-width: 767.98px) {
+        .feature-card {
+          margin-bottom: 30px;
+        }
+      }
+      
+      /* Existing CSS */
+      .program-item {
+        transition: all 0.3s ease;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+      }
+
+      .program-item:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+      }
+
+      .icon-box {
+        transition: all 0.3s ease;
+      }
+
+      .program-item:hover .icon-box {
+        background: linear-gradient(135deg, var(--primary), #2c6ecb) !important;
+      }
+
+      .btn-outline-primary {
+        border-width: 2px;
+        font-weight: 500;
+        padding: 0.4rem 1.2rem;
+      }
+
+      .btn-outline-primary:hover {
+        color: white;
+      }
+
+      /* Add to your CSS file or style tag */
+      #search-input:focus {
+        box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+        border-color: #86b7fe;
+      }
+
+      .btn-search {
+        transition: all 0.3s ease;
+      }
+
+      .btn-search:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      /* Style for no results message */
+      .no-results {
+        min-height: 400px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 2rem;
+      }
+
+      .no-results img {
+        max-width: 300px;
+        margin-bottom: 1.5rem;
+      }
+    </style>
+
+    <!-- Page Header Style -->
+    <style>
+      
+      /* Navbar with professional box shadow */
+      .navbar {
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+      }
+      
+      /* Page header wrapper with white background - professional style */
+      .page-header-wrapper {
+        background: white;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+      }
+      
+      .page-header-wrapper .container {
+        position: relative;
+      }
+      
+      /* Professional title styling */
+      .page-header-wrapper h1 {
+        letter-spacing: -0.5px;
+        font-weight: 700;
+      }
+      
+      /* Breadcrumb styling - professional */
+      .breadcrumb {
+        background: transparent;
+        padding: 0;
+        margin: 0;
+        font-size: 0.9rem;
+      }
+      
+      .breadcrumb-item + .breadcrumb-item::before {
+        content: "/";
+        color: #adb5bd;
+        padding: 0 0.75rem;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a {
+        color: #6c757d;
+        text-decoration: none;
+        transition: color 0.2s ease;
+        font-weight: 400;
+      }
+      
+      .breadcrumb-item a:hover {
+        color: var(--primary);
+        text-decoration: none;
+      }
+      
+      .breadcrumb-item.active {
+        color: #495057;
+        font-weight: 500;
+      }
+      
+    </style>
+  </head>
+
+  <body>
+    <div class="test-test bg-white p-0">
+      <!-- Spinner Start -->
+      <div
+        id="spinner"
+        class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center"
+      >
+        <div
+          class="spinner-border text-primary"
+          style="width: 3rem; height: 3rem"
+          role="status"
+        >
+          <span class="sr-only">Loading...</span>
+        </div>
+      </div>
+      <!-- Spinner End -->
+      <!-- Top Bar Start -->
+      <div class="top-bar">
+        <div class="container">
+          <div
+            class="d-flex flex-column flex-lg-row justify-content-between align-items-center"
+          >
+            <div class="contact-info mb-2 mb-lg-0">
+              <a href="mailto:info@rcs.edu.eg" class="contact-item">
+                <i class="fas fa-envelope"></i>info@rcs.edu.eg
+              </a>
+              <a href="tel:+201289831111" class="contact-item">
+                <i class="fas fa-phone-alt"></i>+201289831111
+              </a>
+              <a
+                href="tel:+201289955185"
+                class="contact-item d-none d-md-inline-flex"
+              >
+                <i class="fas fa-phone-alt"></i>+201289955185
+              </a>
+              <span class="contact-item d-none d-lg-inline-flex">
+                <i class="fas fa-phone-alt"></i>PEI +15877427085
+              </span>
+              
+            </div>
+            <div class="d-flex align-items-center">
+              <div class="social-icons me-3">
+                <a href="https://www.facebook.com/royalcanadianschool"  target="_blank" title="Facebook"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a href="https://www.instagram.com/royalcanadianschool/"  target="_blank"title="Instagram"
+                  ><i class="fab fa-instagram"></i
+                >
+                <a href="https://www.youtube.com/@royalcanadianschool" target="_blank" title="YouTube"><i class="fab fa-youtube"></i></a>
+              </div>
+              <div class="btn-group">
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply btn-sm rounded-pill me-2"
+                  >Apply</a
+                >
+                <a href="https://winix.rcs.edu.eg/login/index.php" target="_blank" class="btn btn-parents btn-sm rounded-pill"
+                  >Parents Support</a
+                >
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Top Bar End -->
+
+      <!-- Navbar Start -->
+      <nav
+        class="navbar navbar-expand-lg bg-white navbar-light sticky-top px-4 px-lg-5 py-lg-0"
+        style="box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);"
+      >
+        <a href="index.html" class="navbar-brand">
+          <img
+            src="img/logo-red-1.png"
+            alt="School Logo"
+            class="img-fluid"
+            style="max-height: 60px"
+          />
+        </a>
+        <button
+          type="button"
+          class="navbar-toggler"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarCollapse"
+        >
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        
+        <div class="collapse navbar-collapse" id="navbarCollapse">
+          <div class="navbar-nav mx-auto">
+            <a href="index.html" class="nav-item nav-link">Home</a>
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >About Us</a
+              >
+              <div class="dropdown-menu">
+                <a href="vision-mission-values.html" class="dropdown-item">
+                  <!-- <i class="fas fa-bullseye" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-values-100.png" width="50" height="50" alt="">
+                  <span>RCS Vison, Mission & Values</span>
+                </a>
+                <a href="why-rcs.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-question-circle"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-why-100.png" width="50" height="50" alt="">
+                  <span>Why RCS?</span>
+                </a>
+                <a href="head-of-school-message.html" class="dropdown-item">
+                  <!-- <i class="fas fa-user-tie" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-manager-100.png" width="50" height="50" alt="">
+                  <span>Head of School Message</span>
+                </a>
+                <a href="accreditation.html" class="dropdown-item">
+                  <!-- <i class="fas fa-award" style="background: #ff9800"></i> -->
+                  <img src="/img/icons/icons8-accreditation-100.png" width="50" height="50" alt="">
+                  <span>Accreditation</span>
+                </a>
+                <a href="leadership.html" class="dropdown-item">
+                  <!-- <i class="fas fa-users" style="background: #ff2600"></i> -->
+                  <img src="/img/icons/icons8-leadership-100.png" width="50" height="50" alt="">
+                  <span>Leadership</span>
+                </a>
+                <a href="qualified-staff.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ffc107"
+                  ></i> -->
+                  <img src="/img/icons/icons8-staff-100.png" width="50" height="50" alt="">
+                  <span>Qualified Staff</span>
+                </a>
+                <a href="our-campus.html" class="dropdown-item">
+                  <!-- <i class="fas fa-school" style="background: #06ffd6"></i> -->
+                  <img src="/img/icons/icons8-notre-dame-100.png" width="50" height="50" alt="">
+                  <span>Our Campus</span>
+                </a>
+                <a href="gallery.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-gallery-100.png" width="50" height="50" alt="">
+                  <span>Gallery</span>
+                </a>
+              </div>
+            </div>
+            <li class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle"
+                data-bs-toggle="dropdown"
+                >Learning</a
+              >
+              <div class="dropdown-menu">
+                <a href="learning.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-graduation-cap"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-learning-100.png" width="50" height="50" alt="">
+                  <span>Learning Overview</span>
+                </a>
+                <div class="dropdown-divider"></div>
+                <h6 class="dropdown-header">School Divisions</h6>
+                <a href="elementary.html" class="dropdown-item">
+                  <!-- <i class="fas fa-baby" style="background: #4caf50"></i> -->
+                  <img src="/img/icons/icons8-numbers-96.png" width="50" height="50" alt="">
+                  <span>KG & Elementary (G1-G6)</span>
+                </a>
+                <a href="middle.html" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-user-graduate"
+                    style="background: #ff9800"
+                  ></i> -->
+                  <img src="/img/icons/icons8-school-100.png" width="50" height="50" alt="">
+                  <span>Middle School (G7-G9)</span>
+                </a>
+                <a href="high.html" class="dropdown-item">
+                  <!-- <i class="fas fa-university" style="background: #9c27b0"></i> -->
+                  <img src="/img/icons/icons8-high-school-100.png" width="50" height="50" alt="">
+                  <span>High School (G10-G12)</span>
+                </a>
+              </div>
+            </li>
+            <!-- <a href="classes.html" class="nav-item nav-link">Classes</a> -->
+            <a href="students-wellbeing.html" class="nav-item nav-link"
+              >Students Wellbeing</a
+            >
+
+            <div class="nav-item dropdown">
+              <a
+                href="#"
+                class="nav-link dropdown-toggle active"
+                data-bs-toggle="dropdown"
+                >Admissions</a
+              >
+              <div class="dropdown-menu">
+                <a href="admissions.html" class="dropdown-item active">
+                  <!-- <i
+                    class="fas fa-clipboard-list"
+                    style="background: #2196f3"
+                  ></i> -->
+                  <img src="/img/icons/icons8-process-100.png" width="50" height="50" alt="">
+                  <span>Admissions Process</span>
+                </a>
+                <a href="transportation.html" class="dropdown-item">
+                  <img src="/img/icons/icons8-transportation-100.png" width="50" height="50" alt="">
+                  <span>School Transportation</span>
+                </a>
+                <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="dropdown-item">
+                  <!-- <i
+                    class="fas fa-file-signature"
+                    style="background: #4caf50"
+                  ></i> -->
+                  <img src="/img/icons/icons8-cv-100.png" width="50" height="50" alt="">
+                  <span>Apply Now</span>
+                </a>
+              </div>
+            </div>
+                        <a href="staff.html" class="nav-item nav-link">Staff</a>
+            <a href="events.html" class="nav-item nav-link">Events</a>
+            <a href="contact.html" class="nav-item nav-link">Contact Us</a>
+          </div>
+          <!-- <a href="" class="btn btn-primary rounded-pill px-3 d-none d-lg-block"
+            >Join Us<i class="fa fa-arrow-right ms-3"></i
+          ></a> -->
+        </div>
+      </nav>
+      <!-- Navbar End -->
+
+      <!-- Page Header Start -->
+<div class="page-header-wrapper bg-white">
+  <div class="container py-5">
+    <div class="d-flex flex-column justify-content-between" style="min-height: 120px;">
+      <!-- Title - Centered at top -->
+      <div class="text-center mb-4">
+        <h1 class="display-4 fw-bold text-primary mb-0">Admissions</h1>
+      </div>
+      
+      <!-- Breadcrumb - Bottom left -->
+      <div class="mt-auto">
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb mb-0">
+            <li class="breadcrumb-item"><a href="index.html" class="text-muted">Home</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Admissions</li>
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+</div>
+<!-- Page Header End -->
+
+<!-- Admissions Process Start -->
+<div class="container-xxl py-5">
+    <div class="container">
+
+      <!-- Admissions Section -->
+
+      <!-- Admissions Team Section -->
+      <div class="container-xxl py-5">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" style="max-width: 800px" data-wow-delay="0.1s">
+            <h1 class="text-primary mb-3">MEET OUR ADMISSIONS TEAM</h1>
+            <p class="fs-5 mb-5">
+              Our dedicated admissions team is here to guide you through every step of the application process. 
+              Feel free to reach out with any questions or to schedule a school tour.
+            </p>          
+          </div>
+          
+          <div class="row g-4">
+            <!-- Team Member 2 -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="team-item bg-light rounded overflow-hidden">
+                <div class="team-img position-relative overflow-hidden d-flex justify-content-center">
+                  <img class="img-fluid" src="img/admissions/assma.jpeg" alt="Team Member" style="width: 150px; height: 150px;object-fit: contain; border-radius: 50%; margin: 1.5rem 0;">
+                </div>
+                <div class="text-center p-4">
+                  <h5 class="mb-1">Asma Soliman</h5>
+                  <p class="text-primary mb-2">Senior Admissions Officer</p>
+                  <p class="mb-3">Passionate about helping students and families find their place in our school community. With strong organizational skills and a welcoming approach.</p>
+                  <div class="d-flex justify-content-center">
+                    <a class="btn btn-square btn-primary mx-1" href="mailto:s.soliman@rcs.edu.eg"><i class="fas fa-envelope"></i></a>
+                    <a class="btn btn-square btn-primary mx-1" href="tel:+201289955185"><i class="fas fa-phone"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <!-- Team Member 1 -->
+            <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="team-item bg-light rounded overflow-hidden">
+                <div class="team-img position-relative overflow-hidden d-flex justify-content-center">
+                  <img class="img-fluid" src="img/admissions/rawan.jpeg" alt="Team Member" style="width: 150px; height: 150px;object-fit: contain; border-radius: 50%; margin: 1.5rem 0;">
+                </div>
+                <div class="text-center p-4">
+                  <h5 class="mb-1">Rawan Eissa</h5>
+                  <p class="text-primary mb-2">Junior Admissions Officer</p>
+                  <p class="mb-3">Supports the admission process by handling applications, communuicating with applicants, and providing guidance throughout the process.</p>
+                  <div class="d-flex justify-content-center">
+                    <a class="btn btn-square btn-primary mx-1" href="mailto:r.eissa@rcs.edu.eg"><i class="fas fa-envelope"></i></a>
+                    <a class="btn btn-square btn-primary mx-1" href="tel:+201289955185"><i class="fas fa-phone"></i></a>
+                  </div>
+                </div>
+              </div>
+            </div>
+            
+
+          </div>
+        </div>
+      </div>
+      <!-- End Admissions Team Section -->
+
+
+      <!-- Transportation Features Section -->
+      <!-- <div class="container-xxl py-5 transportation-features">
+        <div class="container">
+          <div class="text-center mx-auto mb-5 wow fadeInUp" data-wow-delay="0.1s" style="max-width: 800px;">
+            <h1 class="mb-3">Why Choose Our Transportation?</h1>
+            <p>Our transportation services are designed with your child's safety and comfort in mind. <a href="transportation.html" class="text-primary">Learn more about our transportation services</a></p>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3>Safety First</h3>
+                <p>Our buses are equipped with the latest safety features and are regularly maintained to the highest standards.</p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-user-shield"></i>
+                </div>
+                <h3>Trained Staff</h3>
+                <p>Professional drivers and attendants who are trained in first aid and emergency procedures.</p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.5s">
+              <div class="feature-card">
+                <div class="feature-icon">
+                  <i class="fas fa-route"></i>
+                </div>
+                <h3>Efficient Routes</h3>
+                <p>Carefully planned routes to ensure timely pickups and drop-offs across the city.</p>
+              </div>
+            </div>
+          </div>
+          <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.2s">
+            <a href="transportation.html" class="btn btn-primary btn-lg">View All Transportation Services <i class="fas fa-arrow-right ms-2"></i></a>
+          </div>
+        </div>
+      </div> -->
+      <!-- End Transportation Features Section -->
+
+      <div class="text-center mx-auto mt-5 mb-5 wow fadeInUp" style="max-width: 800px" data-wow-delay="0.1s">
+        <h1 class="text-primary mb-3">ADMISSIONS PROCESS</h1>
+        <p class="fs-5 mb-5">
+          Thank you for your interest in the Royal Canadian School in Cairo.
+          To register your child with us please follow these steps:
+        </p>
+      </div>
+  
+      <style>
+        /* Process Steps Styling */
+        .process-steps {
+          position: relative;
+          max-width: 900px;
+          margin: 0 auto;
+        }
+  
+        /* Vertical Line */
+        .process-steps::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 40px;
+          height: 100%;
+          width: 2px;
+          background: linear-gradient(to bottom, var(--primary), #f8f9fa);
+        }
+  
+        .process-step {
+          position: relative;
+          padding: 30px 30px 30px 100px;
+          margin-bottom: 30px;
+          background: #fff;
+          border-radius: 15px;
+          box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+  
+        .process-step:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+  
+        /* Step Number */
+        .process-step::before {
+          content: attr(data-step);
+          position: absolute;
+          left: 20px;
+          top: 30px;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: var(--primary);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-weight: bold;
+          font-size: 18px;
+          box-shadow: 0 4px 10px rgba(173, 29, 55, 0.3);
+        }
+  
+        /* Dot on the timeline */
+        .process-step::after {
+          content: '';
+          position: absolute;
+          left: 40px;
+          top: 40px;
+          width: 12px;
+          height: 12px;
+          border-radius: 50%;
+          background: white;
+          border: 3px solid var(--primary);
+          z-index: 1;
+        }
+  
+        .process-step h4 {
+          color: var(--primary);
+          margin-bottom: 15px;
+          font-weight: 600;
+          position: relative;
+          padding-bottom: 10px;
+        }
+  
+        .process-step h4::after {
+          content: '';
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          width: 50px;
+          height: 2px;
+          background: linear-gradient(90deg, var(--primary), rgba(173, 29, 55, 0.2));
+        }
+  
+        .process-step p {
+          color: #555;
+          line-height: 1.7;
+          margin-bottom: 15px;
+        }
+  
+        .document-list {
+          list-style: none;
+          padding: 0;
+          margin: 15px 0 0 0;
+        }
+  
+        .document-list li {
+          position: relative;
+          padding-left: 30px;
+          margin-bottom: 10px;
+          color: #666;
+        }
+  
+        .document-list li::before {
+          content: '\f058';
+          font-family: 'Font Awesome 5 Free';
+          font-weight: 900;
+          position: absolute;
+          left: 0;
+          color: var(--primary);
+        }
+  
+        .btn-apply-now {
+          background: var(--primary);
+          color: white !important;
+          font-weight: 600;
+          padding: 12px 35px;
+          border-radius: 50px;
+          text-transform: uppercase;
+          letter-spacing: 1px;
+          transition: all 0.3s ease;
+          border: 2px solid var(--primary);
+          position: relative;
+          overflow: hidden;
+          z-index: 1;
+        }
+  
+        .btn-apply-now:hover {
+          color: var(--primary) !important;
+          background: transparent;
+          transform: translateY(-3px);
+          box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+  
+        .btn-apply-now::before {
+          content: '';
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 100%;
+          height: 100%;
+          background: white;
+          z-index: -1;
+          transform: scaleX(0);
+          transform-origin: right;
+          transition: transform 0.5s cubic-bezier(0.5, 1.6, 0.4, 0.7);
+        }
+  
+        .btn-apply-now:hover::before {
+          transform: scaleX(1);
+          transform-origin: left;
+        }
+  
+        /* Responsive adjustments */
+        @media (max-width: 768px) {
+          .process-steps::before {
+            left: 20px;
+          }
+          
+          .process-step {
+            padding: 25px 25px 25px 70px;
+          }
+          
+          .process-step::before {
+            left: 10px;
+          }
+          
+          .process-step::after {
+            left: 20px;
+          }
+        }
+      </style>
+  
+      <div class="process-steps">
+        <!-- Step 1 -->
+        <div class="process-step wow fadeInRight" data-wow-delay="0.1s" data-step="1">
+          <h4>Complete the Online Application</h4>
+          <p class="mb-0">
+            Complete the Royal Canadian School online Application.
+            <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="text-primary fw-bold hover-underline">Click here</a>
+          </p>
+        </div>
+  
+        <!-- Step 2 -->
+        <div class="process-step wow fadeInRight" data-wow-delay="0.2s" data-step="2">
+          <h4>Pay Registration Fees</h4>
+          <p class="mb-0">
+            Pay the registration fees. The registration fees may be remitted in person with cash or credit card at our campus.
+          </p>
+        </div>
+  
+        <!-- Step 3 -->
+        <div class="process-step wow fadeInRight" data-wow-delay="0.3s" data-step="3">
+          <h4>Schedule an Assessment</h4>
+          <p>
+            An assessment will be scheduled. The purpose of the assessment is to determine the student's readiness to attend Royal Canadian School and to determine a possible need for additional English Language support or additional Learning Support.
+          </p>
+        </div>
+  
+        <!-- Step 4 -->
+        <div class="process-step wow fadeInRight" data-wow-delay="0.4s" data-step="4">
+          <h4>Assessment Day</h4>
+          <p>Come on the assessment day scheduled and make sure you bring these documents with you:</p>
+          <ul class="document-list">
+            <li>Copy of student's previous report card.</li>
+            <li>Six passport size photos.</li>
+            <li>Copy of the student's passport.</li>
+            <li>Student's original birth certificate.</li>
+            <li>Copy of father/mother's ID cards (both sides).</li>
+            <li>Copy of father/mother's EG Visa and Passport (If not Egyptian).</li>
+            <li>Copy of the student's immunization record.</li>
+          </ul>
+        </div>
+  
+        <!-- Step 5 -->
+        <div class="process-step wow fadeInRight" data-wow-delay="0.5s" data-step="5">
+          <h4>Final Registration</h4>
+          <p class="mb-0">
+            After a successful assessment result you will be invited to meet our Head of School and complete the registration process.
+          </p>
+        </div>
+      </div>
+  
+      <div class="text-center mt-5 wow fadeInUp" data-wow-delay="0.6s">
+        <a href="https://winix.rcs.edu.eg//wx/admission/online_form/" class="btn btn-apply-now">
+          Start Your Application
+        </a>
+      </div>
+    </div>
+  </div>
+  <!-- Admissions Process End -->
+  <!-- Footer Start -->
+      <div
+        class="container-fluid bg-dark text-white-50 footer pt-5 mt-5 wow fadeIn"
+        data-wow-delay="0.1s"
+      >
+        <div class="container pb-5">
+          <div class="bg-dark text-start pb-4">
+            <img
+              src="img/logo-red-2.png"
+              alt="School Logo"
+              class="img-fluid"
+              style="max-height: 70px; margin: 0 auto"
+            />
+          </div>
+          <div class="row g-5">
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get In Touch</h3>
+              <p class="mb-2">
+                <i class="fa fa-map-marker-alt me-3"></i>DC-SC-3, LAND R2, THE RESIDENTIAL NEIGHBOURHOOD,
+                              NEW CAIRO (THE NEW ADMINISTRATION CAPITAL)
+                              EGYPT
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-phone-alt me-3"></i>+201289955185
+              </p>
+              <p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>info@rcs.edu.eg
+              </p>
+<p class="mb-2">
+                <i class="fa fa-envelope me-3"></i>admissions@rcs.edu.eg
+              </p>
+              <div class="d-flex pt-2">
+                <a class="btn btn-outline-light btn-social" href="https://www.instagram.com/royalcanadianschool/"  target="_blank"
+                  ><i class="fab fa-instagram"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.facebook.com/royalcanadianschool"  target="_blank"
+                  ><i class="fab fa-facebook-f"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.youtube.com/@royalcanadianschool" target="_blank"
+                  ><i class="fab fa-youtube"></i
+                ></a>
+                <a class="btn btn-outline-light btn-social" href="https://www.linkedin.com/company/rcsinegypt/" target="_blank"
+                  ><i class="fab fa-linkedin-in"></i
+                ></a>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Quick Links</h3>
+              <a class="btn btn-link text-white-50" href="vision-mission-values.html">About Us</a>
+              <a class="btn btn-link text-white-50" href="contact.html">Contact Us</a>
+              <a class="btn btn-link text-white-50" href="why-rcs.html">Our Services</a>
+              <!-- <a class="btn btn-link text-white-50" href="">Privacy Policy</a>
+              <a class="btn btn-link text-white-50" href=""
+                >Terms & Condition</a
+              > -->
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Photo Gallery</h3>
+              <div class="row g-2 pt-2">
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-1.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-2.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-3.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-4.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-5.jpg"
+                    alt=""
+                  />
+                </div>
+                <div class="col-4">
+                  <img
+                    class="img-fluid rounded bg-light p-1"
+                    src="img/classes-6.jpg"
+                    alt=""
+                  />
+                </div>
+              </div>
+            </div>
+            <div class="col-lg-3 col-md-6">
+              <h3 class="text-white mb-4">Get in Touch</h3>
+<p>Reach out to our team with your questions or inquiries. We’ll get back to you as soon as possible.</p>
+
+              <form
+                class="position-relative mx-auto"
+                style="max-width: 400px"
+                onsubmit="sendEmail(event)"
+              >
+                <input
+                  id="userEmail"
+                  class="form-control bg-transparent w-100 py-3 ps-4 pe-5"
+                  type="text"
+                  placeholder="Your email"
+                  required
+                />
+                <button
+                  type="submit"
+                  class="btn btn-primary py-2 position-absolute top-0 end-0 mt-2 me-2"
+                >
+                  Contact Us
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+        <div class="container">
+          <div class="copyright">
+            <div class="row">
+              <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+                &copy; <a class="border-bottom" href="/">Royal Canadian School</a>, All
+                Right Reserved.
+
+                <!--/*** This template is free as long as you keep the footer author’s credit link/attribution link/backlink. If you'd like to use the template without the footer author’s credit link/attribution link/backlink, you can purchase the Credit Removal License from "https://htmlcodex.com/credit-removal". Thank you for your support. ***/-->
+                <!-- Designed By
+                <a class="border-bottom" href="https://htmlcodex.com"
+                  >HTML Codex</a
+                > -->
+              </div>
+              <div class="col-md-6 text-center text-md-end">
+                <div class="footer-menu">
+                  <!-- <a href="">Home</a>
+                  <a href="">Cookies</a> -->
+                  <a href="mailto:info@rcs.edu.eg">Help</a>
+                  <!-- <a href="">FQAs</a> -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Footer End -->
+
+      <!-- whatsapp -->
+      <a
+        href="https://wa.me/1234567890"
+        class="btn btn-lg btn-primary btn-lg-square whatsapp-link"
+        ><i class="bi bi-whatsapp"></i
+      ></a>
+
+      <!-- Back to Top -->
+      <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"
+        ><i class="bi bi-arrow-up"></i
+      ></a>
+    </div>
+
+    <script>
+      function sendEmail(event) {
+        event.preventDefault();
+        const email = document.getElementById("userEmail").value;
+        const subject = "Inquiry from Website";
+        const mailtoLink = `mailto:info@example.com?subject=${encodeURIComponent(
+          subject
+        )}&body=From:%20${encodeURIComponent(email)}%0A%0AMessage:%0A`;
+        window.location.href = mailtoLink;
+      }
+      
+
+    </script>
+    <!-- JavaScript Libraries -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+
+    <!-- Template Javascript -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
